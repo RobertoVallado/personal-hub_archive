@@ -1,2 +1,2 @@
-# Tag index  for the blog
+# Study Journal Index
 <!-- material/tags { scope: true } -->
