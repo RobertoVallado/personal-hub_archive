@@ -228,3 +228,17 @@
 
 /* `hidden` must win over the display rules above */
 .cp-ui [hidden], .cp-ui[hidden], .cp-hl-toolbar[hidden] { display: none !important; }
+
+/* ---------------------------------------------------------------- drills, config, labs */
+.md-typeset .cp-drills { margin: 1.5em 0; }
+.cp-drill__head { display: flex; gap: 0.6em; align-items: center; margin: 0.4em 0; }
+.md-typeset .cp-drill__out { margin: 0.4em 0 0.8em; }
+.md-typeset .cp-drill__out code { font-size: 0.7rem; line-height: 1.45; white-space: pre; }
+.md-typeset .cp-cfg__input { font-family: var(--md-code-font-family); font-size: 0.74rem; }
+.md-typeset .cp-cfg__table { font-size: 0.72rem; }
+.md-typeset .cp-cfg__table tr.cp-row--ok td:first-child { color: var(--cp-ok); font-weight: 700; }
+.md-typeset .cp-cfg__table tr.cp-row--bad td:first-child { color: var(--cp-err); font-weight: 700; }
+.md-typeset .cp-cfg__answer { margin-top: 0.8em; }
+.md-typeset .cp-lab { margin: 1em 0 1.5em; }
+.cp-lab__row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8em; margin-bottom: 0.4em; }
+.cp-lab__progress { color: var(--md-default-fg-color--light); }

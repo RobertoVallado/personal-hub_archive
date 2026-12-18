@@ -1,0 +1,35 @@
+! Cert Prep lab: WLC, lightweight AP and a WPA2 WLAN, starting configs
+
+! ---------- R1 (router + DHCP server) ----------
+hostname R1
+no ip domain-lookup
+interface GigabitEthernet0/0
+ no shutdown
+interface GigabitEthernet0/0.99
+ description MGMT (WLC + APs)
+ encapsulation dot1Q 99
+ ip address 10.99.0.1 255.255.255.0
+interface GigabitEthernet0/0.10
+ description EMPLOYEE WLAN
+ encapsulation dot1Q 10
+ ip address 10.10.0.1 255.255.255.0
+ip dhcp excluded-address 10.99.0.1 10.99.0.20
+ip dhcp excluded-address 10.10.0.1 10.10.0.20
+ip dhcp pool AP-MGMT
+ network 10.99.0.0 255.255.255.0
+ default-router 10.99.0.1
+ ! option 43 can point APs at the WLC; on one shared subnet they find it by broadcast
+ip dhcp pool EMPLOYEE
+ network 10.10.0.0 255.255.255.0
+ default-router 10.10.0.1
+ dns-server 10.99.0.1
+end
+
+! ---------- SW1 ----------
+hostname SW1
+no ip domain-lookup
+vlan 10
+ name EMPLOYEE
+vlan 99
+ name MGMT
+end
