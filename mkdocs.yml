@@ -22,6 +22,11 @@ nav:
     - Part 3 · IP Routing: cert-prep/part-3/index.md
     - Part 4 · Services & Security: cert-prep/part-4/index.md
     - Part 5 · AI & Operations: cert-prep/part-5/index.md
+    - Practice:
+      - cert-prep/practice/flashcards.md
+      - cert-prep/practice/subnetting.md
+    - Reference:
+      - cert-prep/reference/subnetting.md
     - Your data: cert-prep/backup.md
   - Knowledgebase:
     - journal/index.md
@@ -231,6 +236,8 @@ extra_javascript:
   - assets/js/cert-prep/notes.js
   - assets/js/cert-prep/highlight.js
   - assets/js/cert-prep/backup.js
+  - assets/js/cert-prep/flashcards.js
+  - assets/js/cert-prep/subnet.js
 
 hooks:
   - hooks/socialmedia.py
