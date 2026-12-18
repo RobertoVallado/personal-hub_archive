@@ -13,6 +13,16 @@ nav:
   - Networking:
     - networking/index.md
     - networking/tags.md
+  - Cert Prep:
+    - cert-prep/index.md
+    - Part 1 · Infrastructure & Connectivity:
+      - cert-prep/part-1/index.md
+      - cert-prep/part-1/1-1-network-devices.md
+    - Part 2 · Switching & Access: cert-prep/part-2/index.md
+    - Part 3 · IP Routing: cert-prep/part-3/index.md
+    - Part 4 · Services & Security: cert-prep/part-4/index.md
+    - Part 5 · AI & Operations: cert-prep/part-5/index.md
+    - Your data: cert-prep/backup.md
   - Knowledgebase:
     - journal/index.md
     - journal/tags.md
@@ -189,6 +199,10 @@ plugins:
         as_creation: date
         as_update: date_updated
 
+validation:
+  links:
+    anchors: warn
+
 draft_docs: |
   drafts/ 
 
@@ -208,15 +222,32 @@ extra_css:
   - https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css
   - stylesheets/styles.css
   - stylesheets/home-background.css
+  - stylesheets/cert-prep.css
 
 extra_javascript:
   - assets/js/footer-year.js
+  - assets/js/cert-prep/core.js
+  - assets/js/cert-prep/quiz.js
+  - assets/js/cert-prep/notes.js
+  - assets/js/cert-prep/highlight.js
+  - assets/js/cert-prep/backup.js
 
 hooks:
   - hooks/socialmedia.py
 
 markdown_extensions:
   - attr_list
+  - md_in_html
+  - admonition
+  - def_list
+  - tables
+  - pymdownx.details
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
   - pymdownx.emoji:
       emoji_index: !!python/name:material.extensions.emoji.twemoji
       emoji_generator: !!python/name:material.extensions.emoji.to_svg

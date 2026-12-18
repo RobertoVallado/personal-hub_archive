@@ -1,0 +1,70 @@
+{
+  "1.1": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "<p>PC-A (192.168.10.5/24) and PC-B (192.168.20.5/24) are plugged into the same 24-port Layer 2 switch. There is no other device. PC-A cannot ping PC-B. What is the most likely reason?</p>",
+      "options": [
+        "The switch has not learned PC-B's MAC address yet",
+        "The hosts are in different IP networks, and nothing is routing between them",
+        "A Layer 2 switch only forwards traffic to its uplink port",
+        "The switch needs an IP address before it can forward frames"
+      ],
+      "answer": 1,
+      "explain": "<p>A Layer 2 switch only moves frames within one network. 192.168.10.0/24 and 192.168.20.0/24 are different networks, so the traffic needs a router or Layer 3 switch. An unknown MAC is simply flooded, so learning is not the problem, and a switch forwards frames whether or not it has a management IP.</p>"
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "<p>A switch receives a frame on port Gi0/3 with source MAC <code>aaaa.bbbb.0003</code> and destination MAC <code>aaaa.bbbb.0009</code>. The MAC address table has no entry for <code>.0009</code>. What does the switch do?</p>",
+      "options": [
+        "Drops the frame and sends an error back to the source",
+        "Floods the frame out all ports in the VLAN except Gi0/3, and records .0003 on Gi0/3",
+        "Records .0009 on Gi0/3 and forwards the frame to its default gateway",
+        "Buffers the frame until .0009 sends something"
+      ],
+      "answer": 1,
+      "explain": "<p>Switches learn from the <strong>source</strong> MAC and flood <strong>unknown unicast</strong> frames out every port in the VLAN except the one the frame came in on. Switches have no default gateway for forwarding frames.</p>"
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "<p>Six new APs were added to an existing PoE switch. Four came up. The two that did not show no power, while the switch's 20 existing phones and cameras work fine. The cables test good. What is the best explanation?</p>",
+      "options": [
+        "The new APs need a wireless LAN controller before they will power on",
+        "The switch's PoE power budget is exhausted",
+        "The new APs are on the wrong VLAN",
+        "PoE only works on the first 24 ports of any switch"
+      ],
+      "answer": 1,
+      "explain": "<p>A missing WLC or the wrong VLAN would stop an AP from <em>working</em>, but it would still power up. When some powered devices get no power at all while others work, the shared power budget is the usual cause. Check it with <code>show power inline</code>.</p>"
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "prompt": "<p>Which statements correctly describe a stateful firewall at the internet edge? (Choose two.)</p>",
+      "options": [
+        "Replies to connections started from the inside are allowed back in without a separate inbound rule",
+        "It forwards traffic based only on destination MAC addresses",
+        "Unsolicited traffic from the internet is denied unless a rule permits it",
+        "It must be a physical appliance; firewalls cannot run as VMs",
+        "It always includes a wireless LAN controller"
+      ],
+      "answer": [0, 2],
+      "explain": "<p>The firewall tracks connections started from the inside, so their replies match an existing session. Anything unsolicited is denied by default. Firewalls are often virtual or cloud-based too.</p>"
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "<p>A campus design must route between 12 VLANs at full wire speed, using the distribution switches that are already installed. Which device does the routing?</p>",
+      "options": [
+        "A router connected to each access switch",
+        "The distribution switches, as Layer 3 switches using SVIs",
+        "The wireless LAN controller",
+        "A next-generation firewall in front of every VLAN"
+      ],
+      "answer": 1,
+      "explain": "<p>A router could also route between the VLANs, which is why this is a \"two plausible answers\" question. The scenario asks for hardware-speed routing on the existing distribution switches, and that points to Layer 3 switching with SVIs.</p>"
+    }
+  ]
+}
