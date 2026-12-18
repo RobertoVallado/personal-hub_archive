@@ -1,0 +1,755 @@
+{
+ "show": [
+  {
+   "id": "rt1",
+   "topic": "show ip route",
+   "title": "Branch router with OSPF, static and a default",
+   "command": "R2# show ip route",
+   "output": "Codes: L - local, C - connected, S - static, O - OSPF, IA - OSPF inter area\n       * - candidate default\n\nGateway of last resort is 10.0.23.3 to network 0.0.0.0\n\nS*    0.0.0.0/0 [1/0] via 10.0.23.3\n      10.0.0.0/8 is variably subnetted, 8 subnets, 4 masks\nC        10.0.12.0/30 is directly connected, GigabitEthernet0/0\nL        10.0.12.2/32 is directly connected, GigabitEthernet0/0\nC        10.0.23.0/30 is directly connected, GigabitEthernet0/1\nL        10.0.23.2/32 is directly connected, GigabitEthernet0/1\nO        10.1.0.0/16 [110/2] via 10.0.12.1, 00:41:07, GigabitEthernet0/0\nO        10.1.20.0/24 [110/3] via 10.0.12.1, 00:41:07, GigabitEthernet0/0\nS        10.1.20.0/26 [1/0] via 10.0.23.3\nC        192.168.2.0/24 is directly connected, GigabitEthernet0/2",
+   "questions": [
+    {
+     "id": "a",
+     "type": "single",
+     "prompt": "<p>A packet arrives for <code>10.1.20.40</code>. Which next hop is used?</p>",
+     "options": [
+      "10.0.12.1",
+      "10.0.23.3"
+     ],
+     "answer": 1,
+     "explain": "<p>Three routes contain 10.1.20.40: the /16, the /24 and the /26. The <strong>/26 (10.1.20.0\u201363) is the longest match</strong>, so the static route via 10.0.23.3 wins. Its lower AD is a coincidence: prefix length is compared first.</p>"
+    },
+    {
+     "id": "b",
+     "type": "single",
+     "prompt": "<p>A packet arrives for <code>10.1.20.100</code>. Which next hop is used?</p>",
+     "options": [
+      "10.0.12.1",
+      "10.0.23.3"
+     ],
+     "answer": 0,
+     "explain": "<p>.100 is outside the /26 (.0\u2013.63), so the longest match is the OSPF <strong>10.1.20.0/24</strong> via 10.0.12.1.</p>"
+    },
+    {
+     "id": "c",
+     "type": "single",
+     "prompt": "<p>In <code>[110/3]</code>, what does the <strong>3</strong> mean?</p>",
+     "options": [
+      "The administrative distance",
+      "The OSPF cost (metric) to reach the network",
+      "The number of hops",
+      "The route's age in minutes"
+     ],
+     "answer": 1,
+     "explain": "<p>The format is [AD/metric]. 110 is OSPF's administrative distance, and 3 is the total OSPF cost.</p>"
+    },
+    {
+     "id": "d",
+     "type": "single",
+     "prompt": "<p>Why does the router hold a <code>L 10.0.12.2/32</code> entry?</p>",
+     "options": [
+      "It is a static host route somebody configured",
+      "It is the router's own interface address (a local route)",
+      "It was learned from a neighbour via OSPF",
+      "It is a loopback interface"
+     ],
+     "answer": 1,
+     "explain": "<p><strong>L</strong> (local) routes are /32s for the router's own interface IPs. IOS adds them automatically along with the connected (C) route.</p>"
+    }
+   ]
+  },
+  {
+   "id": "rt2",
+   "topic": "show ip route",
+   "title": "Where is the backup default route?",
+   "command": "R1# show running-config | include ip route\nip route 0.0.0.0 0.0.0.0 198.51.100.1 115\nR1# show ip route | begin Gateway",
+   "output": "Gateway of last resort is 10.0.0.2 to network 0.0.0.0\n\nO*E2  0.0.0.0/0 [110/1] via 10.0.0.2, 01:12:44, GigabitEthernet0/0\n      10.0.0.0/8 is variably subnetted, 3 subnets, 2 masks\nC        10.0.0.0/30 is directly connected, GigabitEthernet0/0\nL        10.0.0.1/32 is directly connected, GigabitEthernet0/0\nO        10.2.0.0/24 [110/2] via 10.0.0.2, 01:12:44, GigabitEthernet0/0\n      198.51.100.0/24 is variably subnetted, 2 subnets, 2 masks\nC        198.51.100.0/30 is directly connected, GigabitEthernet0/1\nL        198.51.100.2/32 is directly connected, GigabitEthernet0/1",
+   "questions": [
+    {
+     "id": "a",
+     "type": "single",
+     "prompt": "<p>The engineer configured the static default route shown, but it isn't in the routing table. What is the best explanation?</p>",
+     "options": [
+      "The next hop 198.51.100.1 is unreachable",
+      "It is a floating static route: its AD of 115 is higher than the OSPF default route's 110, so it stays out of the table until the OSPF route disappears",
+      "Static routes always need an exit interface",
+      "The router needs <code>ip routing</code> to install static routes"
+     ],
+     "answer": 1,
+     "explain": "<p>An unreachable next hop would also keep a static route out of the table, but 198.51.100.0/30 is directly connected and up, so the next hop <em>is</em> reachable. The AD of 115 is deliberately worse than OSPF's 110, which makes this a <strong>floating static</strong> backup.</p>"
+    },
+    {
+     "id": "b",
+     "type": "single",
+     "prompt": "<p>The link to 10.0.0.2 fails and OSPF loses its default route. What happens?</p>",
+     "options": [
+      "Traffic to the internet is dropped until OSPF recovers",
+      "The floating static default via 198.51.100.1 is installed and used",
+      "R1 sends traffic for unknown destinations to both next hops",
+      "R1 floods unknown packets out all interfaces"
+     ],
+     "answer": 1,
+     "explain": "<p>When the better route is withdrawn, the next-best candidate (AD 115) is installed. That is the whole point of a floating static.</p>"
+    }
+   ]
+  },
+  {
+   "id": "rt3",
+   "topic": "show ip route",
+   "title": "Equal-cost paths",
+   "command": "R3# show ip route ospf | begin 172",
+   "output": "      172.20.0.0/16 is variably subnetted, 6 subnets, 2 masks\nO        172.20.8.0/24 [110/3] via 172.20.0.5, 00:03:12, GigabitEthernet0/1\n                       [110/3] via 172.20.0.1, 00:03:12, GigabitEthernet0/0\nO        172.20.9.0/24 [110/4] via 172.20.0.5, 00:03:12, GigabitEthernet0/1",
+   "questions": [
+    {
+     "id": "a",
+     "type": "single",
+     "prompt": "<p>How does R3 forward traffic to 172.20.8.0/24?</p>",
+     "options": [
+      "Only via 172.20.0.5, because it is listed first",
+      "It load-balances across both next hops because they have the same AD and metric",
+      "Only via 172.20.0.1, because it has the lower IP address",
+      "It drops the traffic because the route is ambiguous"
+     ],
+     "answer": 1,
+     "explain": "<p>Two entries under one prefix with an identical [AD/metric] means <strong>equal-cost multi-path</strong>. OSPF installs up to 4 equal-cost paths by default.</p>"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "prompt": "<p>What is the OSPF cost to 172.20.9.0/24?</p>",
+     "options": null,
+     "answer": [
+      "4"
+     ],
+     "explain": "<p>In <code>[110/4]</code>, the metric (cost) is 4.</p>"
+    }
+   ]
+  },
+  {
+   "id": "ospf1",
+   "topic": "show ip ospf neighbor",
+   "title": "Neighbours on a shared Ethernet segment",
+   "command": "R4# show ip ospf neighbor",
+   "output": "Neighbor ID     Pri   State           Dead Time   Address         Interface\n1.1.1.1           1   FULL/DR         00:00:34    10.10.0.1       GigabitEthernet0/0\n2.2.2.2           1   FULL/BDR        00:00:39    10.10.0.2       GigabitEthernet0/0\n3.3.3.3           1   2WAY/DROTHER    00:00:31    10.10.0.3       GigabitEthernet0/0\n5.5.5.5           1   FULL/ -         00:00:37    10.0.45.2       GigabitEthernet0/1",
+   "questions": [
+    {
+     "id": "a",
+     "type": "single",
+     "prompt": "<p>R4 is DROTHER on Gi0/0. Is the <code>2WAY/DROTHER</code> state with 3.3.3.3 a problem?</p>",
+     "options": [
+      "Yes: the adjacency is stuck and must be fixed",
+      "No: two DROTHERs only become FULL with the DR and BDR. 2-Way between DROTHERs is normal",
+      "Yes: it means the hello timers don't match",
+      "No: 2-Way means the routers are exchanging their databases"
+     ],
+     "answer": 1,
+     "explain": "<p>On broadcast segments, DROTHERs form full adjacencies only with the DR and BDR. Between two DROTHERs, <strong>2-Way is the final, healthy state</strong>.</p>"
+    },
+    {
+     "id": "b",
+     "type": "single",
+     "prompt": "<p>What does <code>FULL/ -</code> on Gi0/1 tell you?</p>",
+     "options": [
+      "The neighbour's priority is 0",
+      "The link uses a point-to-point network type, so no DR/BDR is elected",
+      "The neighbour is in a different area",
+      "The adjacency failed"
+     ],
+     "answer": 1,
+     "explain": "<p>A dash instead of DR/BDR/DROTHER means there is no election on that link, typically an OSPF <strong>point-to-point</strong> network type.</p>"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "prompt": "<p>Which router is the DR on Gi0/0? (router ID)</p>",
+     "options": null,
+     "answer": [
+      "1.1.1.1"
+     ],
+     "explain": "<p>The State column reads FULL/<strong>DR</strong> for neighbour ID 1.1.1.1.</p>"
+    },
+    {
+     "id": "d",
+     "type": "single",
+     "prompt": "<p>All priorities are 1. Why did 1.1.1.1 become DR instead of 3.3.3.3, which has the highest router ID?</p>",
+     "options": [
+      "The DR is the router with the lowest router ID",
+      "The election isn't pre-emptive. 1.1.1.1 was probably up first and won before 3.3.3.3 joined",
+      "The DR is always the router with the lowest interface IP",
+      "3.3.3.3 has priority 0"
+     ],
+     "answer": 1,
+     "explain": "<p>With equal priorities the highest RID wins <em>the election</em>. But a running DR is never replaced by a better router joining later, so whoever was up first usually keeps the role.</p>"
+    }
+   ]
+  },
+  {
+   "id": "ospf2",
+   "topic": "show ip ospf neighbor",
+   "title": "Stuck adjacency",
+   "command": "R1# show ip ospf neighbor",
+   "output": "Neighbor ID     Pri   State           Dead Time   Address         Interface\n9.9.9.9           1   EXSTART/DR      00:00:36    10.9.0.2        GigabitEthernet0/2",
+   "questions": [
+    {
+     "id": "a",
+     "type": "single",
+     "prompt": "<p>The neighbour stays in <code>EXSTART</code> (sometimes EXCHANGE) and never reaches FULL. Hellos are clearly working. Most likely cause?</p>",
+     "options": [
+      "Mismatched hello/dead timers",
+      "Mismatched interface MTU",
+      "Different OSPF process IDs",
+      "Both routers have priority 0"
+     ],
+     "answer": 1,
+     "explain": "<p>If the timers or area didn't match, the routers wouldn't even see each other as neighbours. Getting stuck in EXSTART/EXCHANGE, during database description exchange, is the classic sign of an <strong>MTU mismatch</strong>. Different process IDs don't matter, since they're local to each router.</p>"
+    }
+   ]
+  },
+  {
+   "id": "ospf3",
+   "topic": "show ip ospf interface",
+   "title": "Why won't they become neighbours?",
+   "command": "R1# show ip ospf interface g0/0   (output trimmed)\nR2# show ip ospf interface g0/0   (output trimmed)",
+   "output": "R1:\nGigabitEthernet0/0 is up, line protocol is up\n  Internet Address 10.0.12.1/30, Area 0\n  Process ID 1, Router ID 1.1.1.1, Network Type BROADCAST, Cost: 1\n  Transmit Delay is 1 sec, State DR, Priority 1\n  Timer intervals configured, Hello 10, Dead 40, Wait 40, Retransmit 5\n\nR2:\nGigabitEthernet0/0 is up, line protocol is up\n  Internet Address 10.0.12.2/30, Area 0\n  Process ID 20, Router ID 2.2.2.2, Network Type BROADCAST, Cost: 1\n  Transmit Delay is 1 sec, State DR, Priority 1\n  Timer intervals configured, Hello 5, Dead 20, Wait 20, Retransmit 5",
+   "questions": [
+    {
+     "id": "a",
+     "type": "single",
+     "prompt": "<p>R1 and R2 never become neighbours, and each one elected itself DR. What prevents the adjacency?</p>",
+     "options": [
+      "Different process IDs (1 vs 20)",
+      "Mismatched hello and dead intervals",
+      "Both are DR",
+      "The subnet mask is /30"
+     ],
+     "answer": 1,
+     "explain": "<p>Hello and dead intervals must match exactly. Process IDs are locally significant and never need to match. Each router thinks it is DR <em>because</em> they never became neighbours. That's a symptom, not the cause.</p>"
+    },
+    {
+     "id": "b",
+     "type": "multi",
+     "prompt": "<p>Which other mismatches would also stop two routers from becoming OSPF neighbours? (Choose two.)</p>",
+     "options": [
+      "Area ID",
+      "Router ID",
+      "Subnet / mask on the link",
+      "Process ID",
+      "Interface cost"
+     ],
+     "answer": [
+      0,
+      2
+     ],
+     "explain": "<p>Neighbours must agree on the area, the subnet and mask (on broadcast links), the hello/dead timers, authentication and stub flags. They must also have <em>different</em> router IDs. Cost and process ID can differ.</p>"
+    }
+   ]
+  },
+  {
+   "id": "vlan1",
+   "topic": "show vlan brief",
+   "title": "Access switch VLANs",
+   "command": "SW1# show vlan brief",
+   "output": "VLAN Name                             Status    Ports\n---- -------------------------------- --------- -------------------------------\n1    default                          active    Gi0/3, Gi0/4, Gi0/5\n10   SALES                            active    Gi0/6, Gi0/7, Gi0/8\n20   ENGINEERING                      active    Gi0/9, Gi0/10\n30   VOICE                            active    Gi0/6, Gi0/7\n99   NATIVE-UNUSED                    active\n1002 fddi-default                     act/unsup\n1003 token-ring-default               act/unsup\n1004 fddinet-default                  act/unsup\n1005 trannet-default                  act/unsup",
+   "questions": [
+    {
+     "id": "a",
+     "type": "single",
+     "prompt": "<p>Gi0/1 and Gi0/2 are connected to other switches but don't appear in the list. Why?</p>",
+     "options": [
+      "They are shut down",
+      "They are trunk ports, and <code>show vlan brief</code> lists only access ports",
+      "They are in VLAN 99, which has no ports",
+      "The VLAN database is corrupted"
+     ],
+     "answer": 1,
+     "explain": "<p>Trunk ports carry many VLANs and aren't listed against any VLAN here. Use <code>show interfaces trunk</code> to see them.</p>"
+    },
+    {
+     "id": "b",
+     "type": "single",
+     "prompt": "<p>Why do Gi0/6 and Gi0/7 appear in both VLAN 10 and VLAN 30?</p>",
+     "options": [
+      "They are misconfigured as trunks",
+      "They are access ports with a data VLAN (10) and a voice VLAN (30) for IP phones",
+      "A port can belong to any number of access VLANs",
+      "They are part of an EtherChannel"
+     ],
+     "answer": 1,
+     "explain": "<p>An access port with <code>switchport voice vlan 30</code> carries the phone's tagged voice traffic in VLAN 30 and the PC's untagged traffic in VLAN 10. It is listed under both.</p>"
+    },
+    {
+     "id": "c",
+     "type": "single",
+     "prompt": "<p>A new PC on Gi0/4 can't reach the SALES servers. What is the first thing to check?</p>",
+     "options": [
+      "The trunk native VLAN",
+      "Gi0/4 is in VLAN 1. It needs <code>switchport access vlan 10</code>",
+      "The voice VLAN",
+      "Whether VLAN 10 is active"
+     ],
+     "answer": 1,
+     "explain": "<p>Gi0/4 is listed under VLAN 1 (default), so the PC is in the wrong VLAN and subnet.</p>"
+    }
+   ]
+  },
+  {
+   "id": "trunk1",
+   "topic": "show interfaces trunk",
+   "title": "Distribution trunk",
+   "command": "SW2# show interfaces trunk",
+   "output": "Port        Mode             Encapsulation  Status        Native vlan\nGi0/1       on               802.1q         trunking      99\nGi0/2       on               802.1q         trunking      1\n\nPort        Vlans allowed on trunk\nGi0/1       10,20,30,99\nGi0/2       1-4094\n\nPort        Vlans allowed and active in management domain\nGi0/1       10,20,30,99\nGi0/2       1,10,20,30,99\n\nPort        Vlans in spanning tree forwarding state and not pruned\nGi0/1       10,20,99\nGi0/2       1,10,20,30,99",
+   "questions": [
+    {
+     "id": "a",
+     "type": "single",
+     "prompt": "<p>Hosts in VLAN 30 can't reach anything across Gi0/1, but VLANs 10 and 20 work. VLAN 30 is allowed and active on the trunk. What is the most likely reason?</p>",
+     "options": [
+      "VLAN 30 isn't in the allowed list",
+      "VLAN 30 is blocked by spanning tree (or pruned) on Gi0/1, since it's missing from the last section",
+      "The native VLAN is wrong",
+      "Gi0/1 isn't trunking"
+     ],
+     "answer": 1,
+     "explain": "<p>Read all four sections: allowed \u2714, allowed-and-active \u2714, but <strong>forwarding and not pruned</strong> \u2718. STP has that VLAN blocked on this port, or it was pruned. Check <code>show spanning-tree vlan 30</code>.</p>"
+    },
+    {
+     "id": "b",
+     "type": "single",
+     "prompt": "<p>The neighbour on Gi0/2 uses native VLAN 99. What will happen?</p>",
+     "options": [
+      "Nothing: native VLANs don't need to match",
+      "A native VLAN mismatch: untagged traffic leaks between VLAN 1 and VLAN 99, and CDP logs a mismatch error",
+      "The trunk goes down",
+      "Only VLAN 99 stops working"
+     ],
+     "answer": 1,
+     "explain": "<p>The trunk stays up, but untagged frames from VLAN 1 arrive in VLAN 99 on the other side, and vice versa. CDP reports <em>native VLAN mismatch</em>. Make both ends match.</p>"
+    },
+    {
+     "id": "c",
+     "type": "single",
+     "prompt": "<p>What does <code>Mode on</code> mean?</p>",
+     "options": [
+      "DTP desirable",
+      "The port is statically configured as a trunk (<code>switchport mode trunk</code>)",
+      "The port is an access port",
+      "The port is in an EtherChannel"
+     ],
+     "answer": 1,
+     "explain": "<p><code>on</code> = statically set to trunk. DTP modes would show as <code>desirable</code> or <code>auto</code>.</p>"
+    }
+   ]
+  },
+  {
+   "id": "trunk2",
+   "topic": "show interfaces trunk",
+   "title": "No trunk at all",
+   "command": "SW3# show interfaces gi0/24 switchport | include Mode\nAdministrative Mode: dynamic auto\nOperational Mode: static access\nSW4# show interfaces gi0/24 switchport | include Mode\nAdministrative Mode: dynamic auto\nOperational Mode: static access\nSW3# show interfaces trunk",
+   "output": "",
+   "questions": [
+    {
+     "id": "a",
+     "type": "single",
+     "prompt": "<p>The uplink between SW3 and SW4 isn't trunking. Why?</p>",
+     "options": [
+      "Both ends are dynamic auto, and two auto ports never start trunk negotiation",
+      "DTP is disabled by default",
+      "The native VLANs differ",
+      "802.1Q isn't supported"
+     ],
+     "answer": 0,
+     "explain": "<p><strong>auto + auto = access</strong>. At least one side must be <code>desirable</code> or <code>trunk</code>. Best practice is to set both ends to <code>switchport mode trunk</code> and disable DTP with <code>switchport nonegotiate</code>.</p>"
+    }
+   ]
+  },
+  {
+   "id": "int1",
+   "topic": "show interfaces",
+   "title": "Slow link with errors",
+   "command": "SW1# show interfaces gi0/5   (output trimmed)",
+   "output": "GigabitEthernet0/5 is up, line protocol is up (connected)\n  Hardware is Gigabit Ethernet, address is 0011.2233.4405\n  Full-duplex, 100Mb/s, media type is 10/100/1000BaseTX\n     12873 packets input, 2215531 bytes, 0 no buffer\n     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored\n     8411 packets output, 1340215 bytes, 0 underruns\n     0 output errors, 0 collisions, 1 interface resets\n     0 late collision, 0 deferred",
+   "questions": [
+    {
+     "id": "a",
+     "type": "single",
+     "prompt": "<p>Users on the device at the far end of Gi0/5 complain about slowness. The far-end NIC is hard-coded to <code>100/half</code>. What would you expect to see on the <em>far end</em>?</p>",
+     "options": [
+      "Nothing unusual",
+      "Collisions and late collisions on the half-duplex side, with CRC/runts on this full-duplex side",
+      "Only input errors on both sides",
+      "The interface would be down/down"
+     ],
+     "answer": 1,
+     "explain": "<p>A <strong>duplex mismatch</strong>: the half-duplex end sees collisions, including <em>late</em> collisions, while the full-duplex end sees CRC errors and runts. The link stays up but performs badly. Fix it by setting both ends to auto or both to the same fixed values.</p>"
+    },
+    {
+     "id": "b",
+     "type": "single",
+     "prompt": "<p>This port is gigabit-capable but runs at 100 Mb/s. Which cause fits best?</p>",
+     "options": [
+      "Speed was auto-negotiated down: the far end or the cable only supports 100 Mb/s",
+      "The interface is shut down",
+      "The MAC address is wrong",
+      "A VLAN mismatch"
+     ],
+     "answer": 0,
+     "explain": "<p>Autonegotiation settles on the highest speed both ends, and the cable, support. A 100 Mb/s NIC or a cable with damaged pairs (gigabit needs all 4 pairs) are common reasons.</p>"
+    }
+   ]
+  },
+  {
+   "id": "int2",
+   "topic": "show interfaces",
+   "title": "Physical layer errors",
+   "command": "R1# show interfaces g0/1 | include errors|CRC|runts",
+   "output": "     3 runts, 0 giants, 0 throttles\n     2841 input errors, 2838 CRC, 0 frame, 0 overrun, 0 ignored\n     0 output errors, 0 collisions, 2 interface resets",
+   "questions": [
+    {
+     "id": "a",
+     "type": "single",
+     "prompt": "<p>The CRC count keeps climbing, while collisions stay at 0 and the interface is full duplex on both ends (checked). What is the most likely cause?</p>",
+     "options": [
+      "Duplex mismatch",
+      "A bad cable, connector or EMI corrupting frames on the wire",
+      "An ACL dropping traffic",
+      "A routing loop"
+     ],
+     "answer": 1,
+     "explain": "<p>With duplex verified on both ends, rising CRC errors point to Layer 1: a damaged cable, a bad termination, a cable run too long, or interference. Swap the cable or patch lead first.</p>"
+    }
+   ]
+  },
+  {
+   "id": "hsrp1",
+   "topic": "show standby brief",
+   "title": "First-hop redundancy status",
+   "command": "R1# show standby brief\nR2# show standby brief",
+   "output": "R1:\n                     P indicates configured to preempt.\n                     |\nInterface   Grp  Pri P State   Active          Standby         Virtual IP\nGi0/0       10   110   Standby 192.168.10.3    local           192.168.10.1\n\nR2:\nInterface   Grp  Pri P State   Active          Standby         Virtual IP\nGi0/0       10   100   Active  local           192.168.10.2    192.168.10.1",
+   "questions": [
+    {
+     "id": "a",
+     "type": "single",
+     "prompt": "<p>R1 has the higher priority (110), yet R2 is Active. Why?</p>",
+     "options": [
+      "Higher priority loses in HSRP",
+      "Pre-emption isn't enabled on R1 (no P flag), so it doesn't take over from an Active router that's already running",
+      "R2 has a higher IP address, which overrides priority",
+      "The virtual IPs don't match"
+     ],
+     "answer": 1,
+     "explain": "<p>Priority only decides the election when no router is Active yet. Without <code>standby 10 preempt</code>, R1 won't take over from R2, even though R1's priority is higher.</p>"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "prompt": "<p>What should the hosts in 192.168.10.0/24 use as their default gateway?</p>",
+     "options": null,
+     "answer": [
+      "192.168.10.1"
+     ],
+     "explain": "<p>Hosts always point at the <strong>virtual IP</strong>, so a failover is invisible to them.</p>"
+    }
+   ]
+  },
+  {
+   "id": "stp1",
+   "topic": "show spanning-tree",
+   "title": "Who is root?",
+   "command": "SW2# show spanning-tree vlan 10   (output trimmed)",
+   "output": "VLAN0010\n  Spanning tree enabled protocol rstp\n  Root ID    Priority    24586\n             Address     0011.1111.1111\n             Cost        4\n             Port        1 (GigabitEthernet0/1)\n  Bridge ID  Priority    32778  (priority 32768 sys-id-ext 10)\n             Address     0022.2222.2222\n\nInterface           Role Sts Cost      Prio.Nbr Type\n------------------- ---- --- --------- -------- --------------------------------\nGi0/1               Root FWD 4         128.1    P2p\nGi0/2               Altn BLK 4         128.2    P2p\nGi0/3               Desg FWD 4         128.3    P2p Edge",
+   "questions": [
+    {
+     "id": "a",
+     "type": "single",
+     "prompt": "<p>Is SW2 the root bridge for VLAN 10?</p>",
+     "options": [
+      "Yes",
+      "No: the root is 0011.1111.1111 with priority 24586, and SW2 reaches it through Gi0/1"
+     ],
+     "answer": 1,
+     "explain": "<p>When a switch is root, the Root ID and Bridge ID match and the output says <em>This bridge is the root</em>. Here SW2 has a root port, so it isn't the root.</p>"
+    },
+    {
+     "id": "b",
+     "type": "single",
+     "prompt": "<p>Which statement about Gi0/2 is correct?</p>",
+     "options": [
+      "It is the designated port and forwards traffic",
+      "It is an alternate port: blocking now, and ready to take over quickly if the root port fails",
+      "It is disabled",
+      "It is an edge port"
+     ],
+     "answer": 1,
+     "explain": "<p>RSTP's <strong>alternate</strong> role is a backup path to the root, discarding until needed.</p>"
+    },
+    {
+     "id": "c",
+     "type": "single",
+     "prompt": "<p>The root's priority shows 24586. What priority was configured, and why the odd number?</p>",
+     "options": [
+      "24586 was configured",
+      "24576 was configured, and the VLAN ID (10) is added as the system ID extension",
+      "32768, minus the VLAN",
+      "4096 \u00d7 6"
+     ],
+     "answer": 1,
+     "explain": "<p>Bridge priority = the configured value (a multiple of 4096) + the VLAN ID. 24576 + 10 = 24586.</p>"
+    }
+   ]
+  },
+  {
+   "id": "cdp1",
+   "topic": "show cdp neighbors",
+   "title": "Checking a diagram against reality",
+   "command": "SW1# show cdp neighbors",
+   "output": "Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge\n                  S - Switch, H - Host, I - IGMP, r - Repeater, P - Phone\n\nDevice ID        Local Intrf     Holdtme    Capability  Platform  Port ID\nR1               Gig 0/1         152          R B S I   ISR4331   Gig 0/0/1\nSW2              Gig 0/23        171          S I       C9200L    Gig 1/0/24\nSW2              Gig 0/24        171          S I       C9200L    Gig 1/0/23\nSEP001122334455  Gig 0/6         140          H P       IP Phone  Port 1",
+   "questions": [
+    {
+     "id": "a",
+     "type": "single",
+     "prompt": "<p>The network diagram shows SW1 Gi0/23 \u2192 SW2 Gi1/0/23. What does CDP show?</p>",
+     "options": [
+      "The diagram is correct",
+      "The cables are crossed: SW1 Gi0/23 actually connects to SW2 Gi1/0/24",
+      "SW2 isn't connected",
+      "CDP can't show remote ports"
+     ],
+     "answer": 1,
+     "explain": "<p><em>Local Intrf</em> is the port on this switch. <em>Port ID</em> is the port on the neighbour. Gi0/23 \u2194 Gi1/0/24, so the documentation (or the cabling) is swapped.</p>"
+    },
+    {
+     "id": "b",
+     "type": "single",
+     "prompt": "<p>A neighbour runs a different vendor's OS and doesn't appear here, but the link is up. What should you use?</p>",
+     "options": [
+      "show cdp neighbors detail",
+      "LLDP (<code>lldp run</code>, then <code>show lldp neighbors</code>)",
+      "show mac address-table",
+      "show ip route"
+     ],
+     "answer": 1,
+     "explain": "<p>CDP is proprietary. <strong>LLDP</strong> (IEEE 802.1AB) is the vendor-neutral equivalent, and it's off by default on many IOS platforms.</p>"
+    }
+   ]
+  }
+ ],
+ "config": [
+  {
+   "id": "vlan-access",
+   "topic": "VLANs",
+   "title": "Create a VLAN and an access port",
+   "task": "<p>On SW1, create VLAN 10 named <strong>SALES</strong>, then make Gi0/2 a static access port in VLAN 10.</p>",
+   "prompt": "SW1(config)#",
+   "lines": [
+    "vlan 10",
+    "name SALES",
+    "interface GigabitEthernet0/2",
+    "switchport mode access",
+    "switchport access vlan 10"
+   ],
+   "note": "<p><code>switchport mode access</code> stops the port from negotiating a trunk via DTP. On the exam, a port that should be access but was left dynamic is a common trap.</p>"
+  },
+  {
+   "id": "trunk",
+   "topic": "Trunks",
+   "title": "Static 802.1Q trunk with a safe native VLAN",
+   "task": "<p>Make Gi0/1 a static trunk. Use native VLAN 99 and allow only VLANs 10, 20 and 99.</p>",
+   "prompt": "SW1(config)#",
+   "lines": [
+    "interface GigabitEthernet0/1",
+    "switchport mode trunk",
+    "switchport trunk native vlan 99",
+    "switchport trunk allowed vlan 10,20,99"
+   ],
+   "note": "<p>On older multilayer switches that also support ISL, you first need <code>switchport trunk encapsulation dot1q</code>. Remember that the native VLAN must match on both ends.</p>"
+  },
+  {
+   "id": "voice",
+   "topic": "VLANs",
+   "title": "Access port for a PC behind an IP phone",
+   "task": "<p>Gi0/5 connects an IP phone with a PC behind it. Data goes in VLAN 10, voice in VLAN 50.</p>",
+   "prompt": "SW1(config)#",
+   "lines": [
+    "interface GigabitEthernet0/5",
+    "switchport mode access",
+    "switchport access vlan 10",
+    "switchport voice vlan 50"
+   ]
+  },
+  {
+   "id": "roas",
+   "topic": "Inter-VLAN routing",
+   "title": "Router-on-a-stick subinterface",
+   "task": "<p>On R1, create the subinterface for VLAN 20 on Gi0/0 with gateway address 192.168.20.1/24.</p>",
+   "prompt": "R1(config)#",
+   "lines": [
+    "interface GigabitEthernet0/0.20",
+    "encapsulation dot1q 20",
+    "ip address 192.168.20.1 255.255.255.0"
+   ],
+   "note": "<p>The subinterface number (.20) doesn't have to match the VLAN, but matching keeps things readable. The <code>encapsulation dot1Q 20</code> line is what ties it to VLAN 20. The physical interface also needs <code>no shutdown</code>.</p>"
+  },
+  {
+   "id": "svi",
+   "topic": "Inter-VLAN routing",
+   "title": "Layer 3 switch SVI",
+   "task": "<p>On a multilayer switch, enable routing and create the gateway for VLAN 30: 10.30.0.1/24.</p>",
+   "prompt": "DSW1(config)#",
+   "lines": [
+    "ip routing",
+    "interface vlan 30",
+    "ip address 10.30.0.1 255.255.255.0",
+    "no shutdown"
+   ],
+   "note": "<p>An SVI is only up/up if VLAN 30 exists and at least one port in VLAN 30 (access or trunk) is up and forwarding.</p>"
+  },
+  {
+   "id": "static",
+   "topic": "Static routing",
+   "title": "Network route and default route",
+   "task": "<p>On R1, add a route to 10.2.0.0/16 via 10.0.12.2 and a default route via 203.0.113.1.</p>",
+   "prompt": "R1(config)#",
+   "lines": [
+    "ip route 10.2.0.0 255.255.0.0 10.0.12.2",
+    "ip route 0.0.0.0 0.0.0.0 203.0.113.1"
+   ],
+   "anyOrder": true
+  },
+  {
+   "id": "floating",
+   "topic": "Static routing",
+   "title": "Floating static backup default route",
+   "task": "<p>R1 learns its default route from OSPF. Add a backup static default route via 198.51.100.1 that is used <em>only</em> if the OSPF route disappears. Use an AD of 115.</p>",
+   "prompt": "R1(config)#",
+   "lines": [
+    "ip route 0.0.0.0 0.0.0.0 198.51.100.1 115"
+   ],
+   "note": "<p>The AD must be worse (higher) than the primary route's: OSPF is 110. With the default AD of 1, the static route would replace the OSPF one.</p>"
+  },
+  {
+   "id": "hostroute",
+   "topic": "Static routing",
+   "title": "Host route",
+   "task": "<p>Send traffic for the single server 10.5.5.5 via 10.0.13.3, whatever other routes exist.</p>",
+   "prompt": "R1(config)#",
+   "lines": [
+    "ip route 10.5.5.5 255.255.255.255 10.0.13.3"
+   ]
+  },
+  {
+   "id": "ospf-net",
+   "topic": "OSPF",
+   "title": "Single-area OSPF with network statements",
+   "task": "<p>Enable OSPF process 1 with router ID 1.1.1.1. Advertise 10.0.12.0/30 and 192.168.1.0/24 in area 0, and stop sending hellos toward the LAN on Gi0/1.</p>",
+   "prompt": "R1(config)#",
+   "lines": [
+    "router ospf 1",
+    "router-id 1.1.1.1",
+    [
+     "network 10.0.12.0 0.0.0.3 area 0"
+    ],
+    [
+     "network 192.168.1.0 0.0.0.255 area 0"
+    ],
+    "passive-interface GigabitEthernet0/1"
+   ],
+   "note": "<p>Network statements use a <strong>wildcard</strong> mask: the inverse of the subnet mask. A passive interface still has its network advertised. It just doesn't send hellos or form neighbours.</p>"
+  },
+  {
+   "id": "ospf-if",
+   "topic": "OSPF",
+   "title": "OSPF enabled per interface",
+   "task": "<p>Without network statements, enable OSPF process 1 for area 0 directly on Gi0/0 and Gi0/1.</p>",
+   "prompt": "R2(config)#",
+   "lines": [
+    "interface GigabitEthernet0/0",
+    "ip ospf 1 area 0",
+    "interface GigabitEthernet0/1",
+    "ip ospf 1 area 0"
+   ]
+  },
+  {
+   "id": "ospf-dr",
+   "topic": "OSPF",
+   "title": "Control the DR election",
+   "task": "<p>R3 must never become DR or BDR on its Gi0/0 LAN segment.</p>",
+   "prompt": "R3(config)#",
+   "lines": [
+    "interface GigabitEthernet0/0",
+    "ip ospf priority 0"
+   ],
+   "note": "<p>Priority 0 = never DR/BDR. The election isn't pre-emptive: a change only takes effect when the current DR/BDR goes away, or when you run <code>clear ip ospf process</code>.</p>"
+  },
+  {
+   "id": "ospf-p2p",
+   "topic": "OSPF",
+   "title": "Point-to-point network type",
+   "task": "<p>Gi0/1 is a router-to-router Ethernet link. Skip the DR/BDR election by making it an OSPF point-to-point link.</p>",
+   "prompt": "R1(config)#",
+   "lines": [
+    "interface GigabitEthernet0/1",
+    "ip ospf network point-to-point"
+   ]
+  },
+  {
+   "id": "lacp",
+   "topic": "EtherChannel",
+   "title": "LACP EtherChannel",
+   "task": "<p>Bundle Gi0/1 and Gi0/2 into port-channel 1 using LACP. This switch should actively start negotiation.</p>",
+   "prompt": "SW1(config)#",
+   "lines": [
+    [
+     "interface range GigabitEthernet0/1 - 2",
+     "interface range GigabitEthernet0/1-2"
+    ],
+    "channel-group 1 mode active"
+   ],
+   "note": "<p>LACP modes: <strong>active</strong> starts negotiation, <strong>passive</strong> only responds. active+passive works, passive+passive doesn't. Mode <code>on</code> forces the bundle with no negotiation at all.</p>"
+  },
+  {
+   "id": "portfast",
+   "topic": "STP",
+   "title": "Edge port protection",
+   "task": "<p>Gi0/3 connects a single workstation. Make it skip listening/learning, and err-disable it if a BPDU ever arrives.</p>",
+   "prompt": "SW1(config)#",
+   "lines": [
+    "interface GigabitEthernet0/3",
+    "spanning-tree portfast",
+    "spanning-tree bpduguard enable"
+   ]
+  },
+  {
+   "id": "ssh",
+   "topic": "Device access",
+   "title": "SSH-only management",
+   "task": "<p>R1 already has a hostname. Set the domain name <strong>lab.local</strong>, generate 2048-bit RSA keys, create local user <strong>ADMIN</strong> with secret <strong>Str0ngPass</strong>, then allow only SSH on VTY lines 0\u20134 using local logins.</p>",
+   "prompt": "R1(config)#",
+   "lines": [
+    [
+     "ip domain name lab.local",
+     "ip domain-name lab.local"
+    ],
+    [
+     "crypto key generate rsa modulus 2048",
+     "crypto key generate rsa general-keys modulus 2048"
+    ],
+    "username ADMIN secret Str0ngPass",
+    "line vty 0 4",
+    "transport input ssh",
+    "login local"
+   ],
+   "note": "<p>RSA key generation needs a hostname other than the default and a domain name. <code>login local</code> checks the local username database. <code>transport input ssh</code> blocks Telnet.</p>"
+  },
+  {
+   "id": "helper",
+   "topic": "DHCP",
+   "title": "DHCP relay",
+   "task": "<p>Hosts on R1's Gi0/1 LAN must get addresses from the DHCP server at 10.0.0.10 in another subnet.</p>",
+   "prompt": "R1(config)#",
+   "lines": [
+    "interface GigabitEthernet0/1",
+    "ip helper-address 10.0.0.10"
+   ],
+   "note": "<p>The helper goes on the interface that <strong>receives the client's broadcast</strong> (the LAN side), not the interface facing the server.</p>"
+  }
+ ]
+}

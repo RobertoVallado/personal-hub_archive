@@ -1,0 +1,40 @@
+! Cert Prep lab: static, host and floating routes, starting configs
+
+! ---------- R1 ----------
+hostname R1
+no ip domain-lookup
+interface GigabitEthernet0/0
+ description PRIMARY link to R2
+ ip address 10.0.12.1 255.255.255.252
+ no shutdown
+interface GigabitEthernet0/1
+ description BACKUP link to R2
+ ip address 10.0.21.1 255.255.255.252
+ no shutdown
+interface GigabitEthernet0/2
+ description LAN1
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+end
+
+! ---------- R2 ----------
+hostname R2
+no ip domain-lookup
+interface GigabitEthernet0/0
+ description PRIMARY link to R1
+ ip address 10.0.12.2 255.255.255.252
+ no shutdown
+interface GigabitEthernet0/1
+ description BACKUP link to R1
+ ip address 10.0.21.2 255.255.255.252
+ no shutdown
+interface GigabitEthernet0/2
+ description LAN2
+ ip address 192.168.2.1 255.255.255.0
+ no shutdown
+interface Loopback0
+ description "server" host address
+ ip address 2.2.2.2 255.255.255.255
+end
+
+! PCs: PC1 192.168.1.10/24 gw .1 · PC2 192.168.2.10/24 gw .1

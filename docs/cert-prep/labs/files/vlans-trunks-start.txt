@@ -1,0 +1,29 @@
+! Cert Prep lab: VLANs, trunks and router-on-a-stick, starting configs
+! Paste each block into the matching device in global configuration mode.
+
+! ---------- SW1 ----------
+hostname SW1
+no ip domain-lookup
+line con 0
+ logging synchronous
+end
+
+! ---------- SW2 ----------
+hostname SW2
+no ip domain-lookup
+line con 0
+ logging synchronous
+end
+
+! ---------- R1 ----------
+hostname R1
+no ip domain-lookup
+line con 0
+ logging synchronous
+end
+
+! PCs (Desktop > IP Configuration)
+! PC1 192.168.10.11/24 gw 192.168.10.1
+! PC2 192.168.20.12/24 gw 192.168.20.1
+! PC3 192.168.10.13/24 gw 192.168.10.1
+! PC4 192.168.20.14/24 gw 192.168.20.1

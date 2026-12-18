@@ -25,6 +25,18 @@ nav:
     - Practice:
       - cert-prep/practice/flashcards.md
       - cert-prep/practice/subnetting.md
+      - cert-prep/practice/show-output.md
+      - cert-prep/practice/config.md
+    - Labs:
+      - cert-prep/labs/index.md
+      - VLANs & trunks: cert-prep/labs/vlans-trunks.md
+      - Static & floating routes: cert-prep/labs/static-floating.md
+      - OSPF & DR/BDR: cert-prep/labs/ospf-dr-bdr.md
+      - Wireless: cert-prep/labs/wireless.md
+    - Troubleshooting:
+      - OSPF adjacencies: cert-prep/troubleshooting/ospf-adjacency.md
+      - VLANs & trunks: cert-prep/troubleshooting/vlans-trunks.md
+      - Wireless: cert-prep/troubleshooting/wireless.md
     - Reference:
       - cert-prep/reference/subnetting.md
     - Your data: cert-prep/backup.md
@@ -238,6 +250,8 @@ extra_javascript:
   - assets/js/cert-prep/backup.js
   - assets/js/cert-prep/flashcards.js
   - assets/js/cert-prep/subnet.js
+  - assets/js/cert-prep/drills.js
+  - assets/js/cert-prep/labs.js
 
 hooks:
   - hooks/socialmedia.py
@@ -253,6 +267,7 @@ markdown_extensions:
       alternate_style: true
   - pymdownx.tasklist:
       custom_checkbox: true
+      clickable_checkbox: true
   - pymdownx.highlight
   - pymdownx.inlinehilite
   - pymdownx.emoji:
