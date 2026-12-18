@@ -71,15 +71,32 @@
 }
 
 /* Button */
-.custom-footer__button {
-  font-size: 0.8rem;
+.custom-footer a.custom-footer__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  margin: 10px;
   padding: 0.4rem 0.8rem;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  border: none;
+  border-radius: 10px;
+  background-color: #f06f52;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  transition: filter 0.2s ease, transform 0.2s ease;
 }
 
-.custom-footer__button:hover {
-  background-color: #e55d48;
+.custom-footer a.custom-footer__button svg {
+  flex: none;
+}
+
+.custom-footer a.custom-footer__button:hover,
+.custom-footer a.custom-footer__button:focus-visible {
+  background-color: #f06f52;
   color: #fff;
+  filter: brightness(0.95);
   transform: scale(1.05);
 }
 
@@ -110,7 +127,7 @@
     font-size: 1rem;
   }
 
-  .custom-footer__button {
+  .custom-footer a.custom-footer__button {
     font-size: 0.9rem;
     padding: 0.35rem 0.7rem;
   }
