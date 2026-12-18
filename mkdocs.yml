@@ -15,6 +15,8 @@ nav:
     - networking/tags.md
   - Cert Prep:
     - cert-prep/index.md
+    - cert-prep/dashboard.md
+    - cert-prep/plan.md
     - Part 1 · Infrastructure & Connectivity:
       - cert-prep/part-1/index.md
       - cert-prep/part-1/1-1-network-devices.md
@@ -27,6 +29,7 @@ nav:
       - cert-prep/practice/subnetting.md
       - cert-prep/practice/show-output.md
       - cert-prep/practice/config.md
+      - cert-prep/practice/exam.md
     - Labs:
       - cert-prep/labs/index.md
       - VLANs & trunks: cert-prep/labs/vlans-trunks.md
@@ -252,6 +255,9 @@ extra_javascript:
   - assets/js/cert-prep/subnet.js
   - assets/js/cert-prep/drills.js
   - assets/js/cert-prep/labs.js
+  - assets/js/cert-prep/exam.js
+  - assets/js/cert-prep/plan.js
+  - assets/js/cert-prep/dashboard.js
 
 hooks:
   - hooks/socialmedia.py

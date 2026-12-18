@@ -1,0 +1,1438 @@
+{
+ "version": "2.0",
+ "note": "Original questions written for Cert Prep. Not exam questions.",
+ "questions": [
+  {
+   "id": "d1-01",
+   "domain": 1,
+   "topic": "1.1",
+   "type": "single",
+   "prompt": "<p>A switch port is hard-coded with <code>speed 100</code> and <code>duplex full</code>. The PC's NIC is left on auto-negotiation. What is the most likely result?</p>",
+   "options": [
+    "The PC negotiates 100 Mb/s full duplex and the link works normally",
+    "The PC detects 100 Mb/s but falls back to half duplex, creating a duplex mismatch",
+    "The link stays down until both sides are set to auto",
+    "The PC negotiates 1 Gb/s and the switch drops frames"
+   ],
+   "answer": 1,
+   "explain": "<p>With negotiation disabled on one side, the auto side can still sense the speed, but it can't learn the duplex, so at 10/100 it assumes <strong>half</strong>. The link comes up with a duplex mismatch: collisions and late collisions on the half side, CRC errors on the full side.</p>"
+  },
+  {
+   "id": "d1-02",
+   "domain": 1,
+   "topic": "1.1",
+   "type": "single",
+   "prompt": "<p>Two buildings are 2 km apart. A new 1000BASE-SX link over multimode fibre won't come up, although the fibre passes a continuity test. What should be changed?</p>",
+   "options": [
+    "Use a crossover patch lead at one end",
+    "Use single-mode fibre with 1000BASE-LX (or longer-reach) optics",
+    "Enable Auto-MDIX on both ports",
+    "Set both ports to half duplex"
+   ],
+   "answer": 1,
+   "explain": "<p>1000BASE-SX on multimode fibre reaches only a few hundred metres. At 2 km you need single-mode fibre and LX/LR-class optics. Crossover and Auto-MDIX are copper concerns.</p>"
+  },
+  {
+   "id": "d1-03",
+   "domain": 1,
+   "topic": "1.1",
+   "type": "single",
+   "prompt": "<p>Two older switches without Auto-MDIX are connected port to port with a straight-through copper cable. What happens?</p>",
+   "options": [
+    "The link comes up normally",
+    "The link stays down because like devices need a crossover cable when Auto-MDIX isn't available",
+    "The link comes up at 10 Mb/s half duplex",
+    "Only the native VLAN works"
+   ],
+   "answer": 1,
+   "explain": "<p>Switch-to-switch is a like-to-like connection: both transmit on the same pairs. Without Auto-MDIX that needs a crossover cable. Modern ports usually fix this automatically.</p>"
+  },
+  {
+   "id": "d1-04",
+   "domain": 1,
+   "topic": "1.1",
+   "type": "single",
+   "prompt": "<p>Which observation points most directly to a <strong>physical cable or connector fault</strong> rather than a configuration problem?</p>",
+   "options": [
+    "The interface is administratively down",
+    "Input errors and CRC errors increase steadily while both ends are set to the same speed and duplex",
+    "The interface is up/up but the VLAN is wrong",
+    "The routing table lacks a route"
+   ],
+   "answer": 1,
+   "explain": "<p>With speed and duplex ruled out, rising CRC errors mean frames are being corrupted on the wire: damaged cable, bad termination, excessive length or interference.</p>"
+  },
+  {
+   "id": "d1-05",
+   "domain": 1,
+   "topic": "1.2",
+   "type": "single",
+   "prompt": "<p>A company installs a hypervisor directly on bare-metal servers, with no general-purpose OS underneath. Which type of hypervisor is this?</p>",
+   "options": [
+    "Type 1",
+    "Type 2",
+    "A container engine",
+    "A virtual switch"
+   ],
+   "answer": 0,
+   "explain": "<p>Type 1 (bare-metal) hypervisors run directly on the hardware, for example ESXi or Hyper-V Server. Type 2 hypervisors, such as VirtualBox, run as an application on top of a host OS.</p>"
+  },
+  {
+   "id": "d1-06",
+   "domain": 1,
+   "topic": "1.2",
+   "type": "multi",
+   "prompt": "<p>Which statements correctly compare containers with virtual machines? (Choose two.)</p>",
+   "options": [
+    "Containers share the host operating system's kernel",
+    "Each container includes its own full guest operating system",
+    "Containers are typically lighter and start faster than VMs",
+    "Containers can only run on Type 2 hypervisors",
+    "VMs share one kernel between all guests"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "explain": "<p>A container packages an application and its dependencies but uses the host's kernel, so it's small and quick to start. Each VM has its own guest OS on top of a hypervisor.</p>"
+  },
+  {
+   "id": "d1-07",
+   "domain": 1,
+   "topic": "1.2",
+   "type": "single",
+   "prompt": "<p>Two VMs on the same physical host are in the same VLAN and exchange traffic. How does that traffic usually flow?</p>",
+   "options": [
+    "Out the host's physical NIC to the access switch and back",
+    "Through the hypervisor's virtual switch, without leaving the host",
+    "Through the default gateway",
+    "It can't flow without a router VM"
+   ],
+   "answer": 1,
+   "explain": "<p>The hypervisor's virtual switch connects VMs to each other and to the physical NICs. Traffic between VMs on the same host and VLAN stays inside the host.</p>"
+  },
+  {
+   "id": "d1-08",
+   "domain": 1,
+   "topic": "1.3",
+   "type": "single",
+   "prompt": "<p>A host is configured as follows and can reach local hosts, but nothing outside its subnet. What is wrong?</p><pre><code>IPv4 address  . . : 172.16.35.200\nSubnet mask . . . : 255.255.248.0\nDefault gateway . : 172.16.40.1</code></pre>",
+   "options": [
+    "The address is a broadcast address",
+    "The default gateway isn't in the host's subnet (172.16.32.0/21)",
+    "The mask is not a valid mask",
+    "172.16.0.0 addresses can't use a gateway"
+   ],
+   "answer": 1,
+   "explain": "<p>/21 has a block size of 8 in the third octet, so 35 falls in 32\u201339 and the subnet is 172.16.32.0 \u2013 172.16.39.255. The gateway 172.16.40.1 is outside it, so the host can't ARP for it.</p>"
+  },
+  {
+   "id": "d1-09",
+   "domain": 1,
+   "topic": "1.3",
+   "type": "single",
+   "prompt": "<p>Which address can be assigned to a host in subnet <code>10.10.8.0/22</code>?</p>",
+   "options": [
+    "10.10.8.0",
+    "10.10.11.255",
+    "10.10.10.255",
+    "10.10.12.1"
+   ],
+   "answer": 2,
+   "explain": "<p>10.10.8.0/22 spans 10.10.8.0 \u2013 10.10.11.255. The first and last are network and broadcast, and .12.1 is outside the range. 10.10.10.255 looks like a broadcast address but is an ordinary host here.</p>"
+  },
+  {
+   "id": "d1-10",
+   "domain": 1,
+   "topic": "1.3",
+   "type": "single",
+   "prompt": "<p>Which address is an RFC 1918 private address?</p>",
+   "options": [
+    "172.32.1.1",
+    "100.64.1.1",
+    "172.31.255.1",
+    "192.169.0.1"
+   ],
+   "answer": 2,
+   "explain": "<p>The private ranges are 10.0.0.0/8, 172.16.0.0/12 (172.16 \u2013 172.31) and 192.168.0.0/16. 100.64.0.0/10 is carrier-grade NAT shared space, not RFC 1918.</p>"
+  },
+  {
+   "id": "d1-11",
+   "domain": 1,
+   "topic": "1.3",
+   "type": "single",
+   "prompt": "<p>From 192.168.1.0/24 you need subnets for 100, 50 and 20 hosts, with no overlap and the smallest subnets possible. Which plan works?</p>",
+   "options": [
+    "100 \u2192 .0/25, 50 \u2192 .128/26, 20 \u2192 .192/27",
+    "100 \u2192 .0/25, 50 \u2192 .64/26, 20 \u2192 .128/27",
+    "100 \u2192 .0/24, 50 \u2192 .0/26, 20 \u2192 .64/27",
+    "100 \u2192 .0/26, 50 \u2192 .64/26, 20 \u2192 .128/27"
+   ],
+   "answer": 0,
+   "explain": "<p>Allocate the largest first. 100 hosts need a /25 (126 hosts), giving .0\u2013.127. 50 hosts need a /26 at .128\u2013.191, and 20 hosts need a /27 at .192\u2013.223. The second option overlaps the /25, and a /26 can't hold 100 hosts.</p>"
+  },
+  {
+   "id": "d1-12",
+   "domain": 1,
+   "topic": "1.4",
+   "type": "single",
+   "prompt": "<p>A router interface in <code>2001:db8:1::/64</code> uses EUI-64 and has MAC <code>001a.2b3c.4d5e</code>. What is its IPv6 address?</p>",
+   "options": [
+    "2001:db8:1::1a:2bff:fe3c:4d5e",
+    "2001:db8:1::21a:2bff:fe3c:4d5e",
+    "2001:db8:1::21a:2bfe:ff3c:4d5e",
+    "2001:db8:1::001a:2b3c:4d5e"
+   ],
+   "answer": 1,
+   "explain": "<p>Split the MAC in half (001a2b | 3c4d5e), insert FFFE, and flip the 7th bit of the first byte (00 \u2192 02): 021a:2bff:fe3c:4d5e.</p>"
+  },
+  {
+   "id": "d1-13",
+   "domain": 1,
+   "topic": "1.4",
+   "type": "single",
+   "prompt": "<p>Which IPv6 address is a <strong>unique local</strong> address?</p>",
+   "options": [
+    "fe80::1",
+    "fd12:3456:789a::10",
+    "2001:db8::10",
+    "ff02::1"
+   ],
+   "answer": 1,
+   "explain": "<p>Unique local is fc00::/7 (in practice fd00::/8). fe80::/10 is link-local, 2001:db8::/32 is documentation (global unicast space), and ff02::1 is the all-nodes multicast address.</p>"
+  },
+  {
+   "id": "d1-14",
+   "domain": 1,
+   "topic": "1.4",
+   "type": "single",
+   "prompt": "<p>Hosts on a LAN get only a link-local IPv6 address, never a global one through SLAAC. The router's interface has <code>ipv6 address 2001:db8:a::1/64</code>. What is the most likely cause?</p>",
+   "options": [
+    "The hosts need a DHCPv6 server to get any address",
+    "<code>ipv6 unicast-routing</code> isn't enabled, so the router sends no Router Advertisements",
+    "The /64 prefix is too short for SLAAC",
+    "Link-local addresses replace global addresses on routers"
+   ],
+   "answer": 1,
+   "explain": "<p>SLAAC needs Router Advertisements carrying the prefix. An IOS router only sends RAs, and only routes IPv6, once <code>ipv6 unicast-routing</code> is enabled. DHCPv6 is an alternative, not a requirement.</p>"
+  },
+  {
+   "id": "d1-15",
+   "domain": 1,
+   "topic": "1.4",
+   "type": "text",
+   "prompt": "<p>What is the /64 prefix of a host configured as <code>2001:db8:acad:10:a::25/64</code>? (Write it like 2001:db8::/64.)</p>",
+   "options": null,
+   "answer": [
+    "2001:db8:acad:10::/64",
+    "2001:0db8:acad:0010::/64",
+    "2001:db8:acad:10:0:0:0:0/64"
+   ],
+   "explain": "<p>The first four hextets form the /64: 2001:db8:acad:10, and the rest is the interface ID.</p>"
+  },
+  {
+   "id": "d1-16",
+   "domain": 1,
+   "topic": "1.5",
+   "type": "single",
+   "prompt": "<p>Three APs along a corridor use 2.4 GHz channels 1, 3 and 6. Users complain about poor throughput. What is the best change?</p>",
+   "options": [
+    "Move them to channels 1, 6 and 11",
+    "Move all three to channel 6 so they cooperate",
+    "Raise transmit power on all APs",
+    "Move them to channels 2, 4 and 6"
+   ],
+   "answer": 0,
+   "explain": "<p>In 2.4 GHz only 1, 6 and 11 don't overlap. Channel 3 overlaps both 1 and 6, which causes adjacent-channel interference. Raising power makes it worse.</p>"
+  },
+  {
+   "id": "d1-17",
+   "domain": 1,
+   "topic": "1.5",
+   "type": "single",
+   "prompt": "<p>Users in the break room lose Wi-Fi every day around lunchtime. Their laptops are on 2.4 GHz. What is the most likely cause and fix?</p>",
+   "options": [
+    "DHCP pool exhaustion: enlarge the pool",
+    "Microwave oven interference in 2.4 GHz: steer those clients to 5 GHz",
+    "WPA2 key rotation: change the PSK",
+    "Too many SSIDs: hide the SSID"
+   ],
+   "answer": 1,
+   "explain": "<p>Microwave ovens radiate around 2.4 GHz. The time pattern is the clue. Using 5 GHz, or moving the AP or channel, avoids it.</p>"
+  },
+  {
+   "id": "d1-18",
+   "domain": 1,
+   "topic": "1.5",
+   "type": "single",
+   "prompt": "<p>Which statement about WPA3-Personal is correct?</p>",
+   "options": [
+    "It uses SAE instead of the WPA2 PSK four-way-handshake key exchange, resisting offline dictionary attacks",
+    "It requires a RADIUS server",
+    "It uses TKIP for encryption",
+    "It is the same as WPA2 with a longer passphrase"
+   ],
+   "answer": 0,
+   "explain": "<p>WPA3-Personal replaces PSK authentication with <strong>SAE</strong> (Simultaneous Authentication of Equals). Enterprise mode, not Personal, needs 802.1X/RADIUS. TKIP is legacy WPA.</p>"
+  },
+  {
+   "id": "d1-19",
+   "domain": 1,
+   "topic": "1.6",
+   "type": "single",
+   "prompt": "<p>A Windows laptop shows the following. What is the most likely problem?</p><pre><code>IPv4 Address. . . . . . . . . . . : 169.254.17.88\nSubnet Mask . . . . . . . . . . . : 255.255.0.0\nDefault Gateway . . . . . . . . . :</code></pre>",
+   "options": [
+    "A duplicate IP address",
+    "The laptop asked DHCP for an address and got no reply",
+    "The wireless key is wrong, so the laptop is not associated",
+    "DNS is misconfigured"
+   ],
+   "answer": 1,
+   "explain": "<p>169.254.0.0/16 (APIPA) is self-assigned when DHCP gets no answer. Check the DHCP server or pool, the relay (<code>ip helper-address</code>), the VLAN and the trunk. A wrong Wi-Fi key would normally stop association completely.</p>"
+  },
+  {
+   "id": "d1-20",
+   "domain": 1,
+   "topic": "1.6",
+   "type": "single",
+   "prompt": "<p>A Linux host can ping its default gateway and <code>8.8.8.8</code>, but <code>ping example.com</code> fails with \"Temporary failure in name resolution\". Where should you look first?</p>",
+   "options": [
+    "The default route",
+    "The DNS resolver configuration",
+    "The NIC duplex",
+    "The subnet mask"
+   ],
+   "answer": 1,
+   "explain": "<p>IP connectivity to the internet works, so routing and addressing are fine. Only name resolution fails: check the configured DNS servers (resolv.conf / systemd-resolved, or the DHCP DNS option).</p>"
+  },
+  {
+   "id": "d1-21",
+   "domain": 1,
+   "topic": "1.6",
+   "type": "single",
+   "prompt": "<p>A Linux host can ping hosts on its own subnet but nothing else. <code>ip route</code> shows only one line: <code>192.168.5.0/24 dev eth0 proto kernel scope link src 192.168.5.20</code>. What is missing?</p>",
+   "options": [
+    "A DNS server",
+    "A default route via the gateway",
+    "An IPv6 address",
+    "An ARP entry for itself"
+   ],
+   "answer": 1,
+   "explain": "<p>Without a <code>default via 192.168.5.1</code> line, the host has no route off its subnet.</p>"
+  },
+  {
+   "id": "d1-22",
+   "domain": 1,
+   "topic": "1.7",
+   "type": "single",
+   "prompt": "<p>Clients in VLAN 20 get no DHCP addresses. The server is at 10.0.99.10 in VLAN 99. The Layer 3 switch has <code>ip helper-address 10.0.99.10</code> under <code>interface vlan 99</code>. What is the fix?</p>",
+   "options": [
+    "Move the helper-address to interface vlan 20",
+    "Add a second helper under interface vlan 99",
+    "Enable DHCP snooping",
+    "Put the DHCP server in VLAN 20"
+   ],
+   "answer": 0,
+   "explain": "<p>The relay must be on the interface that <strong>receives the client broadcast</strong>, the client VLAN's SVI. A helper on the server's VLAN does nothing for VLAN 20.</p>"
+  },
+  {
+   "id": "d1-23",
+   "domain": 1,
+   "topic": "1.7",
+   "type": "single",
+   "prompt": "<p>A router acts as DHCP server. New clients stopped getting addresses, while existing ones keep working. <code>show ip dhcp pool</code> shows 253 leased of 253 addresses. What is happening?</p>",
+   "options": [
+    "The pool is exhausted",
+    "The helper-address is wrong",
+    "The clients use static IPs",
+    "DHCP snooping is blocking offers"
+   ],
+   "answer": 0,
+   "explain": "<p>Every address in the pool is leased. Enlarge the subnet or pool, shorten the lease time, or clear stale bindings.</p>"
+  },
+  {
+   "id": "d2-01",
+   "domain": 2,
+   "topic": "2.1",
+   "type": "single",
+   "prompt": "<p>A trunk allows VLANs 10 and 20. To add VLAN 30, an engineer enters <code>switchport trunk allowed vlan 30</code>. What happens?</p>",
+   "options": [
+    "VLAN 30 is added; 10 and 20 still pass",
+    "The allowed list is replaced: only VLAN 30 passes and 10 and 20 stop",
+    "The command is rejected",
+    "VLAN 30 becomes the native VLAN"
+   ],
+   "answer": 1,
+   "explain": "<p>Without <code>add</code>, the command replaces the list. The correct command is <code>switchport trunk allowed vlan add 30</code>.</p>"
+  },
+  {
+   "id": "d2-02",
+   "domain": 2,
+   "topic": "2.1",
+   "type": "single",
+   "prompt": "<p>SW1 Gi0/1 is set to <code>switchport mode dynamic auto</code>, and so is SW2 Gi0/1. What is the operational mode of the link?</p>",
+   "options": [
+    "Trunk",
+    "Access",
+    "Err-disabled",
+    "It depends on the native VLAN"
+   ],
+   "answer": 1,
+   "explain": "<p>auto waits to be asked, so two auto ports never negotiate a trunk. At least one side must be desirable or trunk.</p>"
+  },
+  {
+   "id": "d2-03",
+   "domain": 2,
+   "topic": "2.1",
+   "type": "single",
+   "prompt": "<p>Two switches have <code>channel-group 1 mode passive</code> on both member ports. What is the result?</p>",
+   "options": [
+    "An LACP EtherChannel forms",
+    "No EtherChannel forms, because neither side starts LACP negotiation",
+    "A PAgP EtherChannel forms",
+    "The ports err-disable"
+   ],
+   "answer": 1,
+   "explain": "<p>passive only responds to LACP. At least one side must be active. active + passive and active + active both work.</p>"
+  },
+  {
+   "id": "d2-04",
+   "domain": 2,
+   "topic": "2.1",
+   "type": "single",
+   "prompt": "<p>In <code>show etherchannel summary</code>, Po1 has Gi0/1(P) and Gi0/2(s). Gi0/2 has <code>switchport trunk allowed vlan 10,20</code>, while Gi0/1 allows 10, 20 and 30. What is going on?</p>",
+   "options": [
+    "Gi0/2 is a hot-standby LACP member",
+    "Gi0/2 is suspended because its configuration doesn't match the other members",
+    "Gi0/2 is bundled but only carries VLANs 10 and 20",
+    "The port-channel is down"
+   ],
+   "answer": 1,
+   "explain": "<p>Members must match in speed, duplex, mode, native and allowed VLANs. A mismatched member is <strong>suspended (s)</strong>. Configure the port-channel interface, which pushes the settings to its members.</p>"
+  },
+  {
+   "id": "d2-05",
+   "domain": 2,
+   "topic": "2.1",
+   "type": "single",
+   "prompt": "<p>A Layer 3 switch shows <code>Vlan30 is down, line protocol is down</code>. VLAN 30 exists in the VLAN database. What is the most likely reason?</p>",
+   "options": [
+    "ip routing is disabled",
+    "No access or trunk port carrying VLAN 30 is up and forwarding",
+    "The SVI needs an IPv6 address",
+    "VLAN 30 is the native VLAN"
+   ],
+   "answer": 1,
+   "explain": "<p>An SVI comes up only when its VLAN exists <em>and</em> at least one port in that VLAN is up and forwarding (STP). <code>ip routing</code> affects routing between SVIs, not their line state.</p>"
+  },
+  {
+   "id": "d2-06",
+   "domain": 2,
+   "topic": "2.1",
+   "type": "single",
+   "prompt": "<p>On a multilayer switch, which command turns Gi1/0/24 into a routed port that can hold an IP address directly?</p>",
+   "options": [
+    "ip routing",
+    "no switchport",
+    "switchport mode routed",
+    "encapsulation dot1q 24"
+   ],
+   "answer": 1,
+   "explain": "<p><code>no switchport</code> makes the interface a Layer 3 port. Then add <code>ip address</code>. <code>ip routing</code> enables routing globally but doesn't change port mode.</p>"
+  },
+  {
+   "id": "d2-07",
+   "domain": 2,
+   "topic": "2.2",
+   "type": "single",
+   "prompt": "<p>An access port connects an IP phone with a PC plugged into the phone. Data is VLAN 10 and voice is VLAN 50. Which statement is true?</p>",
+   "options": [
+    "The port must be a trunk allowing 10 and 50",
+    "The phone tags voice frames with VLAN 50, while the PC's frames are untagged in access VLAN 10",
+    "Both devices send untagged frames, and the switch separates them by MAC",
+    "The voice VLAN must equal the native VLAN"
+   ],
+   "answer": 1,
+   "explain": "<p>With <code>switchport access vlan 10</code> and <code>switchport voice vlan 50</code>, the phone learns VLAN 50 (via CDP/LLDP) and tags its traffic, while the PC stays untagged in VLAN 10. The port stays an access port.</p>"
+  },
+  {
+   "id": "d2-08",
+   "domain": 2,
+   "topic": "2.2",
+   "type": "single",
+   "prompt": "<p>A lightweight AP in local mode joins a WLC that maps two SSIDs to VLANs 10 and 20. How should the AP's switch port be configured?</p>",
+   "options": [
+    "Trunk allowing 10 and 20",
+    "Access port in the VLAN the AP uses to reach the WLC (its management VLAN)",
+    "Access port in VLAN 10",
+    "Routed port"
+   ],
+   "answer": 1,
+   "explain": "<p>In local mode, client traffic is tunnelled to the WLC inside CAPWAP, so the AP needs only one VLAN. The WLC's uplink is the trunk. FlexConnect or autonomous APs that switch VLANs locally would need a trunk.</p>"
+  },
+  {
+   "id": "d2-09",
+   "domain": 2,
+   "topic": "2.2",
+   "type": "single",
+   "prompt": "<p>A virtualization host runs VMs in VLANs 10, 20 and 30 through a single physical NIC to the switch. How should that switch port be configured?</p>",
+   "options": [
+    "Access port in VLAN 10",
+    "802.1Q trunk allowing VLANs 10, 20 and 30",
+    "Routed port",
+    "Access port with a voice VLAN"
+   ],
+   "answer": 1,
+   "explain": "<p>The host's virtual switch tags each VM's traffic. The physical uplink must be a trunk that carries all of those VLANs.</p>"
+  },
+  {
+   "id": "d2-10",
+   "domain": 2,
+   "topic": "2.3",
+   "type": "single",
+   "prompt": "<p>The documentation says SW1 Gi0/1 connects to a third-party switch, but <code>show cdp neighbors</code> on SW1 shows nothing on that port. The link is up/up. What should you do?</p>",
+   "options": [
+    "Replace the cable",
+    "Enable LLDP (<code>lldp run</code>) and check <code>show lldp neighbors</code>",
+    "Configure the port as a trunk",
+    "Enable CDP on the far end, which is always possible"
+   ],
+   "answer": 1,
+   "explain": "<p>CDP is proprietary, so other vendors usually speak LLDP. It's off by default on many IOS platforms.</p>"
+  },
+  {
+   "id": "d2-11",
+   "domain": 2,
+   "topic": "2.3",
+   "type": "single",
+   "prompt": "<p>Which command shows a directly connected neighbour's management IP address, software version and the platform it runs on?</p>",
+   "options": [
+    "show cdp neighbors",
+    "show cdp neighbors detail",
+    "show interfaces status",
+    "show ip interface brief"
+   ],
+   "answer": 1,
+   "explain": "<p>The <code>detail</code> option adds the IP address, IOS version, platform, native VLAN and duplex. The summary shows the device ID, the local and remote ports, and capabilities.</p>"
+  },
+  {
+   "id": "d2-12",
+   "domain": 2,
+   "topic": "2.4",
+   "type": "single",
+   "prompt": "<p>From R1, <code>ping 192.168.2.10</code> succeeds, but PC1 on R1's LAN (192.168.1.0/24) can't ping 192.168.2.10. Which test best confirms the cause?</p>",
+   "options": [
+    "ping 192.168.2.10 repeat 100",
+    "An extended ping to 192.168.2.10 sourced from R1's LAN interface",
+    "traceroute from 192.168.2.10",
+    "show interfaces on R1"
+   ],
+   "answer": 1,
+   "explain": "<p>A router pings from its exit interface, an address the far side probably knows. Sourcing the ping from the LAN interface tests whether the far side has a <strong>return route</strong> to 192.168.1.0/24.</p>"
+  },
+  {
+   "id": "d2-13",
+   "domain": 2,
+   "topic": "2.4",
+   "type": "single",
+   "prompt": "<p>Interpret this traceroute from a host.</p><pre><code>  1    &lt;1 ms  10.1.1.1\n  2     2 ms  10.0.12.2\n  3     3 ms  10.0.23.3\n  4     *        *        *     Request timed out.\n  5     *        *        *     Request timed out.</code></pre>",
+   "options": [
+    "The host's default gateway is down",
+    "Packets reach 10.0.23.3; the next hop isn't replying or forwarding, so look at routing or ACLs at or just past the third router",
+    "The destination is reachable but slow",
+    "DNS failed"
+   ],
+   "answer": 1,
+   "explain": "<p>Each line is a router answering. Replies stop after the third hop, so the problem is the third router's onward path: a missing route, a down link, or an ACL or firewall dropping the traffic or the ICMP replies.</p>"
+  },
+  {
+   "id": "d2-14",
+   "domain": 2,
+   "topic": "2.4",
+   "type": "single",
+   "prompt": "<p>A switch logs the following after a user plugs a small switch into their desk port. What happened, and how is it recovered?</p><pre><code>%SPANTREE-2-BLOCK_BPDUGUARD: Received BPDU on port Gi0/7 with BPDU Guard enabled. Disabling port.\n%PM-4-ERR_DISABLE: bpduguard error detected on Gi0/7, putting Gi0/7 in err-disable state</code></pre>",
+   "options": [
+    "Port security violation; clear the MAC table",
+    "BPDU Guard err-disabled the port; remove the switch, then shutdown / no shutdown (or use errdisable recovery)",
+    "Root guard blocked the port; it recovers automatically",
+    "DHCP snooping blocked the port"
+   ],
+   "answer": 1,
+   "explain": "<p>BPDU Guard err-disables an edge port that receives a BPDU. The port stays down until manually bounced or recovered by <code>errdisable recovery</code>. Root guard puts a port in root-inconsistent state and recovers by itself.</p>"
+  },
+  {
+   "id": "d2-15",
+   "domain": 2,
+   "topic": "2.5",
+   "type": "single",
+   "prompt": "<p>Three switches use the same VLAN. Which becomes root bridge?</p><pre><code>SW1  priority 32778  MAC 0011.aaaa.0001\nSW2  priority 24586  MAC 0011.cccc.0003\nSW3  priority 24586  MAC 0011.bbbb.0002</code></pre>",
+   "options": [
+    "SW1",
+    "SW2",
+    "SW3"
+   ],
+   "answer": 2,
+   "explain": "<p>The lowest bridge ID wins: priority first, then MAC. SW2 and SW3 tie at 24586, and SW3's MAC (\u2026bbbb\u2026) is lower than SW2's (\u2026cccc\u2026).</p>"
+  },
+  {
+   "id": "d2-16",
+   "domain": 2,
+   "topic": "2.5",
+   "type": "single",
+   "prompt": "<p>A non-root switch has two paths to the root with the same root path cost, via neighbours with bridge IDs 24586.0011.1111.1111 and 24586.0011.2222.2222. Which port becomes the root port?</p>",
+   "options": [
+    "The port toward the neighbour with the lower bridge ID (\u20261111\u2026)",
+    "The port with the higher local port number",
+    "Both, for load balancing",
+    "The port toward \u20262222\u2026, because higher is preferred"
+   ],
+   "answer": 0,
+   "explain": "<p>Root port tiebreakers: lowest root path cost, then lowest <em>neighbour</em> bridge ID, then lowest neighbour port ID.</p>"
+  },
+  {
+   "id": "d2-17",
+   "domain": 2,
+   "topic": "2.5",
+   "type": "single",
+   "prompt": "<p>Distribution switch DSW1 must stay root for VLAN 10 even if someone connects a switch with priority 0 to an access port. Which feature enforces this on the access-facing ports?</p>",
+   "options": [
+    "PortFast",
+    "Root guard",
+    "Loop guard",
+    "BPDU filter"
+   ],
+   "answer": 1,
+   "explain": "<p>Root guard puts a port into root-inconsistent (blocking) state if superior BPDUs arrive on it. BPDU guard also helps on host ports, but on links to downstream switches, which legitimately send BPDUs, root guard is the right tool.</p>"
+  },
+  {
+   "id": "d2-18",
+   "domain": 2,
+   "topic": "2.5",
+   "type": "single",
+   "prompt": "<p>The current root for VLAN 10 shows priority 16394. On another switch you enter <code>spanning-tree vlan 10 root primary</code>. What priority does that switch get for VLAN 10?</p>",
+   "options": [
+    "32768",
+    "24576",
+    "12288",
+    "4096"
+   ],
+   "answer": 2,
+   "explain": "<p>The macro normally sets 24576, but if the current root is already lower than that, it sets 4096 below the root. 16394 = 16384 + VLAN 10, so the new value is 16384 \u2212 4096 = <strong>12288</strong>. It's a one-time calculation, not a guarantee: a later switch with a lower priority still wins.</p>"
+  },
+  {
+   "id": "d2-19",
+   "domain": 2,
+   "topic": "2.5",
+   "type": "single",
+   "prompt": "<p>In Rapid PVST+, which port role is a backup path to the root bridge that is discarding until the root port fails?</p>",
+   "options": [
+    "Designated",
+    "Alternate",
+    "Backup",
+    "Disabled"
+   ],
+   "answer": 1,
+   "explain": "<p>An <strong>alternate</strong> port offers another path to the root through a different switch. A <em>backup</em> port backs up a designated port on the same shared segment, which is rare.</p>"
+  },
+  {
+   "id": "d2-20",
+   "domain": 2,
+   "topic": "2.5",
+   "type": "single",
+   "prompt": "<p>Users complain that PCs take about 30 seconds to get network access after booting. The access ports run Rapid PVST+. What should be configured on those ports?</p>",
+   "options": [
+    "spanning-tree portfast",
+    "spanning-tree guard root",
+    "spanning-tree vlan 1 priority 0",
+    "switchport nonegotiate"
+   ],
+   "answer": 0,
+   "explain": "<p>PortFast (an edge port in RSTP terms) moves the port straight to forwarding, which is usually paired with BPDU guard. Without it, the port must go through the normal transition before forwarding.</p>"
+  },
+  {
+   "id": "d3-01",
+   "domain": 3,
+   "topic": "3.1",
+   "type": "single",
+   "prompt": "<p>R1 learns 10.5.0.0/16 from OSPF (AD 110, metric 20) and from EIGRP (AD 90, metric 3072). Which route is installed?</p>",
+   "options": [
+    "The OSPF route, because 20 < 3072",
+    "The EIGRP route, because AD 90 < 110",
+    "Both, for load balancing",
+    "Neither: the conflict blocks both"
+   ],
+   "answer": 1,
+   "explain": "<p>For the <strong>same prefix and length</strong> from different sources, the lower AD wins. Metrics are only compared within one protocol.</p>"
+  },
+  {
+   "id": "d3-02",
+   "domain": 3,
+   "topic": "3.1",
+   "type": "single",
+   "prompt": "<p>Which next hop does R1 use for a packet to <code>10.20.30.70</code>?</p><pre><code>O     10.20.0.0/16 [110/3] via 10.0.0.2\nS     10.20.30.0/24 [1/0] via 10.0.0.6\nO     10.20.30.64/26 [110/5] via 10.0.0.10\nS*    0.0.0.0/0 [1/0] via 10.0.0.14</code></pre>",
+   "options": [
+    "10.0.0.2",
+    "10.0.0.6",
+    "10.0.0.10",
+    "10.0.0.14"
+   ],
+   "answer": 2,
+   "explain": "<p>10.20.30.64/26 covers .64\u2013.127 and is the longest match. Its higher AD doesn't matter, because prefix length is compared first.</p>"
+  },
+  {
+   "id": "d3-03",
+   "domain": 3,
+   "topic": "3.1",
+   "type": "single",
+   "prompt": "<p>A router's table shows <code>Gateway of last resort is not set</code>. What happens to a packet for a destination with no matching route?</p>",
+   "options": [
+    "It is forwarded out the interface with the most routes",
+    "It is dropped (and an ICMP unreachable may be sent)",
+    "It is flooded out all interfaces",
+    "It is sent to the OSPF DR"
+   ],
+   "answer": 1,
+   "explain": "<p>With no match and no default route, the router drops the packet. Routers never flood packets the way switches flood frames.</p>"
+  },
+  {
+   "id": "d3-04",
+   "domain": 3,
+   "topic": "3.2",
+   "type": "single",
+   "prompt": "<p>Which IPv6 static route is valid when the next hop is the neighbour's <strong>link-local</strong> address?</p>",
+   "options": [
+    "ipv6 route 2001:db8:2::/64 fe80::2",
+    "ipv6 route 2001:db8:2::/64 GigabitEthernet0/0 fe80::2",
+    "ipv6 route 2001:db8:2::/64 fe80::2 link-local",
+    "ip route 2001:db8:2::/64 fe80::2"
+   ],
+   "answer": 1,
+   "explain": "<p>Link-local addresses exist on every link, so the router must be told which interface to use: exit interface plus link-local next hop.</p>"
+  },
+  {
+   "id": "d3-05",
+   "domain": 3,
+   "topic": "3.2",
+   "type": "single",
+   "prompt": "<p>Which command creates an IPv6 default route via 2001:db8:0:1::1?</p>",
+   "options": [
+    "ipv6 route ::/0 2001:db8:0:1::1",
+    "ipv6 route 0::0 0::0 2001:db8:0:1::1",
+    "ipv6 default-gateway 2001:db8:0:1::1",
+    "ipv6 route ::/128 2001:db8:0:1::1"
+   ],
+   "answer": 0,
+   "explain": "<p>The IPv6 default route is <code>::/0</code>, the equivalent of 0.0.0.0/0. ::/128 is the unspecified address.</p>"
+  },
+  {
+   "id": "d3-06",
+   "domain": 3,
+   "topic": "3.2",
+   "type": "single",
+   "prompt": "<p>R1 runs OSPF and also has <code>ip route 0.0.0.0 0.0.0.0 198.51.100.1 120</code>. OSPF provides a default route. Which statement is true?</p>",
+   "options": [
+    "The static route is installed, because static routes always win",
+    "The OSPF default (AD 110) is used; the static route floats as a backup with AD 120",
+    "Both are installed for load sharing",
+    "The static route is invalid because AD can't exceed 110"
+   ],
+   "answer": 1,
+   "explain": "<p>An AD of 120 is worse than OSPF's 110, which makes this a floating static route. It's installed only if the OSPF default disappears.</p>"
+  },
+  {
+   "id": "d3-07",
+   "domain": 3,
+   "topic": "3.2",
+   "type": "single",
+   "prompt": "<p>An engineer wants traffic to the single server 10.9.9.9 to use a different path from the rest of 10.9.9.0/24. Which route achieves this?</p>",
+   "options": [
+    "ip route 10.9.9.0 255.255.255.0 &lt;path&gt;",
+    "ip route 10.9.9.9 255.255.255.255 &lt;path&gt;",
+    "ip route 10.9.9.9 0.0.0.0 &lt;path&gt;",
+    "ip route 0.0.0.0 0.0.0.0 &lt;path&gt;"
+   ],
+   "answer": 1,
+   "explain": "<p>A /32 host route is the most specific possible match, so it overrides the /24.</p>"
+  },
+  {
+   "id": "d3-08",
+   "domain": 3,
+   "topic": "3.2",
+   "type": "single",
+   "prompt": "<p>R1's link to R2 is 10.0.12.0/29. R2 is 10.0.12.2, but R1 has <code>ip route 192.168.2.0 255.255.255.0 10.0.12.3</code>, an address no device uses. Pings to 192.168.2.0/24 fail. What does R1's routing table most likely show?</p>",
+   "options": [
+    "No route to 192.168.2.0/24, because the next hop is wrong",
+    "S 192.168.2.0/24 [1/0] via 10.0.12.3, installed even though nobody owns 10.0.12.3",
+    "The route marked as inactive",
+    "A connected route to 192.168.2.0/24"
+   ],
+   "answer": 1,
+   "explain": "<p>The router only checks that the next hop is <em>resolvable</em>, meaning it's in a connected subnet. It doesn't check that a device answers. The route installs, ARP for 10.0.12.3 fails, and traffic is dropped.</p>"
+  },
+  {
+   "id": "d3-09",
+   "domain": 3,
+   "topic": "3.3",
+   "type": "single",
+   "prompt": "<p>An OSPF router has no <code>router-id</code> command. It has Loopback0 10.255.0.1 and interfaces 192.168.50.1 and 172.16.0.1, all up. What is its router ID?</p>",
+   "options": [
+    "192.168.50.1",
+    "172.16.0.1",
+    "10.255.0.1",
+    "0.0.0.0"
+   ],
+   "answer": 2,
+   "explain": "<p>The order is: the manual router-id, then the highest IP on an up loopback, then the highest IP on an up physical interface. A loopback exists, so it wins even though its IP is lower.</p>"
+  },
+  {
+   "id": "d3-10",
+   "domain": 3,
+   "topic": "3.3",
+   "type": "single",
+   "prompt": "<p>Four routers share an Ethernet segment, all starting together. Which becomes DR?</p><pre><code>R1  priority 1    RID 1.1.1.1\nR2  priority 100  RID 2.2.2.2\nR3  priority 100  RID 3.3.3.3\nR4  priority 0    RID 9.9.9.9</code></pre>",
+   "options": [
+    "R4",
+    "R3",
+    "R2",
+    "R1"
+   ],
+   "answer": 1,
+   "explain": "<p>The highest priority wins first (R2 and R3 tie at 100), then the highest router ID: R3. R4 has priority 0, so it can never be DR or BDR. R2 becomes BDR.</p>"
+  },
+  {
+   "id": "d3-11",
+   "domain": 3,
+   "topic": "3.3",
+   "type": "single",
+   "prompt": "<p>All links are FastEthernet or GigabitEthernet, yet OSPF picks a path over FastEthernet links that is clearly slower. Why, and what fixes it?</p>",
+   "options": [
+    "OSPF ignores bandwidth; use static routes",
+    "With the default 100 Mb/s reference bandwidth, both get cost 1. Raise it with <code>auto-cost reference-bandwidth</code> on every router",
+    "The DR prefers FastEthernet",
+    "Hello timers differ on GigabitEthernet"
+   ],
+   "answer": 1,
+   "explain": "<p>Cost = reference \u00f7 interface bandwidth, with a minimum of 1. At 100 Mb/s reference, every link of 100 Mb/s or faster costs 1. Set the same higher reference (for example 10000) on all routers.</p>"
+  },
+  {
+   "id": "d3-12",
+   "domain": 3,
+   "topic": "3.3",
+   "type": "single",
+   "prompt": "<p>Which configuration enables OSPFv3 for IPv6 on Gi0/0 in area 0 on a router with <strong>no IPv4 addresses</strong>?</p>",
+   "options": [
+    "ipv6 router ospf 1, router-id 1.1.1.1, then under Gi0/0: ipv6 ospf 1 area 0",
+    "router ospf 1, then network 2001:db8::/64 area 0",
+    "ipv6 router ospf 1 alone; the router ID is derived from the IPv6 address",
+    "interface Gi0/0: ospfv3 area 0"
+   ],
+   "answer": 0,
+   "explain": "<p>OSPFv3 is enabled per interface with <code>ipv6 ospf &lt;pid&gt; area &lt;a&gt;</code>. Its router ID is still a 32-bit dotted number, so with no IPv4 address it must be set manually. IPv6 unicast routing must also be on.</p>"
+  },
+  {
+   "id": "d3-13",
+   "domain": 3,
+   "topic": "3.3",
+   "type": "single",
+   "prompt": "<p>Which <code>network</code> statement enables OSPF on an interface with IP 10.1.1.1/30 and no others?</p>",
+   "options": [
+    "network 10.1.1.0 255.255.255.252 area 0",
+    "network 10.1.1.1 0.0.0.0 area 0",
+    "network 10.1.1.0 0.0.0.255 area 0",
+    "network 10.0.0.0 0.255.255.255 area 0"
+   ],
+   "answer": 1,
+   "explain": "<p>A wildcard of 0.0.0.0 matches exactly 10.1.1.1. The /24 and /8 wildcards would also catch other interfaces in those ranges. OSPF network statements take wildcards, not subnet masks.</p>"
+  },
+  {
+   "id": "d3-14",
+   "domain": 3,
+   "topic": "3.3",
+   "type": "single",
+   "prompt": "<p>Two routers on a /30 link reach FULL, but the routes they learn from each other are unusable. One side's interface has <code>ip ospf network point-to-point</code> and the other is the default broadcast type. What is the problem?</p>",
+   "options": [
+    "Nothing: network types don't need to match",
+    "A network type mismatch: the broadcast side expects a DR, so routes don't calculate correctly. Make both sides match",
+    "The area must be different",
+    "The hello timers are always different on point-to-point links"
+   ],
+   "answer": 1,
+   "explain": "<p>The timers match (10/40), so they can become adjacent, but the point-to-point vs broadcast mismatch breaks route calculation. Set the same network type on both ends.</p>"
+  },
+  {
+   "id": "d3-15",
+   "domain": 3,
+   "topic": "3.4",
+   "type": "multi",
+   "prompt": "<p>Read the output. Which statements are true? (Choose two.)</p><pre><code>R2# show standby brief\nInterface   Grp  Pri P State   Active          Standby         Virtual IP\nGi0/1       5    90  P Standby 10.1.5.3        local           10.1.5.254</code></pre>",
+   "options": [
+    "R2 is the active gateway for group 5",
+    "The hosts' default gateway should be 10.1.5.254",
+    "R2 is configured to pre-empt",
+    "R2 has priority 100",
+    "10.1.5.3 is the virtual IP"
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "explain": "<p>R2 is <em>Standby</em> (10.1.5.3 is Active), its priority is 90, and P means pre-emption is configured. Hosts point at the virtual IP, 10.1.5.254.</p>"
+  },
+  {
+   "id": "d3-16",
+   "domain": 3,
+   "topic": "3.4",
+   "type": "multi",
+   "prompt": "<p>Which statements describe VRRP rather than HSRP? (Choose two.)</p>",
+   "options": [
+    "It is an open standard",
+    "The roles are called Master and Backup",
+    "The roles are called Active and Standby",
+    "It is Cisco proprietary",
+    "Its virtual MAC is 0000.0c07.acXX"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explain": "<p>VRRP (RFC 5798) uses Master and Backup, and its virtual MAC is 0000.5e00.01XX. HSRP is Cisco proprietary, uses Active and Standby, and HSRPv1's virtual MAC is 0000.0c07.acXX.</p>"
+  },
+  {
+   "id": "d4-01",
+   "domain": 4,
+   "topic": "4.1",
+   "type": "single",
+   "prompt": "<p>An organisation wants per-command authorization and full payload encryption for administrators logging into routers. Which AAA protocol fits best?</p>",
+   "options": [
+    "RADIUS",
+    "TACACS+",
+    "LDAP",
+    "SNMPv3"
+   ],
+   "answer": 1,
+   "explain": "<p>TACACS+ (TCP 49) separates authentication, authorization and accounting, can authorize each command, and encrypts the whole body. RADIUS (UDP 1812/1813) encrypts only the password and is mostly used for network access.</p>"
+  },
+  {
+   "id": "d4-02",
+   "domain": 4,
+   "topic": "4.1",
+   "type": "single",
+   "prompt": "<p>VTY lines have <code>login local</code> and <code>transport input ssh</code>, but SSH logins fail with \"no local username\". What is missing?</p>",
+   "options": [
+    "A line password",
+    "A local account such as <code>username admin secret \u2026</code>",
+    "<code>enable secret</code>",
+    "<code>service password-encryption</code>"
+   ],
+   "answer": 1,
+   "explain": "<p><code>login local</code> checks the local username database. With no usernames configured, no one can log in.</p>"
+  },
+  {
+   "id": "d4-03",
+   "domain": 4,
+   "topic": "4.1",
+   "type": "single",
+   "prompt": "<p>Admins must authenticate against TACACS+, and still be able to log in with local accounts if every TACACS+ server is unreachable. Which method list does this?</p>",
+   "options": [
+    "aaa authentication login default local group tacacs+",
+    "aaa authentication login default group tacacs+ local",
+    "aaa authentication login default group tacacs+",
+    "aaa authorization exec default local"
+   ],
+   "answer": 1,
+   "explain": "<p>Methods are tried in order, and the next one is used only if the previous one returns an <em>error</em> (unreachable), not a rejection. TACACS+ first, then local.</p>"
+  },
+  {
+   "id": "d4-04",
+   "domain": 4,
+   "topic": "4.2",
+   "type": "single",
+   "prompt": "<p>Which method copies a router's configuration to a server with both authentication and encryption?</p>",
+   "options": [
+    "TFTP",
+    "FTP",
+    "SCP",
+    "HTTP"
+   ],
+   "answer": 2,
+   "explain": "<p>SCP and SFTP run over SSH (TCP 22). TFTP (UDP 69) has no authentication or encryption, and FTP sends credentials in clear text.</p>"
+  },
+  {
+   "id": "d4-05",
+   "domain": 4,
+   "topic": "4.2",
+   "type": "multi",
+   "prompt": "<p>Before a Cisco router can act as an SCP server, which must be in place? (Choose two.)</p>",
+   "options": [
+    "SSH configured and working (hostname, domain name, RSA keys)",
+    "<code>ip scp server enable</code>",
+    "A TFTP server",
+    "<code>ip ftp username</code>",
+    "Telnet enabled on VTY lines"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explain": "<p>SCP rides on SSH, and the IOS SCP server must be enabled. In practice AAA authorization is also configured so the user gets a privileged session.</p>"
+  },
+  {
+   "id": "d4-06",
+   "domain": 4,
+   "topic": "4.3",
+   "type": "single",
+   "prompt": "<p>PAT is configured, but no translations appear and inside hosts can't reach the internet.</p><pre><code>access-list 1 permit 192.168.1.0 0.0.0.255\nip nat inside source list 1 interface GigabitEthernet0/1 overload\ninterface GigabitEthernet0/1\n ip nat outside\ninterface GigabitEthernet0/0\n ip address 192.168.1.1 255.255.255.0</code></pre>",
+   "options": [
+    "The ACL must be extended",
+    "Gi0/0 is missing <code>ip nat inside</code>",
+    "overload can't use an interface address",
+    "PAT needs a pool"
+   ],
+   "answer": 1,
+   "explain": "<p>NAT translates only traffic that moves between an <em>inside</em> and an <em>outside</em> interface. The LAN interface was never marked inside.</p>"
+  },
+  {
+   "id": "d4-07",
+   "domain": 4,
+   "topic": "4.3",
+   "type": "single",
+   "prompt": "<p>In NAT terms, what is the <strong>inside global</strong> address?</p>",
+   "options": [
+    "The private address of an inside host",
+    "The public address that represents an inside host to the outside",
+    "The address of an outside host as seen from the inside",
+    "The router's loopback"
+   ],
+   "answer": 1,
+   "explain": "<p>Inside local is the host's real (private) address, and inside global is the translated public address. Outside local and outside global describe the remote host.</p>"
+  },
+  {
+   "id": "d4-08",
+   "domain": 4,
+   "topic": "4.3",
+   "type": "single",
+   "prompt": "<p>A web server at 192.168.1.10 must always be reachable from the internet as 203.0.113.10. Which command?</p>",
+   "options": [
+    "ip nat inside source static 192.168.1.10 203.0.113.10",
+    "ip nat outside source static 203.0.113.10 192.168.1.10",
+    "ip nat inside source list 1 interface g0/1 overload",
+    "ip nat pool WEB 203.0.113.10 203.0.113.10"
+   ],
+   "answer": 0,
+   "explain": "<p>Static NAT creates a permanent one-to-one mapping, so outside hosts can start connections to the server.</p>"
+  },
+  {
+   "id": "d4-09",
+   "domain": 4,
+   "topic": "4.4",
+   "type": "single",
+   "prompt": "<p>Email to <code>@example.net</code> isn't delivered, but <code>www.example.net</code> resolves and loads. Which DNS record should you check first?</p>",
+   "options": [
+    "A",
+    "MX",
+    "PTR",
+    "AAAA"
+   ],
+   "answer": 1,
+   "explain": "<p>Mail servers look up the domain's <strong>MX</strong> record to find where to deliver. The A record for www has nothing to do with mail routing.</p>"
+  },
+  {
+   "id": "d4-10",
+   "domain": 4,
+   "topic": "4.4",
+   "type": "single",
+   "prompt": "<p>Match the requirement to the record: <code>shop.example.com</code> should simply be another name for <code>web1.example.com</code>.</p>",
+   "options": [
+    "A",
+    "CNAME",
+    "NS",
+    "MX"
+   ],
+   "answer": 1,
+   "explain": "<p>A CNAME is an alias pointing to another name, which then resolves through its own A or AAAA records.</p>"
+  },
+  {
+   "id": "d4-11",
+   "domain": 4,
+   "topic": "4.4",
+   "type": "single",
+   "prompt": "<p>A security tool shows only IP addresses; the analyst wants it to show hostnames. Which record type turns an IP back into a name?</p>",
+   "options": [
+    "PTR",
+    "CNAME",
+    "AAAA",
+    "NS"
+   ],
+   "answer": 0,
+   "explain": "<p>PTR records in the in-addr.arpa (IPv4) and ip6.arpa (IPv6) zones provide reverse lookups.</p>"
+  },
+  {
+   "id": "d4-12",
+   "domain": 4,
+   "topic": "4.4",
+   "type": "single",
+   "prompt": "<p>Users reach a new server by IP, but its name still resolves to the old server's address. The DNS zone was updated an hour ago. What is the most likely explanation?</p>",
+   "options": [
+    "The PTR record is missing",
+    "Cached answers: the old A record's TTL hasn't expired on resolvers and clients",
+    "The server's default gateway is wrong",
+    "The MX record points elsewhere"
+   ],
+   "answer": 1,
+   "explain": "<p>Resolvers and hosts cache answers for the record's TTL. Flush the client cache (<code>ipconfig /flushdns</code>) or wait. Lower TTLs before planned changes.</p>"
+  },
+  {
+   "id": "d4-13",
+   "domain": 4,
+   "topic": "4.4",
+   "type": "single",
+   "prompt": "<p>A new IPv6-only client can't reach <code>app.example.com</code> by name, while IPv4 clients can. Which record is likely missing?</p>",
+   "options": [
+    "A",
+    "AAAA",
+    "MX",
+    "NS"
+   ],
+   "answer": 1,
+   "explain": "<p>IPv6 addresses are published in <strong>AAAA</strong> records. A records hold IPv4 addresses.</p>"
+  },
+  {
+   "id": "d4-14",
+   "domain": 4,
+   "topic": "4.5",
+   "type": "single",
+   "prompt": "<p>Which statement about IPsec is correct?</p>",
+   "options": [
+    "AH provides encryption and integrity",
+    "ESP can provide confidentiality (encryption), integrity and authentication",
+    "Transport mode encapsulates the whole original IP packet in a new header",
+    "Site-to-site VPNs require software on every host"
+   ],
+   "answer": 1,
+   "explain": "<p>ESP encrypts and authenticates, while AH only authenticates. Tunnel mode wraps the whole original packet in a new IP header, which is typical for site-to-site. Transport mode protects only the payload. Site-to-site VPNs are built between gateways, so hosts need nothing.</p>"
+  },
+  {
+   "id": "d4-15",
+   "domain": 4,
+   "topic": "4.5",
+   "type": "single",
+   "prompt": "<p>Employees working from home need encrypted access to the corporate network from their laptops. Which solution fits?</p>",
+   "options": [
+    "Site-to-site IPsec VPN",
+    "Remote-access VPN (an IPsec or TLS client on each laptop)",
+    "GRE tunnel without encryption",
+    "Static NAT"
+   ],
+   "answer": 1,
+   "explain": "<p>Remote-access VPNs connect individual devices running VPN client software. Site-to-site VPNs connect whole networks through gateways.</p>"
+  },
+  {
+   "id": "d4-16",
+   "domain": 4,
+   "topic": "4.6",
+   "type": "single",
+   "prompt": "<p>A <strong>standard</strong> ACL must stop host 10.1.1.50 from reaching the 10.3.3.0/24 server LAN only, while it keeps access to everything else. Where should it be applied?</p>",
+   "options": [
+    "Inbound on the interface nearest 10.1.1.50",
+    "Outbound on the router interface facing the 10.3.3.0/24 LAN",
+    "Inbound on every router",
+    "On the VTY lines"
+   ],
+   "answer": 1,
+   "explain": "<p>Standard ACLs match only the source, so place them as close to the <strong>destination</strong> as possible. Otherwise the host is blocked from everything behind that point.</p>"
+  },
+  {
+   "id": "d4-17",
+   "domain": 4,
+   "topic": "4.6",
+   "type": "single",
+   "prompt": "<p>What does this ACL do to Telnet from 10.1.1.0/24 to 10.2.2.10?</p><pre><code>access-list 110 permit ip 10.1.1.0 0.0.0.255 any\naccess-list 110 deny tcp 10.1.1.0 0.0.0.255 host 10.2.2.10 eq 23</code></pre>",
+   "options": [
+    "It is denied by the second line",
+    "It is permitted by the first line; the deny is never reached",
+    "It is denied by the implicit deny",
+    "It depends on the interface direction"
+   ],
+   "answer": 1,
+   "explain": "<p>ACLs are processed top-down, and the first match wins. Put the specific deny first.</p>"
+  },
+  {
+   "id": "d4-18",
+   "domain": 4,
+   "topic": "4.6",
+   "type": "single",
+   "prompt": "<p>An ACL meant to filter traffic <em>from</em> the LAN is applied with <code>ip access-group 120 out</code> on the LAN interface. What is the effect?</p>",
+   "options": [
+    "It filters traffic leaving the LAN as intended",
+    "It filters traffic going <em>to</em> the LAN instead, because out means leaving the router through that interface",
+    "It filters nothing",
+    "It filters both directions"
+   ],
+   "answer": 1,
+   "explain": "<p>Direction is from the router's point of view. Traffic from the LAN enters the router on that interface, so it needs <code>in</code>.</p>"
+  },
+  {
+   "id": "d4-19",
+   "domain": 4,
+   "topic": "4.6",
+   "type": "text",
+   "prompt": "<p>Which wildcard mask matches only the hosts 192.168.10.0 \u2013 192.168.10.63?</p>",
+   "options": null,
+   "answer": [
+    "0.0.0.63"
+   ],
+   "explain": "<p>The range is a /26 (block 64), so the wildcard is 255.255.255.255 \u2212 255.255.255.192 = 0.0.0.63.</p>"
+  },
+  {
+   "id": "d4-20",
+   "domain": 4,
+   "topic": "4.7",
+   "type": "single",
+   "prompt": "<p>After DHCP snooping is enabled on access switch SW1, no client gets an address. The DHCP server sits behind the uplink Gi0/48. What was missed?</p>",
+   "options": [
+    "ip dhcp snooping trust on Gi0/48",
+    "Port security on access ports",
+    "ip helper-address on Gi0/48",
+    "DAI on the uplink"
+   ],
+   "answer": 0,
+   "explain": "<p>Every port is untrusted by default, and DHCP server messages (OFFER, ACK) arriving on untrusted ports are dropped. Trust the uplink toward the legitimate server.</p>"
+  },
+  {
+   "id": "d4-21",
+   "domain": 4,
+   "topic": "4.7",
+   "type": "single",
+   "prompt": "<p>Dynamic ARP Inspection is enabled in VLAN 10. DHCP clients work, but a printer with a static IP can no longer communicate. Why?</p>",
+   "options": [
+    "DAI blocks all static IPs by design and can't be changed",
+    "DAI validates ARP against the DHCP snooping binding table, which has no entry for the static host. Add an ARP ACL or a static binding",
+    "The printer needs a voice VLAN",
+    "Storm control is dropping ARP"
+   ],
+   "answer": 1,
+   "explain": "<p>The printer never got a DHCP lease, so it has no binding and its ARPs fail validation. Use an ARP ACL (<code>ip arp inspection filter</code>) or a static snooping binding.</p>"
+  },
+  {
+   "id": "d4-22",
+   "domain": 4,
+   "topic": "4.7",
+   "type": "single",
+   "prompt": "<p>Port security on Gi0/5 has <code>maximum 1</code> and the default violation mode. A user plugs in a small hub with two PCs. What happens?</p>",
+   "options": [
+    "The second MAC is dropped silently; the first keeps working",
+    "The port goes err-disabled",
+    "Both PCs work",
+    "A syslog message is sent but nothing is dropped"
+   ],
+   "answer": 1,
+   "explain": "<p>The default violation mode is <strong>shutdown</strong>: the port goes err-disabled. <em>restrict</em> drops the traffic and logs it, while <em>protect</em> drops it silently.</p>"
+  },
+  {
+   "id": "d4-23",
+   "domain": 4,
+   "topic": "4.7",
+   "type": "single",
+   "prompt": "<p>A loop on an unmanaged switch sends a broadcast flood into access port Gi0/12. Which feature limits broadcast traffic on that port to a threshold and can shut the port down?</p>",
+   "options": [
+    "Storm control",
+    "RA guard",
+    "DHCP snooping",
+    "Port security"
+   ],
+   "answer": 0,
+   "explain": "<p><code>storm-control broadcast level \u2026</code> drops traffic above the threshold. With <code>storm-control action shutdown</code> it err-disables the port.</p>"
+  },
+  {
+   "id": "d4-24",
+   "domain": 4,
+   "topic": "4.7",
+   "type": "single",
+   "prompt": "<p>IPv6 hosts suddenly use an unknown default router that a user's laptop is advertising. Which switch feature prevents this on access ports?</p>",
+   "options": [
+    "DHCP snooping",
+    "RA guard",
+    "Dynamic ARP Inspection",
+    "BPDU guard"
+   ],
+   "answer": 1,
+   "explain": "<p>IPv6 hosts learn default routers from Router Advertisements. RA guard blocks RAs arriving on ports where no router should exist.</p>"
+  },
+  {
+   "id": "d5-01",
+   "domain": 5,
+   "topic": "5.1",
+   "type": "single",
+   "prompt": "<p>What distinguishes an <strong>agentic</strong> AI system in network operations from a chat assistant that only answers questions?</p>",
+   "options": [
+    "It is trained only on network data",
+    "It can plan steps and take actions with tools (run show commands, open tickets, propose or push changes) toward a goal",
+    "It never needs human approval",
+    "It replaces the need for monitoring"
+   ],
+   "answer": 1,
+   "explain": "<p>Agentic AI pursues a goal over several steps and uses tools to act. That's why guardrails, least-privilege access and human approval for changes matter.</p>"
+  },
+  {
+   "id": "d5-02",
+   "domain": 5,
+   "topic": "5.1",
+   "type": "single",
+   "prompt": "<p>An AI assistant reviewing slow STP convergence recommends: <em>\"Run <code>no spanning-tree vlan 1-4094</code> on all switches.\"</em> What should the engineer do?</p>",
+   "options": [
+    "Apply it, since AI recommendations are validated",
+    "Reject it: disabling STP risks broadcast storms from loops. Investigate convergence instead (Rapid PVST+, PortFast on edge ports)",
+    "Apply it only on the core",
+    "Apply it and enable BPDU filter"
+   ],
+   "answer": 1,
+   "explain": "<p>The v2.0 exam expects you to <em>evaluate</em> AI output. Disabling STP in a redundant topology invites loops. A sound fix is RSTP plus PortFast and BPDU guard on edge ports.</p>"
+  },
+  {
+   "id": "d5-03",
+   "domain": 5,
+   "topic": "5.2",
+   "type": "single",
+   "prompt": "<p>Which prompt is best for asking a public generative AI tool to review an access-switch config?</p>",
+   "options": [
+    "\"Fix my switch.\" plus the full running-config",
+    "\"Act as a network engineer. Review the sanitized config below (passwords, keys and public IPs removed) for Layer 2 security gaps. Answer as a table: issue, risk, fix command.\"",
+    "\"Here are our TACACS+ keys, check they're strong.\"",
+    "\"Write me a new config for every switch.\""
+   ],
+   "answer": 1,
+   "explain": "<p>A good prompt sets a <strong>persona</strong>, gives clear <strong>instructions</strong>, specifies the <strong>output format</strong> and respects <strong>data classification</strong> by removing secrets before sharing.</p>"
+  },
+  {
+   "id": "d5-04",
+   "domain": 5,
+   "topic": "5.2",
+   "type": "multi",
+   "prompt": "<p>Before pasting <code>show running-config</code> into an external AI service, which items must be removed or masked? (Choose two.)</p>",
+   "options": [
+    "enable secret and username secrets, plus SNMP communities and pre-shared keys",
+    "Interface descriptions such as \"Uplink to core\"",
+    "Public IP addresses and other information that identifies the organisation, as policy requires",
+    "The word <code>interface</code>",
+    "VLAN numbers"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "explain": "<p>Data classification: credentials and keys must never leave, and identifying information (public IPs, names) is usually restricted too. Generic structure such as VLAN numbers or descriptions is normally fine.</p>"
+  },
+  {
+   "id": "d5-05",
+   "domain": 5,
+   "topic": "5.3",
+   "type": "single",
+   "prompt": "<p>Which statement best describes <strong>controller-based</strong> management?</p>",
+   "options": [
+    "Each device is configured by hand through its own CLI",
+    "A central controller holds the intent and pushes config to devices through southbound APIs, while apps use its northbound API",
+    "Devices are managed only through SNMP traps",
+    "Configuration files are stored only on each device"
+   ],
+   "answer": 1,
+   "explain": "<p>Controllers sit between administrators and devices: northbound APIs (REST) face apps and scripts, and southbound protocols (NETCONF, RESTCONF, SSH, OpenFlow and others) face devices.</p>"
+  },
+  {
+   "id": "d5-06",
+   "domain": 5,
+   "topic": "5.3",
+   "type": "single",
+   "prompt": "<p>A team keeps network configuration as declarative files in Git, reviews changes through pull requests, and applies them automatically. Which approach is this?</p>",
+   "options": [
+    "Device-based management",
+    "Infrastructure as code",
+    "Cloud-managed networking",
+    "Out-of-band management"
+   ],
+   "answer": 1,
+   "explain": "<p>Infrastructure as code treats configuration like software: versioned, reviewed, tested and applied by tooling.</p>"
+  },
+  {
+   "id": "d5-07",
+   "domain": 5,
+   "topic": "5.4",
+   "type": "multi",
+   "prompt": "<p>Which statements about SNMP are correct? (Choose two.)</p>",
+   "options": [
+    "Managers poll agents on UDP 161; agents send traps to UDP 162",
+    "SNMPv2c provides encryption",
+    "SNMPv3 can provide authentication and encryption (authPriv)",
+    "Traps are requests sent from the manager to the agent",
+    "SNMP uses TCP 22"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "explain": "<p>Gets and sets go to the agent on UDP 161, and unsolicited traps or informs go to the manager on UDP 162. Only SNMPv3 adds real security. v2c uses clear-text community strings.</p>"
+  },
+  {
+   "id": "d5-08",
+   "domain": 5,
+   "topic": "5.5",
+   "type": "multi",
+   "prompt": "<p>Which statements describe Ansible? (Choose two.)</p>",
+   "options": [
+    "It is agentless and typically connects to network devices over SSH",
+    "It requires an agent installed on each router",
+    "Playbooks are written in YAML",
+    "It uses a pull model in which devices fetch config from a master",
+    "Playbooks are written in Ruby"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "explain": "<p>Ansible pushes from a control node over SSH (or APIs) with no agents, and it describes tasks in YAML playbooks. Puppet and Chef are the agent- and pull-based tools.</p>"
+  },
+  {
+   "id": "d5-09",
+   "domain": 5,
+   "topic": "5.6",
+   "type": "single",
+   "prompt": "<p>A router has <code>logging trap warnings</code>. Which severity levels are sent to the syslog server?</p>",
+   "options": [
+    "Only level 4",
+    "Levels 0 \u2013 4",
+    "Levels 4 \u2013 7",
+    "All levels"
+   ],
+   "answer": 1,
+   "explain": "<p>Setting a level sends that level and everything more severe, which means lower numbers: emergencies (0), alerts (1), critical (2), errors (3), warnings (4).</p>"
+  },
+  {
+   "id": "d5-10",
+   "domain": 5,
+   "topic": "5.6",
+   "type": "single",
+   "prompt": "<p>Interpret this message.</p><pre><code>Mar 12 09:14:03: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on GigabitEthernet0/0 from FULL to DOWN, Neighbor Down: Dead timer expired</code></pre>",
+   "options": [
+    "Facility OSPF, severity 5 (notification): R2 stopped sending hellos, or they stopped arriving, for the dead interval",
+    "Severity 5 means emergency",
+    "An MTU mismatch",
+    "The local router's OSPF process crashed"
+   ],
+   "answer": 0,
+   "explain": "<p>The format is %FACILITY-SEVERITY-MNEMONIC. Level 5 is <em>notifications</em>. \"Dead timer expired\" means no hellos arrived within the dead interval: the link, the neighbour, or a hello filter.</p>"
+  },
+  {
+   "id": "d5-11",
+   "domain": 5,
+   "topic": "5.6",
+   "type": "text",
+   "prompt": "<p>Which severity name corresponds to syslog level 3?</p>",
+   "options": null,
+   "answer": [
+    "errors",
+    "error",
+    "err"
+   ],
+   "explain": "<p>0 emergencies, 1 alerts, 2 critical, 3 errors, 4 warnings, 5 notifications, 6 informational, 7 debugging.</p>"
+  }
+ ]
+}
