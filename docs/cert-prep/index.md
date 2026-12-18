@@ -33,6 +33,13 @@ Organised by the five domains of the v2.0 exam outline, with their weights:
 | [Part 4](part-4/index.md) | Network Services & Security | 20% |
 | [Part 5](part-5/index.md) | AI, Network Operations & Management | 10% |
 
+## Reference
+
+- [Command cheat sheet](reference/cheat-sheet.md): IOS commands by topic, printable.
+- [Diagrams](reference/diagrams.md): STP root and port roles, OSPF neighbour states, the DR/BDR election.
+- [Subnetting reference](reference/subnetting.md): prefix tables and the method.
+- Networking terms are in the site [Lexicon](../lexicon.md).
+
 ## Your data
 
 Quiz answers, notes, highlights and progress are stored **only in this browser** (`localStorage`). There is no account and nothing is sent anywhere. Export a backup from [Your data](backup.md) now and then, and before clearing your browser or switching machines.

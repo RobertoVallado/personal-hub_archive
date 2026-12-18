@@ -326,3 +326,45 @@
 }
 .md-typeset .cp-ui table tbody tr:hover { background: var(--md-typeset-table-color--light, transparent); }
 .md-typeset .cp-ui table .cp-meter { margin-bottom: 0.3em; }
+
+/* ------------------------------------------------ backup status + export banner */
+.md-typeset .cp-backup__status { margin: 0.4em 0; font-size: 0.85em; }
+.md-typeset .cp-export-banner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem;
+  margin: 0 0 1rem; padding: 0.6rem 0.8rem; font-size: 0.8rem;
+  border: 1px solid var(--md-accent-fg-color); border-left-width: 4px; border-radius: var(--cp-radius);
+  background: var(--md-code-bg-color);
+}
+.md-typeset .cp-export-banner__actions { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.md-typeset .cp-export-banner a.cp-btn { text-decoration: none; }
+
+/* ------------------------------------------------ print (cheat sheets) */
+.md-typeset .cp-print-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 0 0 1rem; font-size: 0.8rem; }
+
+@media print {
+  .cp-export-banner, .cp-print-bar, .cp-hl-toolbar, .cp-hl-pop { display: none !important; }
+
+  body:has(.cp-print-bar) .md-header,
+  body:has(.cp-print-bar) .md-tabs,
+  body:has(.cp-print-bar) .md-sidebar,
+  body:has(.cp-print-bar) .md-footer,
+  body:has(.cp-print-bar) .md-content__button,
+  body:has(.cp-print-bar) .md-source-file,
+  body:has(.cp-print-bar) .headerlink { display: none !important; }
+
+  body:has(.cp-print-bar) .md-main__inner { margin: 0; }
+  body:has(.cp-print-bar) .md-content { max-width: none; margin: 0; }
+  body:has(.cp-print-bar) .md-content__inner { margin: 0; padding: 0; }
+  body:has(.cp-print-bar) .md-typeset { font-size: 9pt; line-height: 1.35; color: #000; }
+  body:has(.cp-print-bar) .md-typeset h1 { font-size: 16pt; margin: 0 0 0.4em; color: #000; }
+  body:has(.cp-print-bar) .md-typeset h2 { font-size: 12pt; margin: 1em 0 0.3em; color: #000; break-after: avoid; page-break-after: avoid; }
+  body:has(.cp-print-bar) .md-typeset table:not([class]) {
+    display: table; width: 100%; font-size: 8pt; border: 1px solid #999; break-inside: avoid; page-break-inside: avoid;
+  }
+  body:has(.cp-print-bar) .md-typeset table:not([class]) th,
+  body:has(.cp-print-bar) .md-typeset table:not([class]) td { padding: 0.2em 0.5em; border: 1px solid #bbb; color: #000; }
+  body:has(.cp-print-bar) .md-typeset table:not([class]) th { background: #eee !important; }
+  body:has(.cp-print-bar) .md-typeset code { background: none; color: #000; padding: 0; font-size: 0.95em; }
+  body:has(.cp-print-bar) .md-typeset a { color: #000; text-decoration: none; }
+  body:has(.cp-print-bar) .md-typeset__scrollwrap, body:has(.cp-print-bar) .md-typeset__table { overflow: visible; display: block; }
+}
