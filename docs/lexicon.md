@@ -247,3 +247,297 @@ Commonly used in databases and ORMs. In Entity Framework Core, a row version or 
 * [Wikipedia: Optimistic concurrency control](https://en.wikipedia.org/wiki/Optimistic_concurrency_control)
 
 ---
+
+### VLAN (Virtual LAN)
+
+**Definition**
+A logical broadcast domain carved out of a physical switch, or a group of switches. Ports in different VLANs cannot talk at Layer 2, even on the same switch; traffic between them must be routed.
+
+**Context / Usage**
+Used to separate users, voice, servers and management without separate hardware. A port carries one VLAN as an *access* port, or many as a *trunk*. Practised in the Cert Prep [VLANs and trunks lab](cert-prep/labs/vlans-trunks.md).
+
+**References**
+
+* [Wikipedia: VLAN](https://en.wikipedia.org/wiki/VLAN)
+
+---
+
+### IEEE 802.1Q (Trunking)
+
+**Definition**
+The standard for carrying several VLANs over one link by inserting a 4-byte tag with a 12-bit VLAN ID into each Ethernet frame. Frames in the *native* VLAN cross the trunk untagged.
+
+**Context / Usage**
+Configured on switch-to-switch and switch-to-router links. A native VLAN mismatch between the two ends quietly leaks traffic between VLANs and is a classic troubleshooting case.
+
+**References**
+
+* [Wikipedia: IEEE 802.1Q](https://en.wikipedia.org/wiki/IEEE_802.1Q)
+
+---
+
+### Spanning Tree Protocol (STP)
+
+**Definition**
+A Layer 2 protocol that prevents switching loops by electing a root bridge and putting redundant ports into a blocking state, keeping one loop-free path between any two switches.
+
+**Context / Usage**
+On by default on switches. Rapid STP (802.1w) converges in seconds instead of 30–50 seconds. The root election and port roles are drawn out in the Cert Prep [diagrams](cert-prep/reference/diagrams.md#stp-root-bridge-and-port-roles).
+
+**References**
+
+* [Wikipedia: Spanning Tree Protocol](https://en.wikipedia.org/wiki/Spanning_Tree_Protocol)
+
+---
+
+### EtherChannel (Link Aggregation)
+
+**Definition**
+Bundling several physical links between two devices into one logical link, so that STP sees a single port and traffic is load-shared across the members.
+
+**Context / Usage**
+Negotiated with LACP (the open standard, 802.3ad/802.1AX) or Cisco's PAgP, or forced on statically. All member ports must match in speed, duplex and VLAN settings.
+
+**References**
+
+* [Wikipedia: Link aggregation](https://en.wikipedia.org/wiki/Link_aggregation)
+
+---
+
+### Subnet
+
+**Definition**
+A range of IP addresses that share the same network prefix, defined by a prefix length or mask. Devices in the same subnet reach each other directly; anything else goes through a router.
+
+**Context / Usage**
+Every interface address implies a network address (all host bits 0) and a broadcast address (all host bits 1). A /24 holds 254 usable hosts; a /30 holds 2. Drilled in the Cert Prep [subnetting trainer](cert-prep/practice/subnetting.md).
+
+**References**
+
+* [Wikipedia: Subnet](https://en.wikipedia.org/wiki/Subnet)
+
+---
+
+### CIDR (Classless Inter-Domain Routing)
+
+**Definition**
+Addressing in which the network/host boundary can sit at any bit, written as a prefix length such as `/26`, replacing the fixed class A/B/C boundaries.
+
+**Context / Usage**
+Makes variable-length subnetting (VLSM) and route summarisation possible. The prefix lengths, masks and block sizes are tabulated in the Cert Prep [subnetting reference](cert-prep/reference/subnetting.md).
+
+**References**
+
+* [Wikipedia: Classless Inter-Domain Routing](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing)
+
+---
+
+### Longest Prefix Match
+
+**Definition**
+The rule a router uses to choose between routing table entries that all contain the destination: the most specific route (the longest prefix) wins, regardless of administrative distance or metric.
+
+**Context / Usage**
+A packet to 10.1.1.5 matching both 10.0.0.0/8 and 10.1.1.0/24 follows the /24. The default route 0.0.0.0/0 matches everything and is used only when nothing more specific does.
+
+**References**
+
+* [Wikipedia: Longest prefix match](https://en.wikipedia.org/wiki/Longest_prefix_match)
+
+---
+
+### Administrative Distance (AD)
+
+**Definition**
+A trust value from 0 to 255 that a router uses to choose between routes to the *same* prefix learned from different sources. Lower is preferred.
+
+**Context / Usage**
+Connected 0, static 1, eBGP 20, EIGRP 90, OSPF 110, RIP 120. A floating static route sets a higher AD on purpose so it only appears when the dynamic route disappears.
+
+**References**
+
+* [Wikipedia: Administrative distance](https://en.wikipedia.org/wiki/Administrative_distance)
+
+---
+
+### OSPF (Open Shortest Path First)
+
+**Definition**
+A link-state interior routing protocol. Routers flood link-state advertisements within an area, build an identical map of the network, and each runs Dijkstra's algorithm to compute the shortest paths by cost.
+
+**Context / Usage**
+The routing protocol the exam focuses on. Neighbours must agree on area, subnet, timers and authentication. On Ethernet segments a DR and BDR are elected to reduce flooding; see the Cert Prep [DR/BDR diagram](cert-prep/reference/diagrams.md#ospf-drbdr-election).
+
+**References**
+
+* [Wikipedia: Open Shortest Path First](https://en.wikipedia.org/wiki/Open_Shortest_Path_First)
+
+---
+
+### First Hop Redundancy Protocol (FHRP)
+
+**Definition**
+A family of protocols (HSRP, VRRP, GLBP) that let two or more routers share a virtual IP and MAC address, so hosts keep their default gateway if one router fails.
+
+**Context / Usage**
+Hosts are configured with the virtual address. One router is active and answers for it; a standby takes over within seconds. Priority and pre-emption decide which router is active.
+
+**References**
+
+* [Wikipedia: First-hop redundancy protocol](https://en.wikipedia.org/wiki/First-hop_redundancy_protocol)
+
+---
+
+### ARP (Address Resolution Protocol)
+
+**Definition**
+The protocol that finds the MAC address belonging to an IPv4 address on the local segment: a broadcast request, answered by a unicast reply.
+
+**Context / Usage**
+Runs before the first frame to any local host or the default gateway. Spoofed replies are the basis of man-in-the-middle attacks, which Dynamic ARP Inspection blocks. IPv6 uses Neighbor Discovery instead.
+
+**References**
+
+* [Wikipedia: Address Resolution Protocol](https://en.wikipedia.org/wiki/Address_Resolution_Protocol)
+
+---
+
+### DHCP (Dynamic Host Configuration Protocol)
+
+**Definition**
+A protocol that leases an IP address, mask, default gateway and DNS servers to a client, using the four-message Discover, Offer, Request, Acknowledge exchange.
+
+**Context / Usage**
+The client's first messages are broadcasts, so a router between client and server needs `ip helper-address` to relay them. DHCP snooping stops rogue servers handing out bad gateways.
+
+**References**
+
+* [Wikipedia: Dynamic Host Configuration Protocol](https://en.wikipedia.org/wiki/Dynamic_Host_Configuration_Protocol)
+
+---
+
+### NAT (Network Address Translation)
+
+**Definition**
+Rewriting IP addresses (and, with PAT, ports) in packets as they cross a router, typically to let private RFC 1918 addresses reach the internet through a public one.
+
+**Context / Usage**
+Static NAT maps one inside address to one outside address; dynamic NAT uses a pool; PAT (NAT overload) shares a single address among many hosts by tracking ports. Inside local, inside global, outside local and outside global name the four address views.
+
+**References**
+
+* [Wikipedia: Network address translation](https://en.wikipedia.org/wiki/Network_address_translation)
+
+---
+
+### Access Control List (ACL)
+
+**Definition**
+An ordered list of permit and deny entries that a router checks top to bottom against a packet, stopping at the first match. An implicit "deny everything" ends every list.
+
+**Context / Usage**
+Standard ACLs match only the source address and are placed close to the destination; extended ACLs match protocol, source, destination and ports and are placed close to the source. Addresses are matched with wildcard masks.
+
+**References**
+
+* [Wikipedia: Access-control list](https://en.wikipedia.org/wiki/Access-control_list)
+
+---
+
+### DHCP Snooping
+
+**Definition**
+A switch security feature that classifies ports as trusted or untrusted and drops DHCP server messages arriving on untrusted ports, while building a table of which IP was leased to which MAC on which port.
+
+**Context / Usage**
+Stops rogue DHCP servers. The binding table it builds is reused by Dynamic ARP Inspection and IP Source Guard. Uplinks towards the legitimate server are set as trusted.
+
+**References**
+
+* [Wikipedia: DHCP snooping](https://en.wikipedia.org/wiki/DHCP_snooping)
+
+---
+
+### Wi-Fi Protected Access (WPA2 / WPA3)
+
+**Definition**
+The security certifications for wireless LANs. WPA2 uses AES-CCMP encryption; WPA3 adds SAE, which resists offline password guessing, and requires protected management frames.
+
+**Context / Usage**
+Both come in *Personal* mode (a pre-shared key) and *Enterprise* mode (802.1X with a RADIUS server). Configured per WLAN on a wireless LAN controller; see the Cert Prep [wireless lab](cert-prep/labs/wireless.md).
+
+**References**
+
+* [Wikipedia: Wi-Fi Protected Access](https://en.wikipedia.org/wiki/Wi-Fi_Protected_Access)
+
+---
+
+### IPv6 Address
+
+**Definition**
+A 128-bit address written as eight groups of four hex digits. Leading zeros in a group may be dropped, and one run of all-zero groups may be replaced by `::`.
+
+**Context / Usage**
+Global unicast (2000::/3), unique local (FC00::/7), link-local (FE80::/10) and multicast (FF00::/8) are the types to recognise. Hosts can configure themselves with SLAAC, and EUI-64 builds an interface ID from the MAC address.
+
+**References**
+
+* [Wikipedia: IPv6 address](https://en.wikipedia.org/wiki/IPv6_address)
+
+---
+
+### Syslog
+
+**Definition**
+A standard for sending event messages from devices to a central collector, each tagged with a facility and a severity from 0 (emergency) to 7 (debug).
+
+**Context / Usage**
+Setting a logging level sends that severity and everything more severe. Accurate timestamps depend on NTP, otherwise logs from different devices cannot be correlated.
+
+**References**
+
+* [Wikipedia: Syslog](https://en.wikipedia.org/wiki/Syslog)
+
+---
+
+### SNMP (Simple Network Management Protocol)
+
+**Definition**
+A protocol for monitoring and managing devices: a manager polls agents for values in a MIB (Get), changes them (Set), and agents push alerts unprompted (Trap, Inform).
+
+**Context / Usage**
+SNMPv2c authenticates with a plain-text community string; SNMPv3 adds real authentication and encryption and is the version to deploy. Agents listen on UDP 161, managers receive traps on UDP 162.
+
+**References**
+
+* [Wikipedia: Simple Network Management Protocol](https://en.wikipedia.org/wiki/Simple_Network_Management_Protocol)
+
+---
+
+### Software-Defined Networking (SDN)
+
+**Definition**
+An architecture that separates the control plane (deciding where traffic goes) from the data plane (forwarding it), moving the decisions into a central controller that programs the devices.
+
+**Context / Usage**
+Applications talk to the controller through a northbound API (typically REST); the controller talks to devices through southbound interfaces such as NETCONF or OpenFlow. Underpins controller-based campus and data-centre fabrics.
+
+**References**
+
+* [Wikipedia: Software-defined networking](https://en.wikipedia.org/wiki/Software-defined_networking)
+
+---
+
+### Retrieval-Augmented Generation (RAG)
+
+**Definition**
+A technique in which relevant documents are retrieved from a knowledge source and added to a language model's prompt, so its answer is grounded in that material rather than in its training data alone.
+
+**Context / Usage**
+Relevant to the AI topics added in exam v2.0: an assistant that answers from a network's own documentation and configs is a RAG system. Retrieval quality limits answer quality, and generated answers still need checking.
+
+**References**
+
+* [Wikipedia: Retrieval-augmented generation](https://en.wikipedia.org/wiki/Retrieval-augmented_generation)
+
+---

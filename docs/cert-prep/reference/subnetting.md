@@ -5,6 +5,8 @@ description: Prefix and mask tables, the block-size method, and the special IPv4
 
 # Subnetting reference
 
+<div class="cp-print-bar cp-ui"><button type="button" class="cp-btn" onclick="window.print()">Print this page</button></div>
+
 My own reference for the [subnetting trainer](../practice/subnetting.md). The goal is not to look things up during the exam. Use this page until you no longer need it.
 
 ## The block-size method
