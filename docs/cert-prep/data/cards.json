@@ -5,19 +5,351 @@
       "title": "1.1 Network devices",
       "chapter": "1.1",
       "cards": [
-        { "id": "c1", "front": "<p>A switch forwards <em>what</em>, based on <em>which</em> address?</p>", "back": "<p><strong>Frames</strong>, based on the destination <strong>MAC</strong> address, within one LAN/VLAN.</p>" },
-        { "id": "c2", "front": "<p>A router forwards <em>what</em>, based on <em>which</em> address?</p>", "back": "<p><strong>Packets</strong>, based on the destination <strong>IP</strong> address, using the routing table. It connects different networks.</p>" },
-        { "id": "c3", "front": "<p>From which field of an incoming frame does a switch learn MAC addresses?</p>", "back": "<p>The <strong>source</strong> MAC address. It is recorded against the port the frame arrived on.</p>" },
-        { "id": "c4", "front": "<p>What does a switch do with a frame whose destination MAC is not in its table?</p>", "back": "<p><strong>Floods</strong> it out every port in the same VLAN except the one it arrived on. This is called <em>unknown unicast flooding</em>.</p>" },
-        { "id": "c5", "front": "<p>Two hosts in different subnets are on the same Layer 2 switch. Can they talk directly?</p>", "back": "<p>No. Traffic between subnets needs a <strong>router or Layer 3 switch</strong>. The hosts send it to their default gateway.</p>" },
-        { "id": "c6", "front": "<p>What makes a Layer 3 switch different from a Layer 2 switch?</p>", "back": "<p>It can also <strong>route between VLANs</strong> in hardware, typically using <strong>SVIs</strong> as each VLAN's gateway.</p>" },
-        { "id": "c7", "front": "<p>Stateful firewall: why are replies to inside-initiated traffic allowed back in?</p>", "back": "<p>The firewall tracks the outbound connection in its state table, so the return traffic matches an existing session. Unsolicited inbound traffic is denied unless a rule allows it.</p>" },
-        { "id": "c8", "front": "<p>IDS vs IPS?</p>", "back": "<p>An <strong>IDS</strong> detects and alerts, typically working on a copy of the traffic. An <strong>IPS</strong> sits inline and can drop malicious traffic.</p>" },
-        { "id": "c9", "front": "<p>What does an NGFW add on top of a stateful firewall?</p>", "back": "<p>Application awareness regardless of port, URL filtering, and usually an integrated IPS and threat intelligence.</p>" },
-        { "id": "c10", "front": "<p>Lightweight vs autonomous AP?</p>", "back": "<p>A <strong>lightweight</strong> AP is managed by a <strong>WLC</strong>, which handles config, RF and roaming. An <strong>autonomous</strong> AP is configured individually.</p>" },
-        { "id": "c11", "front": "<p>In PoE, what are the PSE and the PD?</p>", "back": "<p><strong>PSE</strong> = power sourcing equipment (the switch). <strong>PD</strong> = powered device (AP, IP phone, camera).</p>" },
-        { "id": "c12", "front": "<p>Some new APs on a PoE switch get no power while others work and the cables test good. First suspect?</p>", "back": "<p>The switch's shared <strong>PoE power budget</strong> is exhausted. Check with <code>show power inline</code>.</p>" },
-        { "id": "c13", "front": "<p>Is \"server\" a type of hardware?</p>", "back": "<p>No. It is a <strong>role</strong>: whatever provides a service. A laptop sharing files is acting as a server.</p>" }
+        {
+          "id": "c1",
+          "front": "<p>A switch forwards <em>what</em>, based on <em>which</em> address?</p>",
+          "back": "<p><strong>Frames</strong>, based on the destination <strong>MAC</strong> address, within one LAN/VLAN.</p>"
+        },
+        {
+          "id": "c2",
+          "front": "<p>A router forwards <em>what</em>, based on <em>which</em> address?</p>",
+          "back": "<p><strong>Packets</strong>, based on the destination <strong>IP</strong> address, using the routing table. It connects different networks.</p>"
+        },
+        {
+          "id": "c3",
+          "front": "<p>From which field of an incoming frame does a switch learn MAC addresses?</p>",
+          "back": "<p>The <strong>source</strong> MAC address. It is recorded against the port the frame arrived on.</p>"
+        },
+        {
+          "id": "c4",
+          "front": "<p>What does a switch do with a frame whose destination MAC is not in its table?</p>",
+          "back": "<p><strong>Floods</strong> it out every port in the same VLAN except the one it arrived on. This is called <em>unknown unicast flooding</em>.</p>"
+        },
+        {
+          "id": "c5",
+          "front": "<p>Two hosts in different subnets are on the same Layer 2 switch. Can they talk directly?</p>",
+          "back": "<p>No. Traffic between subnets needs a <strong>router or Layer 3 switch</strong>. The hosts send it to their default gateway.</p>"
+        },
+        {
+          "id": "c6",
+          "front": "<p>What makes a Layer 3 switch different from a Layer 2 switch?</p>",
+          "back": "<p>It can also <strong>route between VLANs</strong> in hardware, typically using <strong>SVIs</strong> as each VLAN's gateway.</p>"
+        },
+        {
+          "id": "c7",
+          "front": "<p>Stateful firewall: why are replies to inside-initiated traffic allowed back in?</p>",
+          "back": "<p>The firewall tracks the outbound connection in its state table, so the return traffic matches an existing session. Unsolicited inbound traffic is denied unless a rule allows it.</p>"
+        },
+        {
+          "id": "c8",
+          "front": "<p>IDS vs IPS?</p>",
+          "back": "<p>An <strong>IDS</strong> detects and alerts, typically working on a copy of the traffic. An <strong>IPS</strong> sits inline and can drop malicious traffic.</p>"
+        },
+        {
+          "id": "c9",
+          "front": "<p>What does an NGFW add on top of a stateful firewall?</p>",
+          "back": "<p>Application awareness regardless of port, URL filtering, and usually an integrated IPS and threat intelligence.</p>"
+        },
+        {
+          "id": "c10",
+          "front": "<p>Lightweight vs autonomous AP?</p>",
+          "back": "<p>A <strong>lightweight</strong> AP is managed by a <strong>WLC</strong>, which handles config, RF and roaming. An <strong>autonomous</strong> AP is configured individually.</p>"
+        },
+        {
+          "id": "c11",
+          "front": "<p>In PoE, what are the PSE and the PD?</p>",
+          "back": "<p><strong>PSE</strong> = power sourcing equipment (the switch). <strong>PD</strong> = powered device (AP, IP phone, camera).</p>"
+        },
+        {
+          "id": "c12",
+          "front": "<p>Some new APs on a PoE switch get no power while others work and the cables test good. First suspect?</p>",
+          "back": "<p>The switch's shared <strong>PoE power budget</strong> is exhausted. Check with <code>show power inline</code>.</p>"
+        },
+        {
+          "id": "c13",
+          "front": "<p>Is \"server\" a type of hardware?</p>",
+          "back": "<p>No. It is a <strong>role</strong>: whatever provides a service. A laptop sharing files is acting as a server.</p>"
+        }
+      ]
+    },
+    {
+      "id": "1.2",
+      "title": "1.2 Cables, interfaces and physical-layer problems",
+      "chapter": "1.2",
+      "cards": [
+        {
+          "id": "c1",
+          "front": "<p>Maximum length of a twisted-pair Ethernet segment?</p>",
+          "back": "<p><strong>100 m</strong>, for 10BASE-T through 10GBASE-T.</p>"
+        },
+        {
+          "id": "c2",
+          "front": "<p>Which cable joins a PC to a switch, and which joins two switches (without Auto-MDIX)?</p>",
+          "back": "<p>PC–switch: <strong>straight-through</strong> (different device groups). Switch–switch: <strong>crossover</strong> (same group). Auto-MDIX makes either work.</p>"
+        },
+        {
+          "id": "c3",
+          "front": "<p>Multimode vs single-mode fibre: which goes further, and which has cheaper optics?</p>",
+          "back": "<p><strong>Single-mode</strong> goes further (km, laser). <strong>Multimode</strong> has cheaper optics and covers hundreds of metres.</p>"
+        },
+        {
+          "id": "c4",
+          "front": "<p>One end is hard-coded, the other autonegotiates. What duplex does a Cisco device fall back to?</p>",
+          "back": "<p><strong>Half</strong> at 10 or 100 Mbit/s, <strong>full</strong> at 1 Gbit/s and above. Speed can still be sensed from the signal.</p>"
+        },
+        {
+          "id": "c5",
+          "front": "<p>Duplex mismatch: what does the half-duplex side show, and what does the full-duplex side show?</p>",
+          "back": "<p>Half side: <strong>late collisions</strong>. Full side: <strong>CRC errors and runts</strong>.</p>"
+        },
+        {
+          "id": "c6",
+          "front": "<p>What happens with a speed mismatch between two hard-coded ports?</p>",
+          "back": "<p>The link stays <strong>down/down</strong>.</p>"
+        },
+        {
+          "id": "c7",
+          "front": "<p>Runt vs giant?</p>",
+          "back": "<p>Runt: a frame <strong>shorter than 64 bytes</strong>. Giant: <strong>longer than 1518 bytes</strong>.</p>"
+        },
+        {
+          "id": "c8",
+          "front": "<p>What does a CRC error count mean?</p>",
+          "back": "<p>The received frame's <strong>FCS</strong> did not match its contents: corruption from a bad cable, interference or a duplex mismatch.</p>"
+        },
+        {
+          "id": "c9",
+          "front": "<p>Default state: router interfaces vs switch ports?</p>",
+          "back": "<p>Router interfaces are <strong>shut down</strong> (need <code>no shutdown</code>). Switch ports are <strong>enabled</strong>.</p>"
+        },
+        {
+          "id": "c10",
+          "front": "<p>Interface shows <code>up / down</code>. Which layer has the problem?</p>",
+          "back": "<p><strong>Layer 2</strong>: there is a signal, but the data link protocol fails, for example an encapsulation or keepalive mismatch.</p>"
+        },
+        {
+          "id": "c11",
+          "front": "<p>In <code>show interfaces status</code>, what does <code>a-full</code> mean?</p>",
+          "back": "<p>Full duplex, <strong>autonegotiated</strong>.</p>"
+        }
+      ]
+    },
+    {
+      "id": "1.3",
+      "title": "1.3 The layered models and encapsulation",
+      "chapter": "1.3",
+      "cards": [
+        {
+          "id": "c1",
+          "front": "<p>The seven OSI layers, from 1 to 7?</p>",
+          "back": "<p>Physical, Data link, Network, Transport, Session, Presentation, Application. (<em>Please Do Not Throw Sausage Pizza Away</em>.)</p>"
+        },
+        {
+          "id": "c2",
+          "front": "<p>PDU name at Layers 1, 2, 3 and 4?</p>",
+          "back": "<p>Bits, <strong>frame</strong>, <strong>packet</strong>, <strong>segment</strong> (TCP; UDP's is a datagram).</p>"
+        },
+        {
+          "id": "c3",
+          "front": "<p>The four TCP/IP layers and their OSI equivalents?</p>",
+          "back": "<p>Application (5–7), Transport (4), Internet (3), Link (1–2).</p>"
+        },
+        {
+          "id": "c4",
+          "front": "<p>Which layer adds a trailer, and what is in it?</p>",
+          "back": "<p>The <strong>data link</strong> layer adds the <strong>FCS</strong> (frame check sequence) used to detect corruption.</p>"
+        },
+        {
+          "id": "c5",
+          "front": "<p>Which header is rebuilt at every router hop?</p>",
+          "back": "<p>The <strong>Layer 2</strong> (e.g. Ethernet) header. IP addresses and ports stay the same unless NAT is used.</p>"
+        },
+        {
+          "id": "c6",
+          "front": "<p>Same-layer vs adjacent-layer interaction?</p>",
+          "back": "<p><strong>Same-layer</strong>: peers on different hosts (TCP ↔ TCP). <strong>Adjacent-layer</strong>: a layer serves the one above it on the same host (IP carries TCP).</p>"
+        },
+        {
+          "id": "c7",
+          "front": "<p>Which layer handles logical addressing and path selection?</p>",
+          "back": "<p>Layer 3, <strong>network</strong> (IP, routing).</p>"
+        },
+        {
+          "id": "c8",
+          "front": "<p>A switch, a router and a hub are Layer ___ devices.</p>",
+          "back": "<p>Switch: <strong>2</strong>. Router: <strong>3</strong>. Hub: <strong>1</strong>.</p>"
+        },
+        {
+          "id": "c9",
+          "front": "<p>What is de-encapsulation?</p>",
+          "back": "<p>On the receiver, each layer <strong>reads and removes its own header</strong> and passes the rest up.</p>"
+        }
+      ]
+    },
+    {
+      "id": "1.4",
+      "title": "1.4 Working in the IOS CLI",
+      "chapter": "1.4",
+      "cards": [
+        {
+          "id": "c1",
+          "front": "<p>Prompts for user EXEC, privileged EXEC, global config and interface config?</p>",
+          "back": "<p><code>R1&gt;</code>, <code>R1#</code>, <code>R1(config)#</code>, <code>R1(config-if)#</code></p>"
+        },
+        {
+          "id": "c2",
+          "front": "<p>How do you run a <code>show</code> command from configuration mode?</p>",
+          "back": "<p>Prefix it with <strong><code>do</code></strong>: <code>do show ip interface brief</code>.</p>"
+        },
+        {
+          "id": "c3",
+          "front": "<p>running-config vs startup-config: where does each live?</p>",
+          "back": "<p>running-config in <strong>RAM</strong> (active now, lost on reload). startup-config in <strong>NVRAM</strong> (loaded at boot).</p>"
+        },
+        {
+          "id": "c4",
+          "front": "<p>Two commands that save the configuration?</p>",
+          "back": "<p><code>copy running-config startup-config</code> and <code>write memory</code> (or just <code>write</code>).</p>"
+        },
+        {
+          "id": "c5",
+          "front": "<p><code>enable password</code> vs <code>enable secret</code>: which wins if both are set?</p>",
+          "back": "<p><strong><code>enable secret</code></strong>, which is stored as a hash.</p>"
+        },
+        {
+          "id": "c6",
+          "front": "<p>What type does <code>service password-encryption</code> produce, and is it secure?</p>",
+          "back": "<p><strong>Type 7</strong>, easily reversible. It only hides passwords from casual viewing.</p>"
+        },
+        {
+          "id": "c7",
+          "front": "<p>Which command makes a console line ask for its password?</p>",
+          "back": "<p><strong><code>login</code></strong> (with <code>password</code> set). <code>login local</code> uses the local username database instead.</p>"
+        },
+        {
+          "id": "c8",
+          "front": "<p><code>exit</code> vs <code>end</code>?</p>",
+          "back": "<p><code>exit</code>: up one mode level. <code>end</code> (or Ctrl+Z): straight back to privileged EXEC.</p>"
+        },
+        {
+          "id": "c9",
+          "front": "<p>Default console settings?</p>",
+          "back": "<p><strong>9600</strong> baud, 8 data bits, no parity, 1 stop bit, no flow control.</p>"
+        },
+        {
+          "id": "c10",
+          "front": "<p>Show only the OSPF part of the running-config?</p>",
+          "back": "<p><code>show running-config | section ospf</code></p>"
+        }
+      ]
+    },
+    {
+      "id": "1.5",
+      "title": "1.5 Ethernet LAN switching",
+      "chapter": "1.5",
+      "cards": [
+        {
+          "id": "c1",
+          "front": "<p>Minimum and maximum Ethernet frame size (without preamble and SFD)?</p>",
+          "back": "<p><strong>64</strong> to <strong>1518</strong> bytes. The payload is 46–1500 bytes.</p>"
+        },
+        {
+          "id": "c2",
+          "front": "<p>Order of the Ethernet header fields?</p>",
+          "back": "<p>Preamble (7), SFD (1), <strong>Destination</strong> (6), Source (6), Type (2), payload, FCS (4).</p>"
+        },
+        {
+          "id": "c3",
+          "front": "<p>EtherType values for IPv4, IPv6 and ARP?</p>",
+          "back": "<p>IPv4 <code>0x0800</code>, IPv6 <code>0x86DD</code>, ARP <code>0x0806</code>.</p>"
+        },
+        {
+          "id": "c4",
+          "front": "<p>How long is a MAC address, and what is the OUI?</p>",
+          "back": "<p><strong>48 bits</strong>. The OUI is the first 24 bits (3 bytes), identifying the manufacturer.</p>"
+        },
+        {
+          "id": "c5",
+          "front": "<p>Broadcast MAC address?</p>",
+          "back": "<p><code>ffff.ffff.ffff</code></p>"
+        },
+        {
+          "id": "c6",
+          "front": "<p>Default MAC address table aging time?</p>",
+          "back": "<p><strong>300 seconds</strong>.</p>"
+        },
+        {
+          "id": "c7",
+          "front": "<p>What does a switch do with a broadcast or unknown unicast frame?</p>",
+          "back": "<p><strong>Floods</strong> it out every port in the VLAN except the one it arrived on.</p>"
+        },
+        {
+          "id": "c8",
+          "front": "<p>ARP request vs reply: broadcast or unicast?</p>",
+          "back": "<p>Request: <strong>broadcast</strong>. Reply: <strong>unicast</strong>.</p>"
+        },
+        {
+          "id": "c9",
+          "front": "<p>Show the ARP table on IOS and on Windows?</p>",
+          "back": "<p>IOS: <code>show arp</code> (or <code>show ip arp</code>). Windows: <code>arp -a</code>.</p>"
+        },
+        {
+          "id": "c10",
+          "front": "<p>Why does a first IOS ping often show <code>.!!!!</code>?</p>",
+          "back": "<p>The first echo request times out while <strong>ARP</strong> resolves the next hop's MAC; the rest succeed.</p>"
+        }
+      ]
+    },
+    {
+      "id": "1.6",
+      "title": "1.6 IPv4 addressing and the IPv4 header",
+      "chapter": "1.6",
+      "cards": [
+        {
+          "id": "c1",
+          "front": "<p>Decimal values of masks with 1 to 8 leading 1 bits in an octet?</p>",
+          "back": "<p>128, 192, 224, 240, 248, 252, 254, 255</p>"
+        },
+        {
+          "id": "c2",
+          "front": "<p>Usable hosts in a subnet with <em>h</em> host bits?</p>",
+          "back": "<p>2<sup>h</sup> − 2 (network and broadcast are reserved). Exceptions: /31 = 2 on point-to-point links, /32 = 1.</p>"
+        },
+        {
+          "id": "c3",
+          "front": "<p>First-octet ranges for classes A, B, C, D?</p>",
+          "back": "<p>A 1–126, B 128–191, C 192–223, D 224–239 (multicast). E 240–255.</p>"
+        },
+        {
+          "id": "c4",
+          "front": "<p>Loopback range?</p>",
+          "back": "<p>127.0.0.0/8 (127.0.0.1 = this host).</p>"
+        },
+        {
+          "id": "c5",
+          "front": "<p>IPv4 header size without and with maximum options?</p>",
+          "back": "<p><strong>20 bytes</strong> minimum, <strong>60 bytes</strong> maximum (IHL 5 to 15).</p>"
+        },
+        {
+          "id": "c6",
+          "front": "<p>IPv4 Protocol field values for ICMP, TCP, UDP and OSPF?</p>",
+          "back": "<p>ICMP <strong>1</strong>, TCP <strong>6</strong>, UDP <strong>17</strong>, OSPF <strong>89</strong>.</p>"
+        },
+        {
+          "id": "c7",
+          "front": "<p>What do the DF and MF flags mean?</p>",
+          "back": "<p><strong>DF</strong>: Don't Fragment. <strong>MF</strong>: More Fragments follow this one.</p>"
+        },
+        {
+          "id": "c8",
+          "front": "<p>Why is the IPv4 header checksum recalculated at every hop?</p>",
+          "back": "<p>Because the <strong>TTL</strong> changes at every router.</p>"
+        },
+        {
+          "id": "c9",
+          "front": "<p>168 in binary?</p>",
+          "back": "<p><code>10101000</code> (128 + 32 + 8)</p>"
+        }
       ]
     },
     {
@@ -25,22 +357,386 @@
       "title": "Subnetting basics",
       "chapter": "1.7",
       "cards": [
-        { "id": "s1", "front": "<p>Usable hosts formula for a subnet with <em>h</em> host bits?</p>", "back": "<p>2<sup>h</sup> − 2: the network and broadcast addresses can't be assigned. A /31 is the exception, with 2 usable addresses on point-to-point links.</p>" },
-        { "id": "s2", "front": "<p>/25 mask, block size, usable hosts?</p>", "back": "<p>255.255.255.128 · block 128 · 126 hosts</p>" },
-        { "id": "s3", "front": "<p>/26 mask, block size, usable hosts?</p>", "back": "<p>255.255.255.192 · block 64 · 62 hosts</p>" },
-        { "id": "s4", "front": "<p>/27 mask, block size, usable hosts?</p>", "back": "<p>255.255.255.224 · block 32 · 30 hosts</p>" },
-        { "id": "s5", "front": "<p>/28 mask, block size, usable hosts?</p>", "back": "<p>255.255.255.240 · block 16 · 14 hosts</p>" },
-        { "id": "s6", "front": "<p>/29 mask, block size, usable hosts?</p>", "back": "<p>255.255.255.248 · block 8 · 6 hosts</p>" },
-        { "id": "s7", "front": "<p>/30 mask, block size, usable hosts?</p>", "back": "<p>255.255.255.252 · block 4 · 2 hosts (classic point-to-point link)</p>" },
-        { "id": "s8", "front": "<p>/22 mask and how many /24s does it cover?</p>", "back": "<p>255.255.252.0. Block size 4 in the third octet, so it covers <strong>four /24s</strong> (1,022 usable hosts).</p>" },
-        { "id": "s9", "front": "<p>How do you get the block size from a mask?</p>", "back": "<p>256 − (the mask value in the interesting octet). Example: mask 240 → 256 − 240 = <strong>16</strong>.</p>" },
-        { "id": "s10", "front": "<p>Quick method: network address of 172.16.77.200/20?</p>", "back": "<p>/20 → interesting octet is the 3rd, block size 16. 77 falls in 64–79, so the network is <strong>172.16.64.0</strong> and the broadcast is 172.16.79.255.</p>" },
-        { "id": "s11", "front": "<p>Can 10.20.3.255/22 be assigned to a host?</p>", "back": "<p><strong>No.</strong> 10.20.0.0/22 spans 10.20.0.0 – 10.20.3.255, so 10.20.3.255 is its <strong>broadcast</strong>. By contrast 10.20.1.255/22 <em>looks</em> like a broadcast but is an ordinary host address.</p>" },
-        { "id": "s12", "front": "<p>RFC 1918 private IPv4 ranges?</p>", "back": "<p>10.0.0.0/8 · 172.16.0.0/12 (172.16–172.31) · 192.168.0.0/16</p>" },
-        { "id": "s13", "front": "<p>Smallest subnet for 50 hosts? For 120? For 500?</p>", "back": "<p>50 → <strong>/26</strong> (62) · 120 → <strong>/25</strong> (126) · 500 → <strong>/23</strong> (510)</p>" },
-        { "id": "s14", "front": "<p>Longest-prefix match: routes 10.1.0.0/16 and 10.1.1.0/24 both exist. Packet to 10.1.1.9?</p>", "back": "<p>Uses <strong>10.1.1.0/24</strong>, the most specific match. Administrative distance doesn't matter between different prefix lengths.</p>" },
-        { "id": "s15", "front": "<p>Are 192.168.5.130 and 192.168.5.190 in the same /26?</p>", "back": "<p><strong>Yes.</strong> /26 blocks are 0, 64, 128 and 192, and both addresses fall in 128–191.</p>" },
-        { "id": "s16", "front": "<p>What address is 169.254.x.x and what does it tell you about a client?</p>", "back": "<p>APIPA (link-local IPv4). The client asked for a DHCP lease and got no answer. Check the DHCP server, relay (<code>ip helper-address</code>), VLAN and cabling.</p>" }
+        {
+          "id": "s1",
+          "front": "<p>Usable hosts formula for a subnet with <em>h</em> host bits?</p>",
+          "back": "<p>2<sup>h</sup> − 2: the network and broadcast addresses can't be assigned. A /31 is the exception, with 2 usable addresses on point-to-point links.</p>"
+        },
+        {
+          "id": "s2",
+          "front": "<p>/25 mask, block size, usable hosts?</p>",
+          "back": "<p>255.255.255.128 · block 128 · 126 hosts</p>"
+        },
+        {
+          "id": "s3",
+          "front": "<p>/26 mask, block size, usable hosts?</p>",
+          "back": "<p>255.255.255.192 · block 64 · 62 hosts</p>"
+        },
+        {
+          "id": "s4",
+          "front": "<p>/27 mask, block size, usable hosts?</p>",
+          "back": "<p>255.255.255.224 · block 32 · 30 hosts</p>"
+        },
+        {
+          "id": "s5",
+          "front": "<p>/28 mask, block size, usable hosts?</p>",
+          "back": "<p>255.255.255.240 · block 16 · 14 hosts</p>"
+        },
+        {
+          "id": "s6",
+          "front": "<p>/29 mask, block size, usable hosts?</p>",
+          "back": "<p>255.255.255.248 · block 8 · 6 hosts</p>"
+        },
+        {
+          "id": "s7",
+          "front": "<p>/30 mask, block size, usable hosts?</p>",
+          "back": "<p>255.255.255.252 · block 4 · 2 hosts (classic point-to-point link)</p>"
+        },
+        {
+          "id": "s8",
+          "front": "<p>/22 mask and how many /24s does it cover?</p>",
+          "back": "<p>255.255.252.0. Block size 4 in the third octet, so it covers <strong>four /24s</strong> (1,022 usable hosts).</p>"
+        },
+        {
+          "id": "s9",
+          "front": "<p>How do you get the block size from a mask?</p>",
+          "back": "<p>256 − (the mask value in the interesting octet). Example: mask 240 → 256 − 240 = <strong>16</strong>.</p>"
+        },
+        {
+          "id": "s10",
+          "front": "<p>Quick method: network address of 172.16.77.200/20?</p>",
+          "back": "<p>/20 → interesting octet is the 3rd, block size 16. 77 falls in 64–79, so the network is <strong>172.16.64.0</strong> and the broadcast is 172.16.79.255.</p>"
+        },
+        {
+          "id": "s11",
+          "front": "<p>Can 10.20.3.255/22 be assigned to a host?</p>",
+          "back": "<p><strong>No.</strong> 10.20.0.0/22 spans 10.20.0.0 – 10.20.3.255, so 10.20.3.255 is its <strong>broadcast</strong>. By contrast 10.20.1.255/22 <em>looks</em> like a broadcast but is an ordinary host address.</p>"
+        },
+        {
+          "id": "s12",
+          "front": "<p>RFC 1918 private IPv4 ranges?</p>",
+          "back": "<p>10.0.0.0/8 · 172.16.0.0/12 (172.16–172.31) · 192.168.0.0/16</p>"
+        },
+        {
+          "id": "s13",
+          "front": "<p>Smallest subnet for 50 hosts? For 120? For 500?</p>",
+          "back": "<p>50 → <strong>/26</strong> (62) · 120 → <strong>/25</strong> (126) · 500 → <strong>/23</strong> (510)</p>"
+        },
+        {
+          "id": "s14",
+          "front": "<p>Longest-prefix match: routes 10.1.0.0/16 and 10.1.1.0/24 both exist. Packet to 10.1.1.9?</p>",
+          "back": "<p>Uses <strong>10.1.1.0/24</strong>, the most specific match. Administrative distance doesn't matter between different prefix lengths.</p>"
+        },
+        {
+          "id": "s15",
+          "front": "<p>Are 192.168.5.130 and 192.168.5.190 in the same /26?</p>",
+          "back": "<p><strong>Yes.</strong> /26 blocks are 0, 64, 128 and 192, and both addresses fall in 128–191.</p>"
+        },
+        {
+          "id": "s16",
+          "front": "<p>What address is 169.254.x.x and what does it tell you about a client?</p>",
+          "back": "<p>APIPA (link-local IPv4). The client asked for a DHCP lease and got no answer. Check the DHCP server, relay (<code>ip helper-address</code>), VLAN and cabling.</p>"
+        },
+        {
+          "id": "s17",
+          "front": "<p>How many subnets do you get by borrowing <em>s</em> bits?</p>",
+          "back": "<p>2<sup>s</sup>. For example, /24 → /27 borrows 3 bits: 8 subnets.</p>"
+        },
+        {
+          "id": "s18",
+          "front": "<p>Network and broadcast of 192.168.10.77/27?</p>",
+          "back": "<p>Block 32 → network <strong>.64</strong>, broadcast <strong>.95</strong>, hosts .65–.94.</p>"
+        },
+        {
+          "id": "s19",
+          "front": "<p>Why is /31 allowed on point-to-point links?</p>",
+          "back": "<p>RFC 3021: with only two endpoints, no network or broadcast address is needed, so both addresses are usable.</p>"
+        },
+        {
+          "id": "s20",
+          "front": "<p>Need at least 12 subnets from a /24. Which prefix?</p>",
+          "back": "<p>2<sup>4</sup> = 16 ≥ 12 → borrow 4 bits → <strong>/28</strong>.</p>"
+        }
+      ]
+    },
+    {
+      "id": "1.8",
+      "title": "1.8 VLSM and troubleshooting IPv4 addressing",
+      "chapter": "1.8",
+      "cards": [
+        {
+          "id": "c1",
+          "front": "<p>VLSM: in which order do you allocate subnets?</p>",
+          "back": "<p><strong>Largest first</strong>, each starting at a multiple of its block size.</p>"
+        },
+        {
+          "id": "c2",
+          "front": "<p>Prefix for a router-to-router link?</p>",
+          "back": "<p><strong>/30</strong> (2 usable), or <strong>/31</strong> on point-to-point links.</p>"
+        },
+        {
+          "id": "c3",
+          "front": "<p>Four host settings to check when troubleshooting addressing?</p>",
+          "back": "<p>IP address, mask, <strong>default gateway</strong>, DNS server.</p>"
+        },
+        {
+          "id": "c4",
+          "front": "<p>A host reaches its own subnet but nothing beyond. Likely cause?</p>",
+          "back": "<p>A <strong>default gateway</strong> problem: missing, wrong, or not in the host's subnet.</p>"
+        },
+        {
+          "id": "c5",
+          "front": "<p>Ping by IP works, by name fails. Likely cause?</p>",
+          "back": "<p><strong>DNS</strong>: wrong server configured or server unreachable.</p>"
+        },
+        {
+          "id": "c6",
+          "front": "<p>Windows command to see IP, mask, gateway and DNS?</p>",
+          "back": "<p><code>ipconfig /all</code></p>"
+        },
+        {
+          "id": "c7",
+          "front": "<p>Two hosts on the same VLAN, one /24 and one /25. What goes wrong?</p>",
+          "back": "<p>The /25 host treats some local hosts as <strong>remote</strong> and sends their traffic to the gateway: asymmetric, inefficient and fragile.</p>"
+        },
+        {
+          "id": "c8",
+          "front": "<p>How do you tell if two subnets overlap?</p>",
+          "back": "<p>Check whether one subnet's range contains the other's network address.</p>"
+        }
+      ]
+    },
+    {
+      "id": "1.9",
+      "title": "1.9 IPv6 addressing",
+      "chapter": "1.9",
+      "cards": [
+        {
+          "id": "c1",
+          "front": "<p>The two rules for shortening an IPv6 address?</p>",
+          "back": "<p>1. Drop <strong>leading</strong> zeros in each group. 2. Replace <strong>one</strong> run of all-zero groups with <code>::</code>.</p>"
+        },
+        {
+          "id": "c2",
+          "front": "<p>Prefixes for global unicast, unique local, link-local and multicast?</p>",
+          "back": "<p>2000::/3, FC00::/7 (fd…), FE80::/10, FF00::/8</p>"
+        },
+        {
+          "id": "c3",
+          "front": "<p>EUI-64 steps?</p>",
+          "back": "<p>Split the MAC in half, insert <strong>FFFE</strong>, <strong>flip the 7th bit</strong> of the first byte.</p>"
+        },
+        {
+          "id": "c4",
+          "front": "<p><code>ff02::1</code> and <code>ff02::2</code>?</p>",
+          "back": "<p>All <strong>nodes</strong> on the link / all <strong>routers</strong> on the link.</p>"
+        },
+        {
+          "id": "c5",
+          "front": "<p>How is a solicited-node multicast address formed?</p>",
+          "back": "<p><code>ff02::1:ff</code> + the <strong>last 24 bits</strong> of the unicast address.</p>"
+        },
+        {
+          "id": "c6",
+          "front": "<p>ICMPv6 types for RS, RA, NS and NA?</p>",
+          "back": "<p>RS <strong>133</strong>, RA <strong>134</strong>, NS <strong>135</strong>, NA <strong>136</strong>.</p>"
+        },
+        {
+          "id": "c7",
+          "front": "<p>What does a host learn from a Router Advertisement in SLAAC?</p>",
+          "back": "<p>The <strong>/64 prefix</strong> and its default gateway (the router's <strong>link-local</strong> address). It creates the interface ID itself.</p>"
+        },
+        {
+          "id": "c8",
+          "front": "<p>What does <code>ipv6 unicast-routing</code> enable?</p>",
+          "back": "<p>IPv6 <strong>forwarding</strong> and sending <strong>RAs</strong>. Without it, interfaces still get addresses.</p>"
+        },
+        {
+          "id": "c9",
+          "front": "<p>What is DAD?</p>",
+          "back": "<p>Duplicate Address Detection: the host sends an NS for its own new address; any answer means it's in use.</p>"
+        },
+        {
+          "id": "c10",
+          "front": "<p>IPv6 header size and the fields that replace Protocol and TTL?</p>",
+          "back": "<p>Fixed <strong>40 bytes</strong>. <strong>Next Header</strong> and <strong>Hop Limit</strong>. No checksum.</p>"
+        },
+        {
+          "id": "c11",
+          "front": "<p>IOS command equivalent to <code>show arp</code> for IPv6?</p>",
+          "back": "<p><code>show ipv6 neighbors</code></p>"
+        }
+      ]
+    },
+    {
+      "id": "1.10",
+      "title": "1.10 Hypervisors, VMs and containers",
+      "chapter": "1.10",
+      "cards": [
+        {
+          "id": "c1",
+          "front": "<p>Type 1 vs Type 2 hypervisor, with an example of each?</p>",
+          "back": "<p>Type 1: <strong>bare metal</strong> (ESXi, Hyper-V, KVM). Type 2: <strong>hosted</strong> on an OS (VirtualBox, VMware Workstation).</p>"
+        },
+        {
+          "id": "c2",
+          "front": "<p>How does a VM connect to the physical network?</p>",
+          "back": "<p>vNIC → <strong>virtual switch</strong> in the hypervisor → physical NIC uplink.</p>"
+        },
+        {
+          "id": "c3",
+          "front": "<p>Key difference between a container and a VM?</p>",
+          "back": "<p>A container <strong>shares the host OS kernel</strong>; a VM runs its own full guest OS on a hypervisor.</p>"
+        },
+        {
+          "id": "c4",
+          "front": "<p>Name a container engine and a container orchestrator.</p>",
+          "back": "<p>Engine: <strong>Docker</strong> (or containerd). Orchestrator: <strong>Kubernetes</strong> (or Docker Swarm).</p>"
+        },
+        {
+          "id": "c5",
+          "front": "<p>Why is the switch port facing a virtualisation host often a trunk?</p>",
+          "back": "<p>The vSwitch places VMs in different VLANs and <strong>tags</strong> their frames on the uplink.</p>"
+        },
+        {
+          "id": "c6",
+          "front": "<p>What does a VRF do?</p>",
+          "back": "<p>Creates separate <strong>routing tables</strong> on one router; interfaces belong to one VRF; overlapping addresses are allowed.</p>"
+        },
+        {
+          "id": "c7",
+          "front": "<p>What happens to an interface's IP address when you put it in a VRF?</p>",
+          "back": "<p>It is <strong>removed</strong>. Configure the VRF first, then the address.</p>"
+        },
+        {
+          "id": "c8",
+          "front": "<p>IaaS, PaaS, SaaS: what does the customer manage in each?</p>",
+          "back": "<p>IaaS: OS and up. PaaS: application and data. SaaS: just data and usage.</p>"
+        }
+      ]
+    },
+    {
+      "id": "1.11",
+      "title": "1.11 Wireless principles",
+      "chapter": "1.11",
+      "cards": [
+        {
+          "id": "c1",
+          "front": "<p>Non-overlapping channels in 2.4 GHz?</p>",
+          "back": "<p><strong>1, 6 and 11</strong>.</p>"
+        },
+        {
+          "id": "c2",
+          "front": "<p>Which medium access method does Wi-Fi use, and why not CSMA/CD?</p>",
+          "back": "<p><strong>CSMA/CA</strong>: a radio can't detect collisions while transmitting, so it avoids them and relies on ACKs.</p>"
+        },
+        {
+          "id": "c3",
+          "front": "<p>Wi-Fi 4, 5, 6 and 7 are which 802.11 standards?</p>",
+          "back": "<p>4 = <strong>n</strong>, 5 = <strong>ac</strong>, 6/6E = <strong>ax</strong>, 7 = <strong>be</strong>.</p>"
+        },
+        {
+          "id": "c4",
+          "front": "<p>SSID vs BSSID?</p>",
+          "back": "<p>SSID: the network <strong>name</strong>. BSSID: the AP radio's <strong>MAC address</strong> for that BSS.</p>"
+        },
+        {
+          "id": "c5",
+          "front": "<p>BSS, ESS, IBSS?</p>",
+          "back": "<p>BSS: one AP and its clients. ESS: several APs, same SSID, roaming. IBSS: ad hoc, no AP.</p>"
+        },
+        {
+          "id": "c6",
+          "front": "<p>WPA2 vs WPA3 encryption?</p>",
+          "back": "<p>WPA2: <strong>AES-CCMP</strong>. WPA3: <strong>AES-GCMP</strong> (and CCMP), with PMF required.</p>"
+        },
+        {
+          "id": "c7",
+          "front": "<p>What replaces PSK in WPA3-Personal, and what does it protect against?</p>",
+          "back": "<p><strong>SAE</strong>. It resists offline dictionary attacks on the passphrase.</p>"
+        },
+        {
+          "id": "c8",
+          "front": "<p>The three 802.1X roles?</p>",
+          "back": "<p><strong>Supplicant</strong> (client), <strong>authenticator</strong> (AP/WLC), <strong>authentication server</strong> (RADIUS).</p>"
+        },
+        {
+          "id": "c9",
+          "front": "<p>Which EAP method needs certificates on both client and server?</p>",
+          "back": "<p><strong>EAP-TLS</strong>.</p>"
+        },
+        {
+          "id": "c10",
+          "front": "<p>Absorption vs reflection?</p>",
+          "back": "<p>Absorption: the signal is <strong>weakened</strong> by material (walls, water). Reflection: it <strong>bounces</strong> off a surface (metal).</p>"
+        },
+        {
+          "id": "c11",
+          "front": "<p>Is hiding the SSID a security measure?</p>",
+          "back": "<p><strong>No</strong>. The SSID still appears in probe requests and responses.</p>"
+        }
+      ]
+    },
+    {
+      "id": "1.12",
+      "title": "1.12 Client connectivity and DHCPv4",
+      "chapter": "1.12",
+      "cards": [
+        {
+          "id": "c1",
+          "front": "<p>The four DHCP messages in order?</p>",
+          "back": "<p><strong>D</strong>iscover, <strong>O</strong>ffer, <strong>R</strong>equest, <strong>A</strong>CK.</p>"
+        },
+        {
+          "id": "c2",
+          "front": "<p>DHCP server and client UDP ports?</p>",
+          "back": "<p>Server <strong>67</strong>, client <strong>68</strong>.</p>"
+        },
+        {
+          "id": "c3",
+          "front": "<p>Where does <code>ip helper-address</code> go?</p>",
+          "back": "<p>On the router interface <strong>facing the clients</strong>, where their broadcasts arrive.</p>"
+        },
+        {
+          "id": "c4",
+          "front": "<p>What is giaddr used for?</p>",
+          "back": "<p>The relay puts its client-facing interface address there; the server uses it to <strong>choose the pool</strong> and to reply to the relay.</p>"
+        },
+        {
+          "id": "c5",
+          "front": "<p>Command to stop an IOS DHCP server leasing 10.0.0.1–10.0.0.10?</p>",
+          "back": "<p><code>ip dhcp excluded-address 10.0.0.1 10.0.0.10</code> (global config).</p>"
+        },
+        {
+          "id": "c6",
+          "front": "<p>Show DHCP leases handed out by an IOS server?</p>",
+          "back": "<p><code>show ip dhcp binding</code></p>"
+        },
+        {
+          "id": "c7",
+          "front": "<p>Make an IOS interface a DHCP client?</p>",
+          "back": "<p><code>ip address dhcp</code></p>"
+        },
+        {
+          "id": "c8",
+          "front": "<p>Windows commands to drop and renew a DHCP lease?</p>",
+          "back": "<p><code>ipconfig /release</code> then <code>ipconfig /renew</code>.</p>"
+        },
+        {
+          "id": "c9",
+          "front": "<p>When does a DHCP client first try to renew?</p>",
+          "back": "<p>At <strong>50%</strong> of the lease (T1); again at 87.5% (T2).</p>"
+        },
+        {
+          "id": "c10",
+          "front": "<p>Clients get addresses from the wrong range. Likely cause?</p>",
+          "back": "<p>A <strong>rogue DHCP server</strong>. Prevented by DHCP snooping.</p>"
+        },
+        {
+          "id": "c11",
+          "front": "<p>Wireless client sees the SSID but can't join, before getting any address. Which stage failed?</p>",
+          "back": "<p><strong>Authentication</strong>: passphrase, credentials or security-mode mismatch (e.g. WPA2-only client on a WPA3-only WLAN).</p>"
+        }
       ]
     }
   ]
