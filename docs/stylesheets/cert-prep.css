@@ -1,0 +1,174 @@
+/* Cert Prep — study companion styles. Uses Material CSS variables so both
+   colour schemes work. Everything is scoped to .cp-* classes. */
+
+:root {
+  --cp-radius: 6px;
+  --cp-border: var(--md-default-fg-color--lightest);
+  --cp-ok: #2e9d5b;
+  --cp-err: #d1495b;
+  --cp-warn: #d68a1a;
+  --cp-hl: rgba(255, 214, 10, 0.38);
+  --cp-hl-note: rgba(255, 170, 0, 0.5);
+}
+[data-md-color-scheme="slate"] {
+  --cp-hl: rgba(255, 214, 10, 0.26);
+  --cp-hl-note: rgba(255, 170, 0, 0.38);
+}
+
+/* ---------------------------------------------------------------- basics */
+.md-typeset .cp-ui { font-size: 0.78rem; }
+.cp-muted { color: var(--md-default-fg-color--light); font-size: 0.72rem; }
+.cp-ok { color: var(--cp-ok); }
+.cp-err { color: var(--cp-err); }
+
+.md-typeset .cp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  font: inherit;
+  font-size: 0.74rem;
+  line-height: 1.2;
+  padding: 0.45em 0.9em;
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-radius);
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.md-typeset .cp-btn:hover:not(:disabled) { border-color: var(--md-accent-fg-color); }
+.md-typeset .cp-btn:focus-visible { outline: 2px solid var(--md-accent-fg-color); outline-offset: 1px; }
+.md-typeset .cp-btn:disabled { opacity: 0.5; cursor: default; }
+.md-typeset .cp-btn--primary {
+  background: var(--md-accent-fg-color);
+  border-color: var(--md-accent-fg-color);
+  color: var(--md-accent-bg-color);
+}
+.md-typeset .cp-btn--primary:hover:not(:disabled) { filter: brightness(1.08); }
+.md-typeset .cp-btn--danger { background: var(--cp-err); border-color: var(--cp-err); color: #fff; }
+.md-typeset .cp-btn--small { font-size: 0.68rem; padding: 0.3em 0.7em; }
+.md-typeset .cp-link {
+  background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: left;
+}
+.md-typeset .cp-input,
+.md-typeset .cp-select,
+.md-typeset .cp-notes__text {
+  font: inherit;
+  font-size: 0.78rem;
+  padding: 0.45em 0.6em;
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-radius);
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+}
+.md-typeset .cp-input { font-family: var(--md-code-font-family); min-width: 14em; }
+.md-typeset .cp-notes__text { width: 100%; box-sizing: border-box; resize: vertical; font-family: inherit; }
+.md-typeset .cp-input:focus,
+.md-typeset .cp-select:focus,
+.md-typeset .cp-notes__text:focus { outline: 2px solid var(--md-accent-fg-color); outline-offset: -1px; }
+
+/* ---------------------------------------------------------------- panels */
+.md-typeset .cp-panel,
+.md-typeset .cp-quiz,
+.md-typeset .cp-chapter-end {
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-radius);
+  padding: 0.9rem 1rem;
+  margin: 1.5em 0;
+  background: var(--md-code-bg-color);
+}
+.md-typeset .cp-chapter-end h3 { margin: 1.2em 0 0.5em; font-size: 0.85rem; }
+
+/* ---------------------------------------------------------------- quiz */
+.cp-quiz__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.6rem; }
+.cp-quiz__score { color: var(--md-default-fg-color--light); }
+.md-typeset .cp-q {
+  border: 1px solid var(--cp-border);
+  border-left: 4px solid var(--cp-border);
+  border-radius: var(--cp-radius);
+  padding: 0.7rem 0.9rem;
+  margin: 0.7rem 0;
+  background: var(--md-default-bg-color);
+}
+.md-typeset .cp-q--right { border-left-color: var(--cp-ok); }
+.md-typeset .cp-q--wrong { border-left-color: var(--cp-err); }
+.cp-q__head { display: flex; gap: 0.8em; align-items: baseline; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--md-default-fg-color--light); }
+.md-typeset .cp-q__prompt { margin: 0.4em 0 0.6em; }
+.md-typeset .cp-q__prompt p:first-child { margin-top: 0; }
+.md-typeset .cp-q__prompt pre { margin: 0.5em 0; }
+.md-typeset .cp-q__options { list-style: none; margin: 0; padding: 0; }
+.md-typeset .cp-q__options li { margin: 0.3em 0; padding: 0.25em 0.4em; border-radius: 4px; }
+.md-typeset .cp-q__options label { display: flex; gap: 0.6em; align-items: flex-start; cursor: pointer; }
+.md-typeset .cp-q__options input { margin-top: 0.25em; accent-color: var(--md-accent-fg-color); }
+.md-typeset .cp-q--right .cp-opt--answer,
+.md-typeset .cp-q--wrong .cp-opt--answer { background: color-mix(in srgb, var(--cp-ok) 16%, transparent); }
+.cp-q__actions { display: flex; flex-wrap: wrap; gap: 0.5em; margin-top: 0.6em; }
+.md-typeset .cp-q__feedback { margin-top: 0.4em; }
+.md-typeset .cp-q__verdict { font-weight: 700; margin: 0.4em 0; }
+.md-typeset .cp-q--right .cp-q__verdict { color: var(--cp-ok); }
+.md-typeset .cp-q--wrong .cp-q__verdict { color: var(--cp-err); }
+.md-typeset .cp-q__explain { border-top: 1px dashed var(--cp-border); margin-top: 0.4em; padding-top: 0.2em; }
+.md-typeset .cp-q__queued { font-size: 0.68rem; color: var(--md-default-fg-color--light); }
+
+/* ---------------------------------------------------------------- highlights */
+.md-typeset mark.cp-hl {
+  background: var(--cp-hl);
+  color: inherit;
+  border-radius: 2px;
+  cursor: pointer;
+  box-shadow: none;
+  padding: 0;
+}
+.md-typeset mark.cp-hl--note { background: var(--cp-hl-note); border-bottom: 2px dotted var(--cp-warn); }
+.md-typeset mark.cp-hl--flash { outline: 2px solid var(--md-accent-fg-color); }
+.md-typeset mark.cp-hl-swatch { background: var(--cp-hl); color: inherit; }
+.cp-hl-toolbar,
+.cp-hl-popover {
+  position: absolute;
+  z-index: 10;
+  display: flex;
+  gap: 0.4em;
+  padding: 0.35em;
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-radius);
+  background: var(--md-default-bg-color);
+  box-shadow: var(--md-shadow-z2);
+  font-size: 0.75rem;
+}
+.cp-hl-toolbar[hidden] { display: none; }
+.cp-hl-popover { flex-direction: column; width: min(22rem, 90vw); padding: 0.6em; }
+.cp-hl-toolbar .cp-btn,
+.cp-hl-popover .cp-btn {
+  font: inherit; font-size: 0.7rem; padding: 0.3em 0.7em; border: 1px solid var(--cp-border);
+  border-radius: var(--cp-radius); background: var(--md-default-bg-color); color: var(--md-default-fg-color); cursor: pointer;
+}
+.cp-hl-popover .cp-btn--primary { background: var(--md-accent-fg-color); color: var(--md-accent-bg-color); border-color: var(--md-accent-fg-color); }
+.cp-hl-popover textarea { font: inherit; padding: 0.4em; border: 1px solid var(--cp-border); border-radius: var(--cp-radius); background: var(--md-default-bg-color); color: var(--md-default-fg-color); }
+.md-typeset .cp-hl-list { list-style: none; margin: 0; padding: 0; }
+.md-typeset .cp-hl-list li { margin: 0 0 0.7em; padding: 0 0 0.6em; border-bottom: 1px solid var(--cp-border); }
+.md-typeset .cp-hl-note { margin: 0.2em 0 0.3em; white-space: pre-wrap; color: var(--md-default-fg-color--light); }
+
+/* ---------------------------------------------------------------- chapter end */
+.md-typeset .cp-done--on { background: var(--cp-ok); border-color: var(--cp-ok); color: #fff; }
+.cp-notes__status { display: block; margin-top: 0.25em; }
+
+/* ---------------------------------------------------------------- backup */
+.cp-backup__actions { display: flex; flex-wrap: wrap; gap: 0.5em; }
+.md-typeset .cp-backup__msg { min-height: 1.2em; margin: 0.6em 0 0; }
+
+/* ---------------------------------------------------------------- watch box / meta */
+.md-typeset .cp-meta { display: flex; flex-wrap: wrap; gap: 0.4em; margin: -0.4em 0 1em; }
+.md-typeset .cp-tag {
+  display: inline-block;
+  font-size: 0.66rem;
+  padding: 0.1em 0.55em;
+  border-radius: 1em;
+  border: 1px solid var(--cp-border);
+  color: var(--md-default-fg-color--light);
+  white-space: nowrap;
+}
+.md-typeset .cp-tag--v2 { border-color: var(--md-accent-fg-color); color: var(--md-accent-fg-color); }
+
+/* ---------------------------------------------------------------- tables of chapters */
+.md-typeset .cp-toc td:first-child { white-space: nowrap; }
+.md-typeset .cp-status { font-size: 0.68rem; color: var(--md-default-fg-color--light); }

@@ -1,0 +1,674 @@
+{
+ "exam": {
+  "code": "200-301",
+  "version": "2.0",
+  "firstDay": "2027-02-03",
+  "minutes": 120,
+  "source": "https://learningnetwork.cisco.com/s/ccna-v2-exam-topics"
+ },
+ "topics": {
+  "1.1": "Diagnose interface and cable issues",
+  "1.2": "Hypervisors, VMs and containers",
+  "1.3": "Troubleshoot IPv4 addressing and subnetting",
+  "1.4": "Troubleshoot IPv6 addressing",
+  "1.5": "Wireless principles",
+  "1.6": "Troubleshoot wired and wireless client connectivity",
+  "1.7": "Troubleshoot DHCPv4",
+  "2.1": "Configure switch-to-switch and switch-to-router connectivity",
+  "2.2": "Configure edge-host switch ports",
+  "2.3": "Validate documentation with CDP and LLDP",
+  "2.4": "Troubleshoot L2/L3 connectivity with show, ping, traceroute and captures",
+  "2.5": "Configure Rapid PVST+",
+  "3.1": "Interpret a routing table",
+  "3.2": "Troubleshoot IPv4 and IPv6 static routing",
+  "3.3": "Configure single-area OSPFv2 and OSPFv3",
+  "3.4": "Interpret HSRP and VRRP status",
+  "4.1": "Local users and AAA (TACACS+, RADIUS)",
+  "4.2": "SFTP/SCP file management",
+  "4.3": "Configure NAT/PAT",
+  "4.4": "Diagnose DNS record issues",
+  "4.5": "Describe IPsec VPNs",
+  "4.6": "Configure IPv4 ACLs",
+  "4.7": "Configure Layer 2 security",
+  "5.1": "Agentic AI in network operations",
+  "5.2": "Select a prompt for generative AI",
+  "5.3": "Network management approaches",
+  "5.4": "SNMP",
+  "5.5": "Ansible",
+  "5.6": "Syslog"
+ },
+ "parts": [
+  {
+   "id": "1",
+   "title": "Network Infrastructure & Connectivity",
+   "weight": 25,
+   "path": "part-1/",
+   "chapters": [
+    {
+     "id": "1.1",
+     "title": "Network devices",
+     "path": "part-1/1-1-network-devices/",
+     "days": [
+      1
+     ],
+     "topics": [
+      "context"
+     ],
+     "gap": null,
+     "written": true
+    },
+    {
+     "id": "1.2",
+     "title": "Cables, interfaces and physical-layer problems",
+     "path": "part-1/1-2-cables-and-interfaces/",
+     "days": [
+      2,
+      9
+     ],
+     "topics": [
+      "1.1"
+     ],
+     "gap": null,
+     "written": false
+    },
+    {
+     "id": "1.3",
+     "title": "The layered models and encapsulation",
+     "path": "part-1/1-3-layered-models/",
+     "days": [
+      3
+     ],
+     "topics": [
+      "context"
+     ],
+     "gap": null,
+     "written": false
+    },
+    {
+     "id": "1.4",
+     "title": "Working in the IOS CLI",
+     "path": "part-1/1-4-ios-cli/",
+     "days": [
+      4
+     ],
+     "topics": [
+      "context"
+     ],
+     "gap": null,
+     "written": false
+    },
+    {
+     "id": "1.5",
+     "title": "Ethernet LAN switching",
+     "path": "part-1/1-5-ethernet-switching/",
+     "days": [
+      5,
+      6
+     ],
+     "topics": [
+      "2.4"
+     ],
+     "gap": null,
+     "written": false
+    },
+    {
+     "id": "1.6",
+     "title": "IPv4 addressing and the IPv4 header",
+     "path": "part-1/1-6-ipv4-addressing/",
+     "days": [
+      7,
+      8,
+      10
+     ],
+     "topics": [
+      "1.3"
+     ],
+     "gap": null,
+     "written": false
+    },
+    {
+     "id": "1.7",
+     "title": "Subnetting",
+     "path": "part-1/1-7-subnetting/",
+     "days": [
+      13,
+      14
+     ],
+     "topics": [
+      "1.3"
+     ],
+     "gap": null,
+     "written": false
+    },
+    {
+     "id": "1.8",
+     "title": "VLSM and troubleshooting IPv4 addressing",
+     "path": "part-1/1-8-vlsm-troubleshooting/",
+     "days": [
+      15
+     ],
+     "topics": [
+      "1.3"
+     ],
+     "gap": null,
+     "written": false
+    },
+    {
+     "id": "1.9",
+     "title": "IPv6 addressing",
+     "path": "part-1/1-9-ipv6-addressing/",
+     "days": [
+      31,
+      32,
+      33
+     ],
+     "topics": [
+      "1.4"
+     ],
+     "gap": null,
+     "written": false
+    },
+    {
+     "id": "1.10",
+     "title": "Hypervisors, VMs and containers",
+     "path": "part-1/1-10-virtualization/",
+     "days": [
+      54
+     ],
+     "topics": [
+      "1.2"
+     ],
+     "gap": null,
+     "written": false
+    },
+    {
+     "id": "1.11",
+     "title": "Wireless principles",
+     "path": "part-1/1-11-wireless-principles/",
+     "days": [
+      55,
+      57
+     ],
+     "topics": [
+      "1.5"
+     ],
+     "gap": null,
+     "written": false
+    },
+    {
+     "id": "1.12",
+     "title": "Client connectivity and DHCPv4",
+     "path": "part-1/1-12-client-connectivity-dhcp/",
+     "days": [
+      39
+     ],
+     "topics": [
+      "1.6",
+      "1.7"
+     ],
+     "gap": null,
+     "written": false
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "title": "Switching & Network Access",
+   "weight": 25,
+   "path": "part-2/",
+   "chapters": [
+    {
+     "id": "2.1",
+     "title": "VLANs and access ports",
+     "path": "part-2/2-1-vlans/",
+     "days": [
+      16
+     ],
+     "topics": [
+      "2.1",
+      "2.2"
+     ],
+     "gap": null,
+     "written": false
+    },
+    {
+     "id": "2.2",
+     "title": "Trunks, 802.1Q and DTP",
+     "path": "part-2/2-2-trunks/",
+     "days": [
+      17,
+      19
+     ],
+     "topics": [
+      "2.1"
+     ],
+     "gap": null,
+     "written": false
+    },
+    {
+     "id": "2.3",
+     "title": "Inter-VLAN routing and SVIs",
+     "path": "part-2/2-3-inter-vlan-routing/",
+     "days": [
+      18
+     ],
+     "topics": [
+      "2.1"
+     ],
+     "gap": null,
+     "written": false
+    },
+    {
+     "id": "2.4",
+     "title": "Spanning Tree fundamentals",
+     "path": "part-2/2-4-stp/",
+     "days": [
+      20
+     ],
+     "topics": [
+      "2.5"
+     ],
+     "gap": null,
+     "written": false
+    },
+    {
+     "id": "2.5",
+     "title": "The STP toolkit: PortFast and the guards",
+     "path": "part-2/2-5-stp-toolkit/",
+     "days": [
+      21
+     ],
+     "topics": [
+      "2.5"
+     ],
+     "gap": null,
+     "written": false
+    },
+    {
+     "id": "2.6",
+     "title": "Rapid PVST+",
+     "path": "part-2/2-6-rapid-pvst/",
+     "days": [
+      22
+     ],
+     "topics": [
+      "2.5"
+     ],
+     "gap": null,
+     "written": false
+    },
+    {
+     "id": "2.7",
+     "title": "EtherChannel and LACP",
+     "path": "part-2/2-7-etherchannel/",
+     "days": [
+      23
+     ],
+     "topics": [
+      "2.1",
+      "2.2"
+     ],
+     "gap": null,
+     "written": false
+    },
+    {
+     "id": "2.8",
+     "title": "CDP and LLDP for documentation",
+     "path": "part-2/2-8-cdp-lldp/",
+     "days": [
+      36
+     ],
+     "topics": [
+      "2.3"
+     ],
+     "gap": null,
+     "written": false
+    },
+    {
+     "id": "2.9",
+     "title": "Edge ports: PoE, voice, APs and virtual hosts",
+     "path": "part-2/2-9-edge-ports/",
+     "days": [
+      46,
+      56,
+      58
+     ],
+     "topics": [
+      "2.2"
+     ],
+     "gap": "PoE and virtualised-host ports get less time in the v1.1 course.",
+     "written": false
+    },
+    {
+     "id": "2.10",
+     "title": "Troubleshooting with show, ping, traceroute and captures",
+     "path": "part-2/2-10-l2-l3-troubleshooting/",
+     "days": [
+      12
+     ],
+     "topics": [
+      "2.4"
+     ],
+     "gap": "v2.0 adds show logs and packet-capture output.",
+     "written": false
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "title": "IP Routing",
+   "weight": 20,
+   "path": "part-3/",
+   "chapters": [
+    {
+     "id": "3.1",
+     "title": "Routing fundamentals and the routing table",
+     "path": "part-3/3-1-routing-table/",
+     "days": [
+      11
+     ],
+     "topics": [
+      "3.1"
+     ],
+     "gap": null,
+     "written": false
+    },
+    {
+     "id": "3.2",
+     "title": "Static, default, host and floating routes",
+     "path": "part-3/3-2-static-routes/",
+     "days": [
+      11,
+      24
+     ],
+     "topics": [
+      "3.2"
+     ],
+     "gap": null,
+     "written": false
+    },
+    {
+     "id": "3.3",
+     "title": "Dynamic routing, AD and metrics",
+     "path": "part-3/3-3-dynamic-routing/",
+     "days": [
+      24,
+      25
+     ],
+     "topics": [
+      "3.1"
+     ],
+     "gap": null,
+     "written": false
+    },
+    {
+     "id": "3.4",
+     "title": "OSPF concepts and neighbours",
+     "path": "part-3/3-4-ospf-concepts/",
+     "days": [
+      26
+     ],
+     "topics": [
+      "3.3"
+     ],
+     "gap": null,
+     "written": false
+    },
+    {
+     "id": "3.5",
+     "title": "OSPF configuration and network types",
+     "path": "part-3/3-5-ospf-config/",
+     "days": [
+      27
+     ],
+     "topics": [
+      "3.3"
+     ],
+     "gap": null,
+     "written": false
+    },
+    {
+     "id": "3.6",
+     "title": "OSPF DR/BDR election and router ID",
+     "path": "part-3/3-6-ospf-dr-bdr/",
+     "days": [
+      28
+     ],
+     "topics": [
+      "3.3"
+     ],
+     "gap": null,
+     "written": false
+    },
+    {
+     "id": "3.7",
+     "title": "IPv6 static routes and OSPFv3",
+     "path": "part-3/3-7-ipv6-routing-ospfv3/",
+     "days": [
+      33
+     ],
+     "topics": [
+      "3.2",
+      "3.3"
+     ],
+     "gap": "OSPFv3 is new in v2.0 and not covered by the v1.1 course.",
+     "written": false
+    },
+    {
+     "id": "3.8",
+     "title": "HSRP and VRRP status",
+     "path": "part-3/3-8-fhrp/",
+     "days": [
+      29
+     ],
+     "topics": [
+      "3.4"
+     ],
+     "gap": null,
+     "written": false
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "title": "Network Services & Security",
+   "weight": 20,
+   "path": "part-4/",
+   "chapters": [
+    {
+     "id": "4.1",
+     "title": "Device access: local users, SSH and AAA",
+     "path": "part-4/4-1-device-access-aaa/",
+     "days": [
+      42,
+      48
+     ],
+     "topics": [
+      "4.1"
+     ],
+     "gap": null,
+     "written": false
+    },
+    {
+     "id": "4.2",
+     "title": "Secure file transfer: SFTP and SCP",
+     "path": "part-4/4-2-sftp-scp/",
+     "days": [
+      43
+     ],
+     "topics": [
+      "4.2"
+     ],
+     "gap": "The v1.1 course covers FTP/TFTP; SFTP and SCP are new in v2.0.",
+     "written": false
+    },
+    {
+     "id": "4.3",
+     "title": "NAT and PAT",
+     "path": "part-4/4-3-nat-pat/",
+     "days": [
+      44,
+      45
+     ],
+     "topics": [
+      "4.3"
+     ],
+     "gap": null,
+     "written": false
+    },
+    {
+     "id": "4.4",
+     "title": "DNS records",
+     "path": "part-4/4-4-dns-records/",
+     "days": [
+      38
+     ],
+     "topics": [
+      "4.4"
+     ],
+     "gap": "v2.0 expects record types (A, AAAA, CNAME, MX, NS, PTR) and diagnosis.",
+     "written": false
+    },
+    {
+     "id": "4.5",
+     "title": "IPsec VPNs",
+     "path": "part-4/4-5-ipsec-vpn/",
+     "days": [
+      53
+     ],
+     "topics": [
+      "4.5"
+     ],
+     "gap": null,
+     "written": false
+    },
+    {
+     "id": "4.6",
+     "title": "Standard and extended ACLs",
+     "path": "part-4/4-6-acls/",
+     "days": [
+      34,
+      35
+     ],
+     "topics": [
+      "4.6"
+     ],
+     "gap": null,
+     "written": false
+    },
+    {
+     "id": "4.7",
+     "title": "DHCP snooping and Dynamic ARP Inspection",
+     "path": "part-4/4-7-dhcp-snooping-dai/",
+     "days": [
+      50,
+      51
+     ],
+     "topics": [
+      "4.7"
+     ],
+     "gap": null,
+     "written": false
+    },
+    {
+     "id": "4.8",
+     "title": "Port security, storm control and RA guard",
+     "path": "part-4/4-8-port-security-storm-ra/",
+     "days": [
+      49
+     ],
+     "topics": [
+      "4.7"
+     ],
+     "gap": "Storm control and RA guard are new in v2.0.",
+     "written": false
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "title": "AI, Network Operations & Management",
+   "weight": 10,
+   "path": "part-5/",
+   "chapters": [
+    {
+     "id": "5.1",
+     "title": "Network management approaches",
+     "path": "part-5/5-1-management-approaches/",
+     "days": [
+      59,
+      62
+     ],
+     "topics": [
+      "5.3"
+     ],
+     "gap": null,
+     "written": false
+    },
+    {
+     "id": "5.2",
+     "title": "Agentic AI in network operations",
+     "path": "part-5/5-2-agentic-ai/",
+     "days": [
+      59
+     ],
+     "topics": [
+      "5.1"
+     ],
+     "gap": "Agentic AI is new in v2.0; Day 59 part 2 is only background.",
+     "written": false
+    },
+    {
+     "id": "5.3",
+     "title": "Prompting generative AI for network work",
+     "path": "part-5/5-3-prompting/",
+     "days": [],
+     "topics": [
+      "5.2"
+     ],
+     "gap": "New in v2.0; no lesson in the v1.1 course.",
+     "written": false
+    },
+    {
+     "id": "5.4",
+     "title": "SNMP",
+     "path": "part-5/5-4-snmp/",
+     "days": [
+      40
+     ],
+     "topics": [
+      "5.4"
+     ],
+     "gap": null,
+     "written": false
+    },
+    {
+     "id": "5.5",
+     "title": "Configuration management with Ansible",
+     "path": "part-5/5-5-ansible/",
+     "days": [
+      63
+     ],
+     "topics": [
+      "5.5"
+     ],
+     "gap": null,
+     "written": false
+    },
+    {
+     "id": "5.6",
+     "title": "Syslog",
+     "path": "part-5/5-6-syslog/",
+     "days": [
+      41
+     ],
+     "topics": [
+      "5.6"
+     ],
+     "gap": null,
+     "written": false
+    }
+   ]
+  }
+ ]
+}

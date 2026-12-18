@@ -1,0 +1,888 @@
+{
+ "source": "Jeremy's IT Lab \u2014 Free CCNA 200-301 course (YouTube playlist PLxbwE86jKRgMpuZuLBivzlM8s2Dk5lXBQ). Titles and video IDs only; all videos remain on YouTube.",
+ "playlist": "PLxbwE86jKRgMpuZuLBivzlM8s2Dk5lXBQ",
+ "lessons": [
+  {
+   "day": 1,
+   "kind": "lesson",
+   "label": "Day 1",
+   "title": "Network Devices",
+   "video": "H8W9oMNSuwo"
+  },
+  {
+   "day": 1,
+   "kind": "extra",
+   "label": "Day 1 Extra",
+   "title": "Anki Flashcards",
+   "video": "6Atw8oMtVTA"
+  },
+  {
+   "day": 1,
+   "kind": "lab",
+   "label": "Day 1 Lab",
+   "title": "Packet Tracer Introduction",
+   "video": "a1Im6GYaSno"
+  },
+  {
+   "day": 2,
+   "kind": "lesson",
+   "label": "Day 2",
+   "title": "Interfaces and Cables",
+   "video": "ieTH5lVhNaY"
+  },
+  {
+   "day": 2,
+   "kind": "lab",
+   "label": "Day 2 Lab",
+   "title": "Connecting Devices",
+   "video": "K6Qt23sY68Y"
+  },
+  {
+   "day": 3,
+   "kind": "lesson",
+   "label": "Day 3",
+   "title": "How the TCP/IP Model Actually Works",
+   "video": "yM-XNq9ADlI"
+  },
+  {
+   "day": 3,
+   "kind": "lab",
+   "label": "Day 3 Lab",
+   "title": "OSI Model",
+   "video": "7nmYoL0t2tU"
+  },
+  {
+   "day": 4,
+   "kind": "lesson",
+   "label": "Day 4",
+   "title": "Intro to the CLI",
+   "video": "IYbtai7Nu2g"
+  },
+  {
+   "day": 4,
+   "kind": "lab",
+   "label": "Day 4 Lab",
+   "title": "Basic Device Security",
+   "video": "SDocmq1c05s"
+  },
+  {
+   "day": 5,
+   "kind": "lesson",
+   "label": "Day 5",
+   "title": "Ethernet LAN Switching (Part 1)",
+   "video": "u2n762WG0Vo"
+  },
+  {
+   "day": 6,
+   "kind": "lesson",
+   "label": "Day 6",
+   "title": "Ethernet LAN Switching (Part 2)",
+   "video": "5q1pqdmdPjo"
+  },
+  {
+   "day": 6,
+   "kind": "lab",
+   "label": "Day 6 Lab",
+   "title": "Analyzing Ethernet Switching",
+   "video": "Ig0dSaOQDI8"
+  },
+  {
+   "day": 7,
+   "kind": "lesson",
+   "label": "Day 7",
+   "title": "IPv4 Addressing (Part 1)",
+   "video": "3ROdsfEUuhs"
+  },
+  {
+   "day": 8,
+   "kind": "lesson",
+   "label": "Day 8",
+   "title": "IPv4 Addressing (Part 2)",
+   "video": "FiAatRd84XI"
+  },
+  {
+   "day": 8,
+   "kind": "lab",
+   "label": "Day 8 Lab",
+   "title": "Configuring IP Addresses",
+   "video": "e1jbvyMeS5I"
+  },
+  {
+   "day": 9,
+   "kind": "lesson",
+   "label": "Day 9",
+   "title": "Switch Interfaces",
+   "video": "cCqluocfQe0"
+  },
+  {
+   "day": 9,
+   "kind": "lab",
+   "label": "Day 9 Lab",
+   "title": "Configuring Interfaces",
+   "video": "rzDb5DoBKRk"
+  },
+  {
+   "day": 10,
+   "kind": "lesson",
+   "label": "Day 10",
+   "title": "IPv4 Header",
+   "video": "aQB22y4liXA"
+  },
+  {
+   "day": 11,
+   "kind": "lesson",
+   "label": "Day 11 (part 1)",
+   "title": "Routing Fundamentals",
+   "video": "aHwAm8GYbn8"
+  },
+  {
+   "day": 11,
+   "kind": "lesson",
+   "label": "Day 11 (part 2)",
+   "title": "Static Routing",
+   "video": "YCv4-_sMvYE"
+  },
+  {
+   "day": 11,
+   "kind": "lab",
+   "label": "Day 11 Lab 1",
+   "title": "Configuring Static Routes",
+   "video": "XHxOtIav2k8"
+  },
+  {
+   "day": 11,
+   "kind": "lab",
+   "label": "Day 11 Lab 2",
+   "title": "Troubleshooting Static Routes",
+   "video": "3z8YGEVFTiA"
+  },
+  {
+   "day": 12,
+   "kind": "lesson",
+   "label": "Day 12",
+   "title": "The Life of a Packet",
+   "video": "4YrYV2io3as"
+  },
+  {
+   "day": 12,
+   "kind": "lab",
+   "label": "Day 12 Lab",
+   "title": "Life of a Packet",
+   "video": "bfsEqDeHbpI"
+  },
+  {
+   "day": 13,
+   "kind": "lesson",
+   "label": "Day 13",
+   "title": "Subnetting (Part 1)",
+   "video": "bQ8sdpGQu8c"
+  },
+  {
+   "day": 14,
+   "kind": "lesson",
+   "label": "Day 14",
+   "title": "Subnetting (Part 2)",
+   "video": "IGhd-0di0Qo"
+  },
+  {
+   "day": 15,
+   "kind": "lesson",
+   "label": "Day 15",
+   "title": "Subnetting (Part 3 - VLSM)",
+   "video": "z-JqCedc9EI"
+  },
+  {
+   "day": 15,
+   "kind": "lab",
+   "label": "Day 15 Lab",
+   "title": "Subnetting (VLSM)",
+   "video": "Rn_E1Qv8--I"
+  },
+  {
+   "day": 16,
+   "kind": "lesson",
+   "label": "Day 16",
+   "title": "VLANs (Part 1)",
+   "video": "cjFzOnm6u1g"
+  },
+  {
+   "day": 16,
+   "kind": "lab",
+   "label": "Day 16 Lab",
+   "title": "VLANs (Part 1)",
+   "video": "-tq7f3xtyLQ"
+  },
+  {
+   "day": 17,
+   "kind": "lesson",
+   "label": "Day 17",
+   "title": "VLANs (Part 2)",
+   "video": "Jl9OOzNaBDU"
+  },
+  {
+   "day": 17,
+   "kind": "lab",
+   "label": "Day 17 Lab",
+   "title": "VLANs (Part 2)",
+   "video": "iRkFE_lpYgc"
+  },
+  {
+   "day": 18,
+   "kind": "lesson",
+   "label": "Day 18",
+   "title": "VLANs (Part 3)",
+   "video": "OkPB028l2eE"
+  },
+  {
+   "day": 18,
+   "kind": "lab",
+   "label": "Day 18 Lab",
+   "title": "VLANs (Part 3)",
+   "video": "MQcCr3QW1vE"
+  },
+  {
+   "day": 19,
+   "kind": "lesson",
+   "label": "Day 19",
+   "title": "DTP/VTP",
+   "video": "JtQV_0Sjszg"
+  },
+  {
+   "day": 19,
+   "kind": "lab",
+   "label": "Day 19 Lab",
+   "title": "DTP/VTP",
+   "video": "ngTns2vF_44"
+  },
+  {
+   "day": 20,
+   "kind": "lesson",
+   "label": "Day 20",
+   "title": "Spanning Tree Protocol (Part 1)",
+   "video": "j-bK-EFt9cY"
+  },
+  {
+   "day": 20,
+   "kind": "lab",
+   "label": "Day 20 Lab",
+   "title": "Analyzing STP",
+   "video": "Ev9gy7B5hx0"
+  },
+  {
+   "day": 21,
+   "kind": "lesson",
+   "label": "Day 21",
+   "title": "Spanning Tree Protocol (Part 2)",
+   "video": "nWpldCc8msY"
+  },
+  {
+   "day": 21,
+   "kind": "lesson",
+   "label": "Day 21 (part 1)",
+   "title": "PortFast (STP Toolkit)",
+   "video": "zqzppl4LOwk"
+  },
+  {
+   "day": 21,
+   "kind": "lesson",
+   "label": "Day 21 (part 2)",
+   "title": "BPDU Guard & BPDU Filter (STP Toolkit)",
+   "video": "jfC_AeJnuhY"
+  },
+  {
+   "day": 21,
+   "kind": "lesson",
+   "label": "Day 21 (part 3)",
+   "title": "Root Guard (STP Toolkit)",
+   "video": "2XE_PgkvSic"
+  },
+  {
+   "day": 21,
+   "kind": "lesson",
+   "label": "Day 21 (part 4)",
+   "title": "Loop Guard (STP Toolkit)",
+   "video": "uJ5_Klha0ig"
+  },
+  {
+   "day": 21,
+   "kind": "lab",
+   "label": "Day 21 Lab",
+   "title": "Configuring STP (PVST+)",
+   "video": "5rpaeJNig2o"
+  },
+  {
+   "day": 22,
+   "kind": "lesson",
+   "label": "Day 22",
+   "title": "Rapid Spanning Tree Protocol",
+   "video": "EpazNsLlPps"
+  },
+  {
+   "day": 22,
+   "kind": "lab",
+   "label": "Day 22 Lab",
+   "title": "Rapid STP",
+   "video": "YG7r4XHy2JU"
+  },
+  {
+   "day": 23,
+   "kind": "lesson",
+   "label": "Day 23",
+   "title": "EtherChannel",
+   "video": "xuo69Joy_Nc"
+  },
+  {
+   "day": 23,
+   "kind": "lab",
+   "label": "Day 23 Lab",
+   "title": "Configuring EtherChannel",
+   "video": "8gKF2fMMjA8"
+  },
+  {
+   "day": 24,
+   "kind": "lesson",
+   "label": "Day 24",
+   "title": "Dynamic Routing",
+   "video": "xSTgb8JLkvs"
+  },
+  {
+   "day": 24,
+   "kind": "lab",
+   "label": "Day 24 Lab",
+   "title": "Floating Static Routes",
+   "video": "KuKC0G3LZc8"
+  },
+  {
+   "day": 25,
+   "kind": "lesson",
+   "label": "Day 25",
+   "title": "RIP & EIGRP",
+   "video": "N8PiZDld6Zc"
+  },
+  {
+   "day": 25,
+   "kind": "lab",
+   "label": "Day 25 Lab",
+   "title": "Configuring EIGRP",
+   "video": "ffnJ5oBIObY"
+  },
+  {
+   "day": 26,
+   "kind": "lesson",
+   "label": "Day 26",
+   "title": "OSPF Part 1",
+   "video": "pvuaoJ9YzoI"
+  },
+  {
+   "day": 26,
+   "kind": "lab",
+   "label": "Day 26 Lab",
+   "title": "Configuring OSPF (1)",
+   "video": "LeLRWjfylcs"
+  },
+  {
+   "day": 27,
+   "kind": "lesson",
+   "label": "Day 27",
+   "title": "OSPF Part 2",
+   "video": "VtzfTA21ht0"
+  },
+  {
+   "day": 27,
+   "kind": "lab",
+   "label": "Day 27 Lab",
+   "title": "Configuring OSPF (2)",
+   "video": "UEyQW-EcnY8"
+  },
+  {
+   "day": 28,
+   "kind": "lesson",
+   "label": "Day 28",
+   "title": "OSPF Part 3",
+   "video": "3ew26ujkiDI"
+  },
+  {
+   "day": 28,
+   "kind": "lab",
+   "label": "Day 28 Lab",
+   "title": "Configuring OSPF (3)",
+   "video": "Goekjm3bK5o"
+  },
+  {
+   "day": 29,
+   "kind": "lesson",
+   "label": "Day 29",
+   "title": "First Hop Redundancy Protocols",
+   "video": "43WnpwQMolo"
+  },
+  {
+   "day": 29,
+   "kind": "lab",
+   "label": "Day 29 Lab",
+   "title": "Configuring HSRP",
+   "video": "uho5Z2nFhb8"
+  },
+  {
+   "day": 30,
+   "kind": "lesson",
+   "label": "Day 30",
+   "title": "TCP & UDP",
+   "video": "LIEACBqlntY"
+  },
+  {
+   "day": 30,
+   "kind": "lab",
+   "label": "Day 30 Lab",
+   "title": "Wireshark Demo (TCP/UDP)",
+   "video": "pJKFahkqMU8"
+  },
+  {
+   "day": 31,
+   "kind": "lesson",
+   "label": "Day 31",
+   "title": "IPv6 Part 1",
+   "video": "ZNuXyOXae5U"
+  },
+  {
+   "day": 31,
+   "kind": "lab",
+   "label": "Day 31 Lab",
+   "title": "Configuring IPv6 (Part 1)",
+   "video": "BdsIahtrWIA"
+  },
+  {
+   "day": 32,
+   "kind": "lesson",
+   "label": "Day 32",
+   "title": "IPv6 Part 2",
+   "video": "BrTMMOXFhDU"
+  },
+  {
+   "day": 32,
+   "kind": "lab",
+   "label": "Day 32 Lab",
+   "title": "Configuring IPv6 (Part 2)",
+   "video": "Zfhpd7dl6QI"
+  },
+  {
+   "day": 33,
+   "kind": "lesson",
+   "label": "Day 33",
+   "title": "IPv6 Part 3",
+   "video": "rwkHfsWQwy8"
+  },
+  {
+   "day": 33,
+   "kind": "lab",
+   "label": "Day 33 Lab",
+   "title": "Configuring IPv6 (Part 3)",
+   "video": "WSBEVFANMmc"
+  },
+  {
+   "day": 34,
+   "kind": "lesson",
+   "label": "Day 34",
+   "title": "Standard ACLs",
+   "video": "z023_eRUtSo"
+  },
+  {
+   "day": 34,
+   "kind": "lab",
+   "label": "Day 34 Lab",
+   "title": "Standard ACLs",
+   "video": "sJ8PXmiAkvs"
+  },
+  {
+   "day": 35,
+   "kind": "lesson",
+   "label": "Day 35",
+   "title": "Extended ACLs",
+   "video": "dUttKY_CNXE"
+  },
+  {
+   "day": 35,
+   "kind": "lab",
+   "label": "Day 35 Lab",
+   "title": "Extended ACLs",
+   "video": "1cuMzWBrEYs"
+  },
+  {
+   "day": 36,
+   "kind": "lesson",
+   "label": "Day 36",
+   "title": "CDP & LLDP",
+   "video": "_hnMZBzXRRk"
+  },
+  {
+   "day": 36,
+   "kind": "lab",
+   "label": "Day 36 Lab",
+   "title": "CDP & LLDP",
+   "video": "4s8qqL7R9W8"
+  },
+  {
+   "day": 37,
+   "kind": "lesson",
+   "label": "Day 37",
+   "title": "NTP",
+   "video": "qGJaJx7OfUo"
+  },
+  {
+   "day": 37,
+   "kind": "lab",
+   "label": "Day 37 Lab",
+   "title": "NTP",
+   "video": "Miys7Ft9wWI"
+  },
+  {
+   "day": 38,
+   "kind": "lesson",
+   "label": "Day 38",
+   "title": "DNS",
+   "video": "4C6eeQes4cs"
+  },
+  {
+   "day": 38,
+   "kind": "lab",
+   "label": "Day 38 Lab",
+   "title": "DNS",
+   "video": "7D_FapNrRUM"
+  },
+  {
+   "day": 39,
+   "kind": "lesson",
+   "label": "Day 39",
+   "title": "DHCP",
+   "video": "hzkleGAC2_Y"
+  },
+  {
+   "day": 39,
+   "kind": "lab",
+   "label": "Day 39 Lab",
+   "title": "DHCP",
+   "video": "cgMsoIQB9Wk"
+  },
+  {
+   "day": 40,
+   "kind": "lesson",
+   "label": "Day 40",
+   "title": "SNMP",
+   "video": "HXu0Ifj0oWU"
+  },
+  {
+   "day": 40,
+   "kind": "lab",
+   "label": "Day 40 Lab",
+   "title": "SNMP",
+   "video": "v8WxIytUdS4"
+  },
+  {
+   "day": 41,
+   "kind": "lesson",
+   "label": "Day 41",
+   "title": "Syslog",
+   "video": "RaQPSKQ4J5A"
+  },
+  {
+   "day": 41,
+   "kind": "lab",
+   "label": "Day 41 Lab",
+   "title": "Syslog",
+   "video": "-R_CYM6Wm-Y"
+  },
+  {
+   "day": 42,
+   "kind": "lesson",
+   "label": "Day 42",
+   "title": "SSH",
+   "video": "AvgYqI2qSD4"
+  },
+  {
+   "day": 42,
+   "kind": "lab",
+   "label": "Day 42 Lab",
+   "title": "SSH",
+   "video": "QnHq7iCOtTc"
+  },
+  {
+   "day": 43,
+   "kind": "lesson",
+   "label": "Day 43",
+   "title": "FTP & TFTP",
+   "video": "50hcfsoBf4Q"
+  },
+  {
+   "day": 43,
+   "kind": "lab",
+   "label": "Day 43 Lab",
+   "title": "FTP & TFTP",
+   "video": "W9PLvA2wZ28"
+  },
+  {
+   "day": 44,
+   "kind": "lesson",
+   "label": "Day 44",
+   "title": "NAT (Part 1)",
+   "video": "2TZCfTgopeg"
+  },
+  {
+   "day": 44,
+   "kind": "lab",
+   "label": "Day 44 Lab",
+   "title": "Static NAT",
+   "video": "vir6n_NVZFw"
+  },
+  {
+   "day": 45,
+   "kind": "lesson",
+   "label": "Day 45",
+   "title": "NAT (part 2)",
+   "video": "kILDNs4KjYE"
+  },
+  {
+   "day": 45,
+   "kind": "lab",
+   "label": "Day 45 Lab",
+   "title": "Dynamic NAT",
+   "video": "vNs1xxiwGJs"
+  },
+  {
+   "day": 46,
+   "kind": "lesson",
+   "label": "Day 46",
+   "title": "QoS (Part 1)",
+   "video": "H6FKJMiiL6E"
+  },
+  {
+   "day": 46,
+   "kind": "lab",
+   "label": "Day 46 Lab",
+   "title": "Voice VLANs",
+   "video": "kGX76QNIjsE"
+  },
+  {
+   "day": 47,
+   "kind": "lesson",
+   "label": "Day 47",
+   "title": "QoS (Part 2)",
+   "video": "4vurfhVjcMM"
+  },
+  {
+   "day": 47,
+   "kind": "lab",
+   "label": "Day 47 Lab",
+   "title": "QoS",
+   "video": "63tD4t8189k"
+  },
+  {
+   "day": 48,
+   "kind": "lesson",
+   "label": "Day 48",
+   "title": "Security Fundamentals",
+   "video": "VvFuieyTTSw"
+  },
+  {
+   "day": 48,
+   "kind": "lab",
+   "label": "Day 48 Lab",
+   "title": "Kali Linux Demo",
+   "video": "EBs47-0ZD-A"
+  },
+  {
+   "day": 49,
+   "kind": "lesson",
+   "label": "Day 49",
+   "title": "Port Security",
+   "video": "sHN3jOJIido"
+  },
+  {
+   "day": 49,
+   "kind": "lab",
+   "label": "Day 49 Lab",
+   "title": "Port Security",
+   "video": "zZwhrxKeGj8"
+  },
+  {
+   "day": 50,
+   "kind": "lesson",
+   "label": "Day 50",
+   "title": "DHCP Snooping",
+   "video": "qYYeg2kz1yE"
+  },
+  {
+   "day": 50,
+   "kind": "lab",
+   "label": "Day 50 Lab",
+   "title": "DHCP Snooping",
+   "video": "YMom_e545H4"
+  },
+  {
+   "day": 51,
+   "kind": "lesson",
+   "label": "Day 51",
+   "title": "Dynamic ARP Inspection",
+   "video": "HwbTKaIvL6s"
+  },
+  {
+   "day": 51,
+   "kind": "lab",
+   "label": "Day 51 Lab",
+   "title": "Dynamic ARP Inspection",
+   "video": "oLF2mbmYMAk"
+  },
+  {
+   "day": 52,
+   "kind": "lesson",
+   "label": "Day 52",
+   "title": "LAN Architectures",
+   "video": "PvyEcLhmNBk"
+  },
+  {
+   "day": 52,
+   "kind": "lab",
+   "label": "Day 52 Lab",
+   "title": "STP & FHRP Synchronization",
+   "video": "BgIEhyoETgU"
+  },
+  {
+   "day": 53,
+   "kind": "lesson",
+   "label": "Day 53",
+   "title": "WAN Architectures",
+   "video": "BW3fQgdf4-w"
+  },
+  {
+   "day": 53,
+   "kind": "lab",
+   "label": "Day 53 Lab",
+   "title": "GRE Tunnels",
+   "video": "_MMuU5viinM"
+  },
+  {
+   "day": 54,
+   "kind": "lesson",
+   "label": "Day 54 (part 1)",
+   "title": "Virtualization & Cloud",
+   "video": "_S3greGajJA"
+  },
+  {
+   "day": 54,
+   "kind": "lesson",
+   "label": "Day 54 (part 2)",
+   "title": "Containers",
+   "video": "K731pAS22Aw"
+  },
+  {
+   "day": 54,
+   "kind": "lesson",
+   "label": "Day 54 (part 3)",
+   "title": "VRF",
+   "video": "Ge4644KUvh4"
+  },
+  {
+   "day": 54,
+   "kind": "lab",
+   "label": "Day 54 Lab",
+   "title": "Oracle VirtualBox",
+   "video": "swqADfQk2jM"
+  },
+  {
+   "day": 55,
+   "kind": "lesson",
+   "label": "Day 55",
+   "title": "Wireless Fundamentals",
+   "video": "zuYiktLqNYQ"
+  },
+  {
+   "day": 56,
+   "kind": "lesson",
+   "label": "Day 56",
+   "title": "Wireless Architectures",
+   "video": "uX1h0F6wpBY"
+  },
+  {
+   "day": 57,
+   "kind": "lesson",
+   "label": "Day 57",
+   "title": "Wireless Security",
+   "video": "wHXKo9So5y8"
+  },
+  {
+   "day": 58,
+   "kind": "lesson",
+   "label": "Day 58",
+   "title": "Wireless Configuration",
+   "video": "r9o6GFI87go"
+  },
+  {
+   "day": 58,
+   "kind": "lab",
+   "label": "Day 58 Lab",
+   "title": "Wireless LANs",
+   "video": "Il8ev78fcqw"
+  },
+  {
+   "day": 59,
+   "kind": "lesson",
+   "label": "Day 59 (part 1)",
+   "title": "Intro to Network Automation",
+   "video": "4tsBgMCPVuc"
+  },
+  {
+   "day": 59,
+   "kind": "lesson",
+   "label": "Day 59 (part 2)",
+   "title": "AI & Machine Learning",
+   "video": "Fn_kAv35W5A"
+  },
+  {
+   "day": 60,
+   "kind": "lesson",
+   "label": "Day 60",
+   "title": "JSON, XML, & YAML",
+   "video": "nohde2-QNJ4"
+  },
+  {
+   "day": 61,
+   "kind": "lesson",
+   "label": "Day 61",
+   "title": "REST APIs",
+   "video": "Luei0p-2h10"
+  },
+  {
+   "day": 61,
+   "kind": "lesson",
+   "label": "Day 61 (part 2)",
+   "title": "REST API Authentication",
+   "video": "bmqr_xpt6sc"
+  },
+  {
+   "day": 62,
+   "kind": "lesson",
+   "label": "Day 62",
+   "title": "Software-Defined Networking",
+   "video": "7HhWCeXDTpA"
+  },
+  {
+   "day": 63,
+   "kind": "lesson",
+   "label": "Day 63 (part 1)",
+   "title": "Ansible, Puppet, & Chef",
+   "video": "Kog9gHTjALI"
+  },
+  {
+   "day": 63,
+   "kind": "lesson",
+   "label": "Day 63 (part 2)",
+   "title": "Terraform",
+   "video": "VAwUaffejWU"
+  },
+  {
+   "day": null,
+   "kind": "lab",
+   "label": "Mega Lab",
+   "title": "CCNA Mega Lab (complete network configuration)",
+   "video": "2p7-MluKAgE"
+  }
+ ]
+}
