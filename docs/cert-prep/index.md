@@ -7,11 +7,8 @@ description: A self-paced study companion for the network associate certificatio
 
 A study companion for the **200-301 network associate exam, outline v2.0** (first test day: 3 February 2027). The main course is [Jeremy's IT Lab](https://www.youtube.com/playlist?list=PLxbwE86jKRgMpuZuLBivzlM8s2Dk5lXBQ). Cert Prep sits around it. You watch his lesson for the day, then come here for short notes in my own words, retrieval practice, drills, labs and progress tracking.
 
-<div class="cp-home" markdown>
-
-<div class="cp-home-stats cp-ui"></div>
-
-</div>
+!!! abstract "Today"
+    **<span class="cp-due-count">…</span> flashcards due**: [review them now](practice/flashcards.md) · [subnetting trainer](practice/subnetting.md)
 
 ## How to use it
 

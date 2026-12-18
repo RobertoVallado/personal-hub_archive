@@ -172,3 +172,59 @@
 /* ---------------------------------------------------------------- tables of chapters */
 .md-typeset .cp-toc td:first-child { white-space: nowrap; }
 .md-typeset .cp-status { font-size: 0.68rem; color: var(--md-default-fg-color--light); }
+
+/* ---------------------------------------------------------------- flashcards */
+.md-typeset .cp-flashcards { margin: 1.5em 0; }
+.md-typeset .cp-fc__table { font-size: 0.74rem; }
+.md-typeset .cp-fc__table label { display: inline-flex; gap: 0.4em; align-items: center; cursor: pointer; }
+.md-typeset .cp-fc__summary { margin: 0.8em 0 0.2em; }
+.md-typeset .cp-input--num { min-width: 0; width: 5em; }
+.md-typeset .cp-fc__card {
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-radius);
+  padding: 1rem 1.2rem;
+  background: var(--md-default-bg-color);
+  min-height: 12rem;
+  outline: none;
+}
+.cp-fc__meta { display: flex; justify-content: space-between; font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--md-default-fg-color--light); }
+.md-typeset .cp-fc__front { font-size: 0.95rem; margin: 0.6em 0; }
+.md-typeset .cp-fc__back { font-size: 0.85rem; margin: 0.6em 0 1em; }
+.md-typeset .cp-fc__card hr { margin: 0.6em 0; }
+.cp-fc__grades { display: flex; gap: 0.5em; flex-wrap: wrap; }
+.md-typeset .cp-fc__g--again { border-color: var(--cp-err); }
+.md-typeset .cp-fc__g--good { border-color: var(--cp-ok); }
+.md-typeset .cp-fc__g--easy { border-color: var(--md-accent-fg-color); }
+.cp-fc__grades[hidden] { display: none; }
+.cp-fc__bar { height: 4px; border-radius: 2px; background: var(--cp-border); margin-bottom: 0.6rem; overflow: hidden; }
+.cp-fc__bar span { display: block; height: 100%; background: var(--md-accent-fg-color); transition: width 0.2s; }
+.md-typeset .cp-fc__done { padding: 1rem; border: 1px dashed var(--cp-border); border-radius: var(--cp-radius); }
+
+/* ---------------------------------------------------------------- subnetting trainer */
+.md-typeset .cp-subnet { margin: 1.5em 0; }
+.cp-chips { display: flex; flex-wrap: wrap; gap: 0.4em; margin-bottom: 0.8em; }
+.md-typeset .cp-chip {
+  font: inherit; font-size: 0.7rem; padding: 0.3em 0.8em; border-radius: 1em; cursor: pointer;
+  border: 1px solid var(--cp-border); background: var(--md-default-bg-color); color: var(--md-default-fg-color);
+}
+.md-typeset .cp-chip--on { border-color: var(--md-accent-fg-color); background: var(--md-accent-fg-color--transparent); color: var(--md-accent-fg-color); }
+.cp-sn__bar { display: flex; flex-wrap: wrap; gap: 1.2em; align-items: center; margin-bottom: 0.6em; font-size: 0.74rem; }
+.cp-sn__timer { font-family: var(--md-code-font-family); font-variant-numeric: tabular-nums; }
+.cp-sn__streak { color: var(--md-default-fg-color--light); }
+.md-typeset .cp-sn__q {
+  border: 1px solid var(--cp-border); border-left: 4px solid var(--cp-border); border-radius: var(--cp-radius);
+  padding: 0.9rem 1rem; background: var(--md-default-bg-color);
+}
+.md-typeset .cp-sn--right { border-left-color: var(--cp-ok); }
+.md-typeset .cp-sn--wrong { border-left-color: var(--cp-err); }
+.md-typeset .cp-sn__prompt { font-size: 0.9rem; margin-bottom: 0.6em; }
+.md-typeset .cp-sn__prompt pre { font-size: 0.72rem; }
+.cp-sn__form { display: flex; flex-wrap: wrap; gap: 0.6em; align-items: flex-end; }
+.cp-sn__field { display: flex; flex-direction: column; gap: 0.2em; font-size: 0.68rem; color: var(--md-default-fg-color--light); }
+.cp-sn__choices { display: flex; flex-wrap: wrap; gap: 0.5em; }
+.md-typeset .cp-sn__choices .cp-btn { font-family: var(--md-code-font-family); }
+.md-typeset .cp-sn__feedback { margin-top: 0.6em; }
+.md-typeset .cp-sn__stats table { font-size: 0.72rem; margin-top: 1em; }
+
+/* `hidden` must win over the display rules above */
+.cp-ui [hidden], .cp-ui[hidden], .cp-hl-toolbar[hidden] { display: none !important; }
