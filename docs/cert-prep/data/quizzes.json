@@ -50,7 +50,10 @@
         "It must be a physical appliance; firewalls cannot run as VMs",
         "It always includes a wireless LAN controller"
       ],
-      "answer": [0, 2],
+      "answer": [
+        0,
+        2
+      ],
       "explain": "<p>The firewall tracks connections started from the inside, so their replies match an existing session. Anything unsolicited is denied by default. Firewalls are often virtual or cloud-based too.</p>"
     },
     {
@@ -65,6 +68,763 @@
       ],
       "answer": 1,
       "explain": "<p>A router could also route between the VLANs, which is why this is a \"two plausible answers\" question. The scenario asks for hardware-speed routing on the existing distribution switches, and that points to Layer 3 switching with SVIs.</p>"
+    }
+  ],
+  "1.2": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "<p>SW1 Fa0/1 is hard-coded to <code>speed 100</code> and <code>duplex full</code>. The PC on the other end is left on autonegotiation. What duplex will the PC use, and what will SW1 Fa0/1 start reporting under load?</p>",
+      "options": [
+        "Full duplex; no errors",
+        "Half duplex; CRC errors and runts on SW1",
+        "Half duplex; late collisions on SW1",
+        "Full duplex; the link stays down"
+      ],
+      "answer": 1,
+      "explain": "<p>The PC can sense 100 Mbit/s from the signal but cannot learn the duplex, so it falls back to <strong>half</strong>. The half-duplex PC sees late collisions; SW1, running full duplex, receives the frames the PC aborts, which show up as <strong>CRC errors and runts</strong>.</p>"
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "<p>An interface shows a rising count of <strong>late collisions</strong>. The cable run is 40 m. What is the most likely cause?</p>",
+      "options": [
+        "An MTU mismatch",
+        "A duplex mismatch, with this side running half duplex",
+        "A speed mismatch",
+        "Electromagnetic interference on the fibre"
+      ],
+      "answer": 1,
+      "explain": "<p>Late collisions are seen by the <strong>half-duplex</strong> side of a duplex mismatch. The other possible cause, a cable longer than 100 m, is ruled out by the 40 m run. A speed mismatch keeps the link down; fibre is immune to EMI.</p>"
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "<p>Two switches are connected with copper. One port is set to <code>speed 100</code> and the other to <code>speed 1000</code>, both hard-coded. What happens?</p>",
+      "options": [
+        "The link comes up at 100 Mbit/s",
+        "The link comes up at 1000 Mbit/s half duplex",
+        "The interfaces stay down/down",
+        "The link comes up but logs giants"
+      ],
+      "answer": 2,
+      "explain": "<p>Duplex mismatches still pass traffic, badly. A <strong>speed</strong> mismatch does not: with no common speed the link never comes up, so both ends show <code>down/down</code>.</p>"
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "prompt": "<p>Which statements about twisted-pair and fibre Ethernet are true? Choose two.</p>",
+      "options": [
+        "1000BASE-T has a maximum segment length of 100 m",
+        "Single-mode fibre is used for short runs because its optics are cheapest",
+        "Fibre is not affected by electromagnetic interference",
+        "100BASE-TX uses all four pairs in both directions"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explain": "<p>Every twisted-pair standard is limited to 100 m, and fibre carries light, so EMI does not affect it. Single-mode is for <em>long</em> runs and its laser optics cost more. 100BASE-TX uses two pairs; Gigabit uses all four.</p>"
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "<p><code>show ip interface brief</code> on a new router shows <code>Gi0/1 ... administratively down down</code>. The cable is connected and the switch port is up. What fixes it?</p>",
+      "options": [
+        "Replace the cable",
+        "Configure <code>duplex auto</code>",
+        "Enter <code>no shutdown</code> on Gi0/1",
+        "Configure an IP address on the switch port"
+      ],
+      "answer": 2,
+      "explain": "<p><em>Administratively down</em> means the interface is shut down in the configuration. Router interfaces start that way, so it needs <code>no shutdown</code>.</p>"
+    }
+  ],
+  "1.3": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "<p>A packet travels from PC-A through R1 and R2 to a server. Which values are the <strong>same</strong> in the frame PC-A sends and in the frame R2 delivers to the server (no NAT)?</p>",
+      "options": [
+        "Source and destination MAC addresses",
+        "Source and destination IP addresses",
+        "All header fields",
+        "Only the FCS"
+      ],
+      "answer": 1,
+      "explain": "<p>Each router builds a new Layer 2 header for the next link, so the MAC addresses change at every hop. The IP addresses identify the two end hosts and stay the same; only the TTL (and the checksum) change.</p>"
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "<p>What is the PDU at the OSI network layer?</p>",
+      "options": [
+        "Frame",
+        "Segment",
+        "Packet",
+        "Bits"
+      ],
+      "answer": 2,
+      "explain": "<p>Layer 3 PDU = <strong>packet</strong>. Layer 2 = frame, Layer 4 = segment (TCP), Layer 1 = bits.</p>"
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "<p>TCP on a client sets a sequence number that is read only by TCP on the server. What is this called?</p>",
+      "options": [
+        "Adjacent-layer interaction",
+        "Same-layer interaction",
+        "De-encapsulation",
+        "Segmentation"
+      ],
+      "answer": 1,
+      "explain": "<p>Peers at the same layer on different hosts communicating through their own header fields is <strong>same-layer interaction</strong>. Adjacent-layer interaction is one layer serving the layer above it on the same host.</p>"
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "prompt": "<p>Which two map to the TCP/IP model's <strong>application</strong> layer?</p>",
+      "options": [
+        "OSI Layer 6, Presentation",
+        "OSI Layer 4, Transport",
+        "OSI Layer 5, Session",
+        "OSI Layer 3, Network"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explain": "<p>The TCP/IP application layer covers OSI layers 5, 6 and 7. Transport maps to transport; network maps to the internet layer.</p>"
+    },
+    {
+      "id": "q5",
+      "type": "text",
+      "prompt": "<p>Which OSI layer number is responsible for end-to-end delivery between applications, using port numbers? Type the number.</p>",
+      "answer": [
+        "4",
+        "layer 4",
+        "l4"
+      ],
+      "explain": "<p>The <strong>transport layer (4)</strong>: TCP and UDP use ports to identify applications.</p>"
+    }
+  ],
+  "1.4": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "<p>A router has both <code>enable password Cisco1</code> and <code>enable secret Cisco2</code> configured. Which password does <code>enable</code> accept?</p>",
+      "options": [
+        "Cisco1",
+        "Cisco2",
+        "Either one",
+        "Neither, until one is removed"
+      ],
+      "answer": 1,
+      "explain": "<p>When both exist, <code>enable secret</code> takes precedence and <code>enable password</code> is ignored.</p>"
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "<p>An engineer configures a hostname and interface addresses, then the router loses power. After it boots, none of the changes are there. Why?</p>",
+      "options": [
+        "Configuration changes only apply after a reload",
+        "The changes were never copied from the running-config to the startup-config",
+        "service password-encryption was not enabled",
+        "The changes were made in user EXEC mode"
+      ],
+      "answer": 1,
+      "explain": "<p>Changes go into the running-config in RAM, which is lost on power-off. They must be saved to the startup-config in NVRAM with <code>copy running-config startup-config</code> or <code>write memory</code>.</p>"
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "<p>The console line has <code>password C0nsole</code> configured, but the router never asks for a password when you connect. What is missing?</p>",
+      "options": [
+        "<code>enable secret</code>",
+        "<code>service password-encryption</code>",
+        "<code>login</code> under <code>line console 0</code>",
+        "<code>transport input ssh</code>"
+      ],
+      "answer": 2,
+      "explain": "<p>The <code>login</code> command tells the line to check the password. Without it the password is stored but never used.</p>"
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "prompt": "<p>You are in interface configuration mode. Which two get you back to privileged EXEC in one step?</p>",
+      "options": [
+        "<code>end</code>",
+        "<code>exit</code>",
+        "Ctrl+Z",
+        "<code>disable</code>"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explain": "<p><code>end</code> and Ctrl+Z jump straight to privileged EXEC. <code>exit</code> goes up one level, to global config. <code>disable</code> goes from privileged to user EXEC and doesn't work in config mode.</p>"
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "<p>What does <code>service password-encryption</code> do?</p>",
+      "options": [
+        "Hashes all passwords with a strong algorithm",
+        "Converts plain-text passwords in the config to reversible type 7",
+        "Encrypts SSH sessions",
+        "Converts <code>enable secret</code> to type 9"
+      ],
+      "answer": 1,
+      "explain": "<p>It obscures plain-text passwords as <strong>type 7</strong>, which is easily reversed. It protects against casual viewing only.</p>"
+    }
+  ],
+  "1.5": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "<p>PC-A (10.1.1.10/24, gateway 10.1.1.1) wants to send a packet to 10.2.2.20. Its ARP cache is empty. Which IP address does PC-A put in its ARP request?</p>",
+      "options": [
+        "10.2.2.20",
+        "10.1.1.1",
+        "255.255.255.255",
+        "10.1.1.255"
+      ],
+      "answer": 1,
+      "explain": "<p>10.2.2.20 is in a different subnet, so the frame goes to the <strong>default gateway</strong>. PC-A ARPs for 10.1.1.1, and the packet keeps 10.2.2.20 as its destination IP.</p>"
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "<p>A switch receives a frame on Gi0/5 whose destination MAC is listed in the MAC table on Gi0/5. What does it do?</p>",
+      "options": [
+        "Floods it out all ports",
+        "Forwards it back out Gi0/5",
+        "Drops (filters) it",
+        "Sends it to the default gateway"
+      ],
+      "answer": 2,
+      "explain": "<p>The destination is on the same port the frame arrived on, so it has already reached that segment. The switch <strong>filters</strong> (drops) the frame.</p>"
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "<p>How long, by default, does a Cisco switch keep a dynamic MAC address entry without traffic from that host?</p>",
+      "options": [
+        "60 seconds",
+        "300 seconds",
+        "4 hours",
+        "Until the switch reloads"
+      ],
+      "answer": 1,
+      "explain": "<p>The default aging time is <strong>300 seconds</strong> (5 minutes).</p>"
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "prompt": "<p>Which two statements about ARP are true?</p>",
+      "options": [
+        "An ARP request is sent as a broadcast",
+        "An ARP reply is sent as a broadcast",
+        "ARP maps a known IP address to an unknown MAC address",
+        "ARP is used to reach hosts in remote subnets directly"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explain": "<p>The request is broadcast and the reply is unicast. ARP resolves an IP to a MAC on the local segment; for remote destinations the host resolves its gateway's MAC instead.</p>"
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "<p>Which field of the Ethernet frame is used to detect corruption?</p>",
+      "options": [
+        "Preamble",
+        "SFD",
+        "Type",
+        "FCS"
+      ],
+      "answer": 3,
+      "explain": "<p>The <strong>FCS</strong> (frame check sequence), a 4-byte CRC trailer. A frame that fails it is dropped and counted as a CRC error.</p>"
+    }
+  ],
+  "1.6": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "<p>Which of these is a <strong>public</strong> IPv4 address?</p>",
+      "options": [
+        "10.200.1.1",
+        "172.20.5.5",
+        "172.33.1.1",
+        "192.168.100.1"
+      ],
+      "answer": 2,
+      "explain": "<p>The private 172 range is 172.16.0.0/12, which ends at 172.31.255.255. <strong>172.33.1.1</strong> is outside it, so it's public. The others fall in 10/8, 172.16/12 and 192.168/16.</p>"
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "<p>What is the broadcast address of the network containing 10.4.7.9/16?</p>",
+      "options": [
+        "10.4.7.255",
+        "10.4.255.255",
+        "10.255.255.255",
+        "10.4.0.0"
+      ],
+      "answer": 1,
+      "explain": "<p>/16 keeps the first two octets as the network: 10.4.0.0. Setting all 16 host bits to 1 gives <strong>10.4.255.255</strong>.</p>"
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "<p>Which IPv4 header field prevents a packet from looping forever between routers?</p>",
+      "options": [
+        "Identification",
+        "Header Checksum",
+        "TTL",
+        "Fragment Offset"
+      ],
+      "answer": 2,
+      "explain": "<p>Each router decrements the <strong>TTL</strong>; at 0 the packet is dropped (and an ICMP Time Exceeded is sent back, which is what traceroute uses).</p>"
+    },
+    {
+      "id": "q4",
+      "type": "text",
+      "prompt": "<p>A packet's Protocol field is <code>6</code>. Which protocol is carried? (one word)</p>",
+      "answer": [
+        "tcp"
+      ],
+      "explain": "<p>Protocol 6 = <strong>TCP</strong>. 1 = ICMP, 17 = UDP, 89 = OSPF.</p>"
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "<p>A PC shows the address 169.254.33.7. What is the most likely explanation?</p>",
+      "options": [
+        "It was manually configured with a private address",
+        "It could not reach a DHCP server and assigned itself an APIPA address",
+        "It is using NAT",
+        "It has a valid Class B public address"
+      ],
+      "answer": 1,
+      "explain": "<p>169.254.0.0/16 is the APIPA / link-local range a host picks when DHCP fails. It can only talk to other hosts on the same segment.</p>"
+    }
+  ],
+  "1.7": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "<p>What is the network address of 192.168.40.117/28?</p>",
+      "options": [
+        "192.168.40.96",
+        "192.168.40.112",
+        "192.168.40.116",
+        "192.168.40.120"
+      ],
+      "answer": 1,
+      "explain": "<p>/28 → block size 16 in the 4th octet. Multiples: …96, 112, 128. 117 falls in 112–127, so the network is <strong>192.168.40.112</strong> (broadcast .127).</p>"
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "<p>What is the broadcast address of 172.20.130.9/18?</p>",
+      "options": [
+        "172.20.130.255",
+        "172.20.191.255",
+        "172.20.127.255",
+        "172.20.255.255"
+      ],
+      "answer": 1,
+      "explain": "<p>/18 → mask 255.255.192.0, block 64 in the 3rd octet. 130 falls in 128–191, so the network is 172.20.128.0 and the broadcast <strong>172.20.191.255</strong>.</p>"
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "<p>A network engineer needs subnets of at least 25 hosts each from 10.1.1.0/24 and wants as many subnets as possible. Which prefix?</p>",
+      "options": [
+        "/25",
+        "/26",
+        "/27",
+        "/28"
+      ],
+      "answer": 2,
+      "explain": "<p>2<sup>5</sup> − 2 = 30 ≥ 25, so 5 host bits are enough → <strong>/27</strong>, giving 8 subnets. /28 gives only 14 hosts; /26 wastes host space and halves the subnet count.</p>"
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "prompt": "<p>Which two addresses can be assigned to hosts in 10.8.0.0/21?</p>",
+      "options": [
+        "10.8.0.0",
+        "10.8.3.255",
+        "10.8.7.255",
+        "10.8.4.0"
+      ],
+      "answer": [
+        1,
+        3
+      ],
+      "explain": "<p>/21 → block 8 in the 3rd octet: the subnet runs from 10.8.0.0 (network) to 10.8.7.255 (broadcast). 10.8.3.255 and 10.8.4.0 are ordinary host addresses inside that range.</p>"
+    },
+    {
+      "id": "q5",
+      "type": "text",
+      "prompt": "<p>How many usable host addresses are in a /23? Type the number.</p>",
+      "answer": [
+        "510"
+      ],
+      "explain": "<p>/23 leaves 9 host bits: 2<sup>9</sup> − 2 = <strong>510</strong>.</p>"
+    }
+  ],
+  "1.8": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "<p>Using VLSM on 172.16.0.0/24, a /26 has been allocated at 172.16.0.0 and a /27 at 172.16.0.64. Where should the next /28 go?</p>",
+      "options": [
+        "172.16.0.80",
+        "172.16.0.96",
+        "172.16.0.112",
+        "172.16.0.128"
+      ],
+      "answer": 1,
+      "explain": "<p>The /27 at .64 runs to .95. The next free address is .96, which is a multiple of 16, so the /28 goes at <strong>172.16.0.96</strong>.</p>"
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "<p>A PC has 10.10.20.50/24 with default gateway 10.10.2.1. It can ping other hosts in 10.10.20.0/24 but nothing else. What is wrong?</p>",
+      "options": [
+        "The mask is too short",
+        "The default gateway is not in the PC's subnet",
+        "The PC's address is the broadcast address",
+        "DNS is not configured"
+      ],
+      "answer": 1,
+      "explain": "<p>10.10.2.1 is not in 10.10.20.0/24, so the PC can't reach its gateway. Local traffic works; everything off-subnet fails.</p>"
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "<p>Which address cannot be assigned to a host in 192.168.7.0/26?</p>",
+      "options": [
+        "192.168.7.1",
+        "192.168.7.33",
+        "192.168.7.62",
+        "192.168.7.63"
+      ],
+      "answer": 3,
+      "explain": "<p>/26 → block 64: the first subnet is .0 – .63, so <strong>.63</strong> is the broadcast address.</p>"
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "prompt": "<p>A user can <code>ping 8.8.8.8</code> but cannot open <code>www.example.com</code>. Which two are reasonable next checks?</p>",
+      "options": [
+        "The configured DNS server address",
+        "Whether the host can reach the DNS server",
+        "The default gateway",
+        "The cable"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explain": "<p>Reaching an internet IP proves the address, mask, gateway and cabling work. Failing by name points to <strong>DNS</strong>: which server is configured and whether it answers.</p>"
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "<p>Which pair of subnets overlaps?</p>",
+      "options": [
+        "10.1.0.0/23 and 10.1.2.0/24",
+        "10.1.0.0/22 and 10.1.3.0/24",
+        "10.1.4.0/22 and 10.1.8.0/24",
+        "10.1.0.0/24 and 10.1.1.0/24"
+      ],
+      "answer": 1,
+      "explain": "<p>10.1.0.0/22 covers 10.1.0.0 – 10.1.3.255, which includes all of 10.1.3.0/24. The other pairs sit next to each other without overlapping.</p>"
+    }
+  ],
+  "1.9": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "<p>What is the shortest valid form of <code>2001:0db8:0000:0000:0000:ff00:0042:8329</code>?</p>",
+      "options": [
+        "2001:db8::ff00:42:8329",
+        "2001:db8:0:0:0:ff00:42:8329",
+        "2001:db8::ff:42:8329",
+        "2001:db8::ff00::42:8329"
+      ],
+      "answer": 0,
+      "explain": "<p>Drop leading zeros (<code>0db8</code> → <code>db8</code>, <code>0042</code> → <code>42</code>) and replace the run of three zero groups with <code>::</code>. <code>ff00</code> keeps its trailing zeros, and <code>::</code> may only appear once.</p>"
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "<p>An interface with MAC <code>0050.7966.6801</code> uses EUI-64 with prefix 2001:db8:1:1::/64. What is its address?</p>",
+      "options": [
+        "2001:db8:1:1:50:79ff:fe66:6801",
+        "2001:db8:1:1:250:79ff:fe66:6801",
+        "2001:db8:1:1:250:7966:6801:fffe",
+        "2001:db8:1:1:0050:79fe:ff66:6801"
+      ],
+      "answer": 1,
+      "explain": "<p>Split <code>005079</code> | <code>666801</code>, insert <code>FFFE</code>, then flip the 7th bit of <code>00</code> → <code>02</code>: <code>0250:79FF:FE66:6801</code>, written <strong>2001:db8:1:1:250:79ff:fe66:6801</strong>.</p>"
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "<p>A host configured for SLAAC only has an <code>fe80::</code> address. The router's interface is up with <code>2001:db8:5::1/64</code>. What is the most likely cause?</p>",
+      "options": [
+        "The router is missing <code>ipv6 unicast-routing</code>",
+        "The host needs a DHCPv4 server",
+        "The prefix should be /48",
+        "Link-local addresses must be configured manually"
+      ],
+      "answer": 0,
+      "explain": "<p>Without <code>ipv6 unicast-routing</code> the router doesn't send Router Advertisements, so the host never learns a prefix and only has its automatic link-local address.</p>"
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "prompt": "<p>Which two NDP messages replace ARP's request and reply?</p>",
+      "options": [
+        "Router Solicitation",
+        "Neighbor Solicitation",
+        "Router Advertisement",
+        "Neighbor Advertisement"
+      ],
+      "answer": [
+        1,
+        3
+      ],
+      "explain": "<p><strong>NS</strong> (type 135) asks for a neighbour's MAC; <strong>NA</strong> (type 136) answers. RS and RA are for discovering routers and prefixes.</p>"
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "<p>Which address type begins with <code>fd</code>?</p>",
+      "options": [
+        "Global unicast",
+        "Link-local",
+        "Unique local",
+        "Multicast"
+      ],
+      "answer": 2,
+      "explain": "<p>Unique local addresses are FC00::/7; in practice the L bit is set, giving <strong>fd</strong>. They're IPv6's private addresses.</p>"
+    }
+  ],
+  "1.10": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "<p>Which statement describes a Type 1 hypervisor?</p>",
+      "options": [
+        "It runs as an application on Windows or macOS",
+        "It runs directly on the server hardware",
+        "It shares the host's kernel with each guest",
+        "It requires a container engine"
+      ],
+      "answer": 1,
+      "explain": "<p>Type 1 (bare-metal) hypervisors such as ESXi, Hyper-V and KVM run directly on the hardware. Type 2 runs on a host OS. Kernel sharing describes containers.</p>"
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "<p>Two VMs on the same host are in the same VLAN. VM1 sends a large file to VM2. Where does the traffic go?</p>",
+      "options": [
+        "Out the physical NIC to the access switch and back",
+        "Through the default gateway",
+        "Only through the hypervisor's virtual switch",
+        "Through the container engine"
+      ],
+      "answer": 2,
+      "explain": "<p>Same host, same VLAN: the vSwitch forwards the frames between the vNICs locally. They never reach the physical network.</p>"
+    },
+    {
+      "id": "q3",
+      "type": "multi",
+      "prompt": "<p>Which two are characteristics of containers compared with VMs?</p>",
+      "options": [
+        "Each includes a full guest operating system",
+        "They share the host OS kernel",
+        "They usually start in seconds or less",
+        "They require a Type 1 hypervisor"
+      ],
+      "answer": [
+        1,
+        2
+      ],
+      "explain": "<p>Containers share the host kernel and bundle only the application and its dependencies, so they're small and start quickly. They run on a container engine, which can itself run on bare metal or inside a VM.</p>"
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "<p>A server running six VMs in VLANs 10, 20 and 30 connects to one physical switch port. How should that switch port be configured?</p>",
+      "options": [
+        "Access port in VLAN 10",
+        "802.1Q trunk allowing VLANs 10, 20 and 30",
+        "Routed port with an IP address",
+        "EtherChannel in mode on"
+      ],
+      "answer": 1,
+      "explain": "<p>The vSwitch tags each VM's frames with its VLAN, so the uplink must be an <strong>802.1Q trunk</strong> carrying all three VLANs.</p>"
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "<p>A router must carry two customers who both use 10.0.0.0/24, keeping their traffic separate. Which feature does this?</p>",
+      "options": [
+        "NAT",
+        "VLANs",
+        "VRF",
+        "HSRP"
+      ],
+      "answer": 2,
+      "explain": "<p><strong>VRFs</strong> give each customer its own routing table on the same router, so overlapping addresses don't conflict.</p>"
+    }
+  ],
+  "1.11": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "<p>Three neighbouring APs operate in the 2.4 GHz band. Which channel set avoids overlap?</p>",
+      "options": [
+        "1, 2, 3",
+        "1, 6, 11",
+        "2, 7, 12",
+        "1, 5, 9"
+      ],
+      "answer": 1,
+      "explain": "<p>2.4 GHz channels are 22 MHz wide but only 5 MHz apart. <strong>1, 6 and 11</strong> are the non-overlapping set usable everywhere.</p>"
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "<p>Which medium access method does 802.11 use?</p>",
+      "options": [
+        "CSMA/CD",
+        "CSMA/CA",
+        "Token passing",
+        "Full-duplex switching"
+      ],
+      "answer": 1,
+      "explain": "<p>Wireless clients can't detect collisions while transmitting, so 802.11 uses <strong>CSMA/CA</strong>: random backoff before sending, and an ACK for every frame.</p>"
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "<p>Several APs advertise the same SSID and connect to the same wired network so that users can roam. What is this called?</p>",
+      "options": [
+        "BSS",
+        "IBSS",
+        "ESS",
+        "Mesh"
+      ],
+      "answer": 2,
+      "explain": "<p>An <strong>ESS</strong> (extended service set) is multiple BSSs with the same SSID joined by a distribution system, which allows roaming.</p>"
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "prompt": "<p>Which two are features of WPA3?</p>",
+      "options": [
+        "SAE replaces PSK in Personal mode",
+        "TKIP encryption",
+        "Protected Management Frames are required",
+        "RC4 encryption"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explain": "<p>WPA3 uses <strong>SAE</strong> for Personal mode and makes <strong>PMF</strong> mandatory. TKIP and RC4 belong to WPA and WEP.</p>"
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "<p>In an 802.1X deployment, what role does the wireless LAN controller play?</p>",
+      "options": [
+        "Supplicant",
+        "Authenticator",
+        "Authentication server",
+        "Certificate authority"
+      ],
+      "answer": 1,
+      "explain": "<p>The client is the supplicant, the AP or WLC is the <strong>authenticator</strong> (it passes EAP messages to RADIUS) and the RADIUS server is the authentication server.</p>"
+    }
+  ],
+  "1.12": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "<p>The DHCP server is 10.99.0.10. Clients in VLAN 30 (gateway R1 Gi0/1.30) get 169.254.x.x addresses; clients in VLAN 20 are fine. Where is <code>ip helper-address 10.99.0.10</code> most likely missing?</p>",
+      "options": [
+        "On the DHCP server's switch port",
+        "On R1's interface towards the server",
+        "On R1 Gi0/1.30",
+        "On every access port in VLAN 30"
+      ],
+      "answer": 2,
+      "explain": "<p>The relay must be configured on the gateway interface <strong>facing the clients</strong>, where their broadcasts arrive: Gi0/1.30.</p>"
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "<p>Which DHCP messages does the client send as broadcasts?</p>",
+      "options": [
+        "Discover and Request",
+        "Discover and ACK",
+        "Offer and Request",
+        "Only Discover"
+      ],
+      "answer": 0,
+      "explain": "<p>The client broadcasts <strong>Discover</strong> (it has no address) and <strong>Request</strong> (so every server that made an offer learns which one was accepted).</p>"
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "<p>On a guest network, existing users stay online but newly arriving users get no address. The lease is 8 days. What is the most likely cause?</p>",
+      "options": [
+        "A rogue DHCP server",
+        "The DHCP pool is exhausted",
+        "The default-router is wrong",
+        "The DNS server is unreachable"
+      ],
+      "answer": 1,
+      "explain": "<p>Long leases on a network with many short-lived visitors use up every address. Existing clients keep their leases; new ones get nothing. Shorten the lease or enlarge the pool.</p>"
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "prompt": "<p>Which two statements about <code>ip dhcp excluded-address</code> are true?</p>",
+      "options": [
+        "It is configured in global configuration mode",
+        "It is configured inside the DHCP pool",
+        "It prevents the server from leasing addresses such as the gateway's",
+        "It removes existing bindings for those addresses"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explain": "<p>Exclusions are a <strong>global</strong> command, outside the pool, and stop the server from handing out addresses used statically.</p>"
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "<p>A wireless user's laptop sees the SSID but fails to join; other users connect fine. The WLAN is WPA3-Personal only. What should you check first?</p>",
+      "options": [
+        "The DHCP pool size",
+        "Whether the laptop supports WPA3/SAE and has the right passphrase",
+        "The switch port duplex",
+        "The default gateway"
+      ],
+      "answer": 1,
+      "explain": "<p>The client fails at <strong>authentication</strong>, before DHCP. A wrong passphrase or a client that only supports WPA2 can't join a WPA3-only WLAN.</p>"
     }
   ]
 }

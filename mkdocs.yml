@@ -20,6 +20,17 @@ nav:
     - Part 1 · Infrastructure & Connectivity:
       - cert-prep/part-1/index.md
       - cert-prep/part-1/1-1-network-devices.md
+      - cert-prep/part-1/1-2-cables-and-interfaces.md
+      - cert-prep/part-1/1-3-layered-models.md
+      - cert-prep/part-1/1-4-ios-cli.md
+      - cert-prep/part-1/1-5-ethernet-switching.md
+      - cert-prep/part-1/1-6-ipv4-addressing.md
+      - cert-prep/part-1/1-7-subnetting.md
+      - cert-prep/part-1/1-8-vlsm-troubleshooting.md
+      - cert-prep/part-1/1-9-ipv6-addressing.md
+      - cert-prep/part-1/1-10-virtualization.md
+      - cert-prep/part-1/1-11-wireless-principles.md
+      - cert-prep/part-1/1-12-client-connectivity-dhcp.md
     - Part 2 · Switching & Access: cert-prep/part-2/index.md
     - Part 3 · IP Routing: cert-prep/part-3/index.md
     - Part 4 · Services & Security: cert-prep/part-4/index.md
