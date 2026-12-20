@@ -88,13 +88,13 @@
   transition: filter 0.2s ease, transform 0.2s ease;
 }
 
-.custom-footer a.custom-footer__button svg {
+.custom-footer a.custom-footer__button img {
   flex: none;
 }
 
 /* The Ko-fi cup's pop and wiggle, as on Pensez Espagnol. */
 @media (prefers-reduced-motion: no-preference) {
-  .custom-footer a.custom-footer__button svg {
+  .custom-footer a.custom-footer__button img {
     animation: kofi-wiggle 3s infinite;
   }
 }
