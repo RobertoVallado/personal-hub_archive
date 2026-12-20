@@ -92,6 +92,21 @@
   flex: none;
 }
 
+/* The Ko-fi cup's pop and wiggle, as on Pensez Espagnol. */
+@media (prefers-reduced-motion: no-preference) {
+  .custom-footer a.custom-footer__button svg {
+    animation: kofi-wiggle 3s infinite;
+  }
+}
+
+@keyframes kofi-wiggle {
+  0%, 60%, 100% { transform: rotate(0) scale(1); }
+  75% { transform: scale(1.12); }
+  80% { transform: scale(1.1); }
+  84%, 92% { transform: rotate(-10deg) scale(1.1); }
+  88%, 96% { transform: rotate(10deg) scale(1.1); }
+}
+
 .custom-footer a.custom-footer__button:hover,
 .custom-footer a.custom-footer__button:focus-visible {
   background-color: #f06f52;
