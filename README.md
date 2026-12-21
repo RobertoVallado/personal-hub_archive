@@ -1,36 +1,39 @@
-# Mkdocs Knowledgebase/Jouranl Blog Template
+# Development & Security: knowledge base and blog
 
-This repository contains my personal **MkDocs + Material** blog and documentation template. It serves as a starting point for building a modern blog or technical documentation site using **Material for MkDocs** along with a curated set of plugins that are particularly well-suited for blogging.
+Source of **[archive.robertovallado.dev](https://archive.robertovallado.dev/)**, my technical blog and knowledge base: notes on cybersecurity, networking, clean code practices and certification prep.
 
-The initial structure is inspired by the official Material for MkDocs blog tutorials, but it has been adapted, simplified, and customized to match my own development workflow and deployment needs.
+Built with **MkDocs + Material for MkDocs**. The structure started from the official Material for MkDocs blog tutorials and has been adapted to my own workflow and deployment.
 
-### Development & Tooling
+## Contents
 
-This template is designed to be developed and previewed using **Docker**, making it easy to spin up a local environment with live reload for fast iteration and content updates. The container installs the required tooling using:
+- **Blog and journal:** posts with tags, authors and an RSS feed
+- **Networking:** reference notes
+- **Cert Prep:** a structured study track (infrastructure and connectivity, IPv4/IPv6 addressing, subnetting, switching, IOS CLI and more), with a plan and progress dashboard
+- **Lexicon:** glossary of terms
 
-This setup allows for:
+## Stack
 
-- Live rebuilding and watching of file changes  
-- Consistent environments across machines (for good dev practices and bc Im Docker horny)
+| Piece | Use |
+|---|---|
+| MkDocs + Material | Site generator and theme |
+| Plugins | blog, tags, search, rss, macros, meta |
+| `hooks/`, `ext/` | Python hooks (social media cards, slug generation) |
+| `overrides/` | Custom home page and template partials |
+| `extra_javascript` + macros | Custom scripts and build-time environment variables |
 
-### Custom JavaScript & Environment Variables
+## Run locally (Docker)
 
-The template also supports custom JavaScript through MkDocs' `extra_javascript` option. 
+```bash
+docker compose up --build    # http://localhost:4203, live reload on file changes
+```
 
-In addition, Python is used to inject environment variables at build time (via plugins/macros), making it easy to handle configuration values securely and dynamically across environments.
+The container (Python 3.11) installs MkDocs, Material and the plugins, then runs `mkdocs serve` with live reload, so the environment is the same on every machine.
 
-### Purpose
+## Deploy
 
-This template is designed to be:
+Every push to `main` runs the GitHub Actions workflow in `.github/workflows/ci.yml`: it builds the site with `mkdocs build --strict` and publishes it to GitHub Pages.
 
-- Easy to develop locally with Docker  
-- Simple to deploy  
-- Flexible enough for both personal blogging and technical documentation  
-- Easily adapted to work with **GitHub Actions** for automated builds and deployment
+## License
 
-Original inspiration: [Material for MkDocs – Blog Tutorials](https://squidfunk.github.io/mkdocs-material/tutorials/#blogs)
-
->Modifications © 2025 Roberto Vallado
-
->Original Software © 2016-2023 Martin Donath, Alex Voss
-Licensed under MIT License.
+Modifications © 2025 Roberto Vallado.
+Original software © 2016–2023 Martin Donath, Alex Voss, licensed under the MIT License (see `LICENSE`).
