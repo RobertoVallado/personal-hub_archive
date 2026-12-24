@@ -5,7 +5,7 @@ date:
 readtime: 12
 pin: true
 links:
-  - Knowledgebase Index: prep/index.md
+  - Knowledgebase Index: journal/index.md
 categories:
   - Hacking
 tags:

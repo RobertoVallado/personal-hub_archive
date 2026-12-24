@@ -5,7 +5,7 @@ date:
 readtime: 6
 pin: false
 links:
-  - Networking Index: networking/index.md
+  - Knowledgebase Index: journal/index.md
 categories:
   - Homelab
 tags:
