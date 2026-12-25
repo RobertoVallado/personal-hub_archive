@@ -218,6 +218,7 @@ extra_javascript:
 
 hooks:
   - hooks/socialmedia.py
+  - hooks/redirects.py
 
 markdown_extensions:
   - attr_list
