@@ -79,7 +79,7 @@ theme:
     - content.code.copy
 
   logo: assets/images/code.ico
-  favicon: assets/images/code.ico
+  favicon: assets/images/favicon.png
   font:
     text: Arial
     code: Roboto Mono
