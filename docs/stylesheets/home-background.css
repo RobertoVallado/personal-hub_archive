@@ -49,6 +49,11 @@
     text-shadow: 0 2px 8px rgba(0,0,0,0.6);
 }
 
+/* Last item in the box: no extra space below it */
+.hero__quote section > blockquote {
+    margin-bottom: 0;
+}
+
 .hero__author {
     opacity: 0.9;
     margin-top: .5rem;
