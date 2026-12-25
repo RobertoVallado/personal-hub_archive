@@ -3,11 +3,11 @@ date:
   created: 2026-06-10
   updated: 2026-06-10
 readtime: 14
-pin: true
+pin: false
 links:
   - Knowledgebase Index: journal/index.md
 categories:
-  - Technical Interview Topics
+  - Technical Reference
 tags:
   - C#
   - ASP.NET Core
@@ -19,9 +19,9 @@ authors:
 slug: technical-interview-qa
 ---
 
-# Technical Interview Q&A
+# .NET Q&A
 
-Questions and answers pulled from devinterview.io across C#, ASP.NET, EF Core, and LINQ; including the locked ones. Short, direct...keeping it simple.
+Short answers across C#, ASP.NET Core, EF Core and LINQ.
 
 > Questions sourced from [devinterview.io](https://devinterview.io). Answers are my own.
 

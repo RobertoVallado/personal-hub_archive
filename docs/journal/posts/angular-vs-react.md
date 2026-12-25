@@ -2,13 +2,13 @@
 date:
   created: 2026-06-19
 readtime: 8
-pin: true
+pin: false
 links:
   - Knowledgebase Index: journal/index.md
   - Angular Topics: journal/posts/angular-interview.md
   - React Topics: journal/posts/react-interview.md
 categories:
-  - Technical Interview Topics
+  - Technical Reference
 tags:
   - Angular
   - React
@@ -22,7 +22,7 @@ slug: angular-vs-react
 
 # Angular vs React
 
-Key differences for technical interviews. Compact read-and-recall short form info.
+Key differences, in short form.
 
 <!-- more -->
 
@@ -43,7 +43,7 @@ Key differences for technical interviews. Compact read-and-recall short form inf
 - Angular ships with routing, HTTP client, forms, DI, animations, and a CLI out of the box
 - React ships with component rendering and hooks; everything else is third-party
 
-> **Note:** "Framework vs library" matters in interviews. Angular dictates *how* you structure the app; React only manages the view layer, leaving architecture to you.
+> **Note:** Angular dictates *how* you structure the app; React only manages the view layer, leaving architecture to you.
 
 ---
 

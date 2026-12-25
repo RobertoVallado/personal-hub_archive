@@ -3,11 +3,11 @@ date:
   created: 2026-06-10
   updated: 2026-06-10
 readtime: 12
-pin: true
+pin: false
 links:
   - Knowledgebase Index: journal/index.md
 categories:
-  - Technical Interview Topics
+  - Technical Reference
 tags:
   - ASP.NET Core
   - C#
@@ -17,9 +17,9 @@ authors:
 slug: aspnet-core-technical-interview-topics
 ---
 
-# ASP.NET Core Technical Interview Topics
+# ASP.NET Core Reference
 
-Core ASP.NET Core concepts for technical interviews. Compact read-and-recall short form info.
+Core ASP.NET Core concepts, in short form.
 
 <!-- more -->
 

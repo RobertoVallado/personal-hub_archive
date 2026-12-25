@@ -7,8 +7,7 @@ hide:
 
 ### *Full-Stack Software Developer · Security Researcher*
 ---
-I focus on exploring security exploits and vulnerabilities to continuously improve my skills in hacking, bug bounties, and building secure applications.  
+Application security, bug bounty research and secure .NET development.
 
->Driven by curiosity and continuous learning.
 
 #

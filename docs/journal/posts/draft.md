@@ -3,11 +3,11 @@ date:
   created: 2025-12-23
   updated: 2026-06-10
 readtime: 12
-pin: true
+pin: false
 links:
   - Knowledgebase Index: journal/index.md
 categories:
-  - Technical Interview Topics
+  - Technical Reference
 tags:
   - C#
   - .NET
@@ -16,9 +16,9 @@ authors:
 slug: csharp-technical-interview-topics
 ---
 
-# C# Technical Interview Topics
+# C# Reference
 
-Core C# concepts you need to know cold for a technical interview. Each entry is a compact read-and-recall card.
+Core C# concepts, in short form.
 
 <!-- more -->
 
@@ -56,7 +56,7 @@ bool TryParse(string s, out int result) { /* must set result */ }
 void Process(in BigStruct s) { /* s is readonly */ }
 ```
 
-> **Note:** `out` is the pattern behind `TryParse`. Interviewers love asking why `out` instead of a return value.
+> **Note:** `out` is the pattern behind `TryParse`.
 
 ---
 

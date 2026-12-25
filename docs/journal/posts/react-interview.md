@@ -2,11 +2,11 @@
 date:
   created: 2026-06-19
 readtime: 10
-pin: true
+pin: false
 links:
   - Knowledgebase Index: journal/index.md
 categories:
-  - Technical Interview Topics
+  - Technical Reference
 tags:
   - React
   - JavaScript
@@ -16,9 +16,9 @@ authors:
 slug: react-technical-interview-topics
 ---
 
-# React Technical Interview Topics
+# React Reference
 
-Core React concepts for technical interviews. Compact read-and-recall short form info.
+Core React concepts, in short form.
 
 <!-- more -->
 

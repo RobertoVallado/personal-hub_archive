@@ -3,11 +3,11 @@ date:
   created: 2026-06-10
   updated: 2026-06-10
 readtime: 10
-pin: true
+pin: false
 links:
   - Knowledgebase Index: journal/index.md
 categories:
-  - Technical Interview Topics
+  - Technical Reference
 tags:
   - LINQ
   - C#
@@ -17,9 +17,9 @@ authors:
 slug: linq-technical-interview-topics
 ---
 
-# LINQ Technical Interview Topics
+# LINQ Reference
 
-LINQ interview cards covering deferred execution, operators, IEnumerable vs IQueryable, and expression trees.
+Deferred execution, operators, IEnumerable vs IQueryable, and expression trees.
 
 <!-- more -->
 
@@ -321,7 +321,7 @@ string result = words.Aggregate((a, b) => $"{a}, {b}"); // "one, two, three"
 long product = numbers.Aggregate(1L, (acc, x) => acc * x);
 ```
 
-> **Note:** Know that `Sum(x => x)` is equivalent to `Aggregate(0, (acc, x) => acc + x)`. Interviewers use `Aggregate` to test whether you understand LINQ beyond the named operators.
+> **Note:** Know that `Sum(x => x)` is equivalent to `Aggregate(0, (acc, x) => acc + x)`. `Aggregate` is the general form behind the named operators.
 
 ---
 

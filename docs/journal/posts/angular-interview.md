@@ -2,11 +2,11 @@
 date:
   created: 2026-06-19
 readtime: 10
-pin: true
+pin: false
 links:
   - Knowledgebase Index: journal/index.md
 categories:
-  - Technical Interview Topics
+  - Technical Reference
 tags:
   - Angular
   - TypeScript
@@ -16,9 +16,9 @@ authors:
 slug: angular-technical-interview-topics
 ---
 
-# Angular Technical Interview Topics
+# Angular Reference
 
-Core Angular concepts for technical interviews. Compact read-and-recall short form info.
+Core Angular concepts, in short form.
 
 <!-- more -->
 

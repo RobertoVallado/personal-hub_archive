@@ -3,11 +3,11 @@ date:
   created: 2026-06-10
   updated: 2026-06-10
 readtime: 11
-pin: true
+pin: false
 links:
   - Knowledgebase Index: journal/index.md
 categories:
-  - Technical Interview Topics
+  - Technical Reference
 tags:
   - Entity Framework
   - EF Core
@@ -18,9 +18,9 @@ authors:
 slug: ef-core-technical-interview-topics
 ---
 
-# Entity Framework Core Technical Interview Topics
+# Entity Framework Core Reference
 
-EF Core concepts you need cold for interviews. Covers the full lifecycle from DbContext to performance optimizations.
+EF Core from DbContext to performance optimization.
 
 <!-- more -->
 

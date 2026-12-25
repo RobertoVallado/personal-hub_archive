@@ -6,7 +6,7 @@ Built with **MkDocs + Material for MkDocs**. The structure started from the offi
 
 ## Contents
 
-- **Knowledgebase:** posts with tags, categories, authors and an RSS feed (interview topics, homelab, security, AEC notes)
+- **Knowledgebase:** posts with tags, categories, authors and an RSS feed (technical reference, homelab, security, AEC notes)
 - **Archive:** older vault posts
 - **Cert Prep:** a structured study track (infrastructure and connectivity, IPv4/IPv6 addressing, subnetting, switching, IOS CLI and more), with a plan and progress dashboard
 - **Lexicon:** glossary of terms
